@@ -3478,6 +3478,7 @@ ARCADE.toy({
 
       const attemptNum = st.att + 1;
       api.beep(false);
+      if (api.wolf) api.wolf(null, { pose: "think", mood: "puzzled", say: focusText || "Check the lab evidence again." });
       api.logCase("case_miss", {
         unit: "g06-u04", level: "Bronze", misconception: claim.misconception,
         outcome_code: CASES[caseNum - 1].code, attempt: attemptNum, result: "miss",
@@ -3513,6 +3514,7 @@ ARCADE.toy({
       const lvl = st.redirects === 0 ? "Gold" : st.redirects === 1 ? "Silver" : "Bronze";
       api.found(claim.discKey);
       api.beep(true);
+      if (api.wolf) api.wolf(null, { pose: "celebrate", mood: "aha", say: "Claim verified! Proceed to the next clue." });
       api.logCase("case_solve", {
         unit: "g06-u04", level: lvl, outcome_code: CASES[caseNum - 1].code,
         attempt: st.att, result: "pass",
@@ -5629,6 +5631,7 @@ ARCADE.toy({
     function coldTrail(box, msg, misconception, mission, tier) {
       if (!lockBody()) return;
       api.beep(false);
+      if (api.wolf) api.wolf(null, { pose: "think", mood: "puzzled", say: msg || "Cold trail! Check the Core Notes." });
       api.logCase("case_miss", { unit: "g07-u04", level: TIERS[tier] || "Bronze", misconception });
       box.innerHTML = `<div class="feedback try pop">
         <strong>🧊 Cold Trail!</strong> ${api.esc(msg)}
@@ -5650,6 +5653,7 @@ ARCADE.toy({
       st.att++;
       saveST();
       api.beep(true);
+      if (api.wolf) api.wolf(null, { pose: "celebrate", mood: "aha", say: msg || "Lead solved!" });
       api.logCase("case_solve", { unit: "g07-u04", level: TIERS[prev] });
       const codeNote = st.tier >= 2
         ? `<div class="chip" style="margin-top:8px;white-space:normal">🔑 Share Code unlocked: <b>${shareCode(api.studentCode(), mission)}</b></div>`
@@ -7437,6 +7441,7 @@ ARCADE.toy({
     function coldTrail(box, msg, misconception, mission, tier) {
       if (!lockBody()) return;
       api.beep(false);
+      if (api.wolf) api.wolf(null, { pose: "think", mood: "puzzled", say: msg || "Cold trail! Check the Core Notes." });
       api.logCase("case_miss", { unit: "g08-u04", level: TIERS[tier] || "Bronze", misconception });
       box.innerHTML = `<div class="feedback try pop">
         <strong>🧊 Cold Trail!</strong> ${api.esc(msg)}
@@ -7458,6 +7463,7 @@ ARCADE.toy({
       st.att++;
       saveST();
       api.beep(true);
+      if (api.wolf) api.wolf(null, { pose: "celebrate", mood: "aha", say: msg || "Lead solved!" });
       api.logCase("case_solve", { unit: "g08-u04", level: TIERS[prev] });
       const codeNote = st.tier >= 2
         ? `<div class="chip" style="margin-top:8px;white-space:normal">🔑 Share Code unlocked: <b>${shareCode(api.studentCode(), mission)}</b></div>`
