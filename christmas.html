@@ -558,6 +558,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   // =========================================================================
   window.CHRISTMAS_TRACKS.g06 = {
     id: "g06",
+    wrongWaitS: 20, // 6F, 17 Dec 2026: 7F and 8F guessed through Round 1 in one lesson
     label: "Grade 6 (6F)",
     strap: "Stage 7 · Cells · Materials · Forces & Energy",
     classes: ["6F"],
@@ -578,30 +579,26 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ]
         },
         variants: [
-          { sampleIdx: 0, focusHint: "Check the green leaf cell.", tissueChain: "Palisade cell → Palisade tissue → Leaf", targetOrganelle: "Chloroplasts" },
-          { sampleIdx: 1, focusHint: "Check the underground root hair cell.", tissueChain: "Root hair cell → Root tissue → Root", targetOrganelle: "Sap vacuole" },
-          { sampleIdx: 2, focusHint: "Check the reindeer red blood cell.", tissueChain: "Muscle cell → Muscle tissue → Heart", targetOrganelle: "Nucleus" }
+          { sampleIdx: 0, plantOnly: 3, focusHint: "Check the green leaf cell.", tissueChain: "Palisade cell → Palisade tissue → Leaf", targetOrganelle: "Chloroplasts" },
+          { sampleIdx: 1, plantOnly: 2, focusHint: "Check the underground root hair cell.", tissueChain: "Root hair cell → Root tissue → Root", targetOrganelle: "Sap vacuole" },
+          { sampleIdx: 2, plantOnly: 0, focusHint: "Check the reindeer red blood cell.", tissueChain: "Muscle cell → Muscle tissue → Heart", targetOrganelle: "Nucleus" }
         ],
         roles: {
           navigator: "Focus the microscope slider until the specimen locks sharp, then read out the cell's visible parts to your crew.",
           engineer: "Workshop Rule: Lower the objective lens carefully first, then focus upwards so the lens never hits and breaks the glass slide.",
-          quartermaster: "Organelle Guide: Plant cells have three extra parts animals lack — a cell wall, a large sap vacuole, and chloroplasts (only in light).",
+          quartermaster: "Organelle Guide: Plant cells have three extra parts animals lack — a cell wall, a large sap vacuole, and chloroplasts. Slide Order: {{focusHint}}",
           comms: "Tower Check: Confirm why a root hair cell has NO chloroplasts, and verify which structure makes space for haemoglobin in red blood cells."
         },
         locks: [
           {
-            type: "choice",
+            type: "number",
             needs: ["navigator", "quartermaster"],
-            prompt: "Which set lists ONLY the three extra parts found in plant cells but NOT in animal cells?",
-            opts: [
-              "Cell wall, large sap vacuole, chloroplasts",
-              "Cell membrane, cytoplasm, mitochondria",
-              "Nucleus, cell membrane, sap vacuole",
-              "Cytoplasm, cell wall, ribosomes"
-            ],
-            ans: 0,
-            hint: "Ask the Quartermaster Elf to read the three extra plant-only parts and compare with the Navigator's leaf slide.",
-            explain: "Plant cells have a cell wall, a large sap vacuole, and chloroplasts (when in light); both plant and animal cells share membrane, cytoplasm, nucleus and mitochondria."
+            prompt: "Focus the cell in the Quartermaster Elf's Slide Order. How many of the plant-only parts does it have?",
+            unit: "parts",
+            ansKey: "plantOnly",
+            tol: 0.1,
+            hint: "The Navigator Elf reads out every part of that cell. Tick off the ones on the Quartermaster Elf's plant-only list.",
+            explain: "Only plant cells have a cell wall, a large sap vacuole and chloroplasts. A root hair cell has no chloroplasts, and an animal cell has none of the three."
           },
           {
             type: "choice",
@@ -647,15 +644,15 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ]
         },
         variants: [
-          { tempC: -8, stateName: "Solid", mixRule: "magnet", symAsk: "Sodium", symAns: "Na" },
-          { tempC: 45, stateName: "Liquid", mixRule: "heat", symAsk: "Potassium", symAns: "K" },
-          { tempC: 115, stateName: "Gas", mixRule: "magnet", symAsk: "Iron", symAns: "Fe" }
+          { tempC: -8, stateName: "Solid", mixRule: "magnet", symAsk: "Sodium", symAns: "Na", oxide: "sulfur trioxide", oxAns: 3 },
+          { tempC: 45, stateName: "Liquid", mixRule: "heat", symAsk: "Potassium", symAns: "K", oxide: "carbon monoxide", oxAns: 1 },
+          { tempC: 115, stateName: "Gas", mixRule: "magnet", symAsk: "Iron", symAns: "Fe", oxide: "carbon dioxide", oxAns: 2 }
         ],
         roles: {
           navigator: "Slide the heater temperature to test how particles behave at solid, liquid and gas temperatures, and check the plateau marks at 0 °C and 100 °C.",
           engineer: "Particle Law: In solids and liquids particles touch with no gaps, so you cannot compress them. Heating iron + sulfur bonds them chemically into FeS.",
-          quartermaster: "Element Symbols: Sodium = Na (S is sulfur), Potassium = K, Iron = Fe, Chlorine = Cl. A compound has completely new properties.",
-          comms: "Vault Code: Report why iron sulfide ignores a magnet even though iron filings jumped to it before heating."
+          quartermaster: "Naming Code: in a compound name, mono- = 1 atom, di- = 2 atoms, tri- = 3 atoms of the non-metal after it. A compound has completely new properties.",
+          comms: "Vault Code: the vault is filled with {{oxide}} gas. Also report why iron sulfide ignores a magnet even though iron filings jumped to it before heating."
         },
         locks: [
           {
@@ -664,11 +661,11 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             prompt: "Why can you compress air inside a sleigh tyre, but you CANNOT compress liquid water or solid ice?",
             opts: [
               "Liquid water particles stick tightly together in fixed crystal rows",
-              "Gas particles have spaces between them; solids and liquids touch",
+              "Water molecules shrink when squeezed tightly inside a metal pipe",
               "Solid particles move faster than gas particles when pushed hard",
-              "Water molecules shrink when squeezed tightly inside a metal pipe"
+              "Gas particles have spaces between them; solids and liquids touch"
             ],
-            ans: 1,
+            ans: 3,
             hint: "Ask the Navigator Elf to slide from solid/liquid to gas and see where the gaps between particles appear.",
             explain: "In solids and liquids, particles are already touching with no spaces between them; gas particles are far apart so they can be pushed closer."
           },
@@ -687,18 +684,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             explain: "Heating causes a chemical reaction forming the compound FeS; compounds have completely new properties and are no longer magnetic."
           },
           {
-            type: "choice",
+            type: "number",
             needs: ["quartermaster", "comms"],
-            prompt: "Which element-symbol rule from the Quartermaster's log is completely accurate?",
-            opts: [
-              "Sodium is S, potassium is P, iron is Ir, chlorine is C",
-              "Sodium is So, potassium is Po, iron is I, chlorine is Cl",
-              "Sodium is Na, potassium is K, iron is Ir, chlorine is Ch",
-              "Sodium is Na, potassium is K, iron is Fe, chlorine is Cl"
-            ],
-            ans: 3,
-            hint: "Read the Quartermaster Elf's Element Symbols table letter by letter before choosing.",
-            explain: "Sodium = Na (since S is sulfur), potassium = K, iron = Fe, and chlorine = Cl."
+            prompt: "How many oxygen atoms are in one molecule of the gas in the Comms Officer Elf's Vault Code?",
+            unit: "atoms",
+            ansKey: "oxAns",
+            tol: 0.1,
+            hint: "Look at the start of the word \"oxide\" in the gas's name, then use the Quartermaster Elf's Naming Code.",
+            explain: "The prefix gives the number of atoms: carbon monoxide is CO, carbon dioxide is CO₂ and sulfur trioxide is SO₃."
           }
         ]
       },
@@ -717,26 +710,26 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ]
         },
         variants: [
-          { crateMass: 12, earthWeight: 120, climbNote: "Reindeer sleigh climbs high above the clouds." },
-          { crateMass: 18, earthWeight: 180, climbNote: "Reindeer sleigh climbs high above the clouds." },
-          { crateMass: 25, earthWeight: 250, climbNote: "Reindeer sleigh climbs high above the clouds." }
+          { crateMass: 12, lampIn: 100, lampLight: 15, lampWaste: 85, earthWeight: 120, climbNote: "Reindeer sleigh climbs high above the clouds." },
+          { crateMass: 18, lampIn: 200, lampLight: 100, lampWaste: 100, earthWeight: 180, climbNote: "Reindeer sleigh climbs high above the clouds." },
+          { crateMass: 25, lampIn: 60, lampLight: 15, lampWaste: 45, earthWeight: 250, climbNote: "Reindeer sleigh climbs high above the clouds." }
         ],
         roles: {
           navigator: "Select Earth (10 N/kg) and Moon (1.6 N/kg) on the gravity balance to watch how weight changes while mass stays constant.",
-          engineer: "Gravity Equation: Weight (N) = mass (kg) × gravity strength (N/kg). On Earth, g = 10 N/kg.",
+          engineer: "Gravity Equation: Weight (N) = mass (kg) × gravity strength (N/kg). Energy Rule: energy in = useful energy out + wasted energy out.",
           quartermaster: "Cargo Manifest: Your crew's gift crate has mass = {{crateMass}} kg. Never confuse mass (kg) with weight (N)!",
-          comms: "Energy Audit: When the sleigh headlamps shine brightly, some electrical energy always dissipates into the cold air as thermal energy (heat)."
+          comms: "Energy Audit: every second the sleigh headlamp takes in {{lampIn}} J of electrical energy and gives out {{lampLight}} J as light. The rest dissipates into the cold air as thermal energy."
         },
         locks: [
           {
             type: "number",
-            needs: ["engineer", "quartermaster"],
-            prompt: "Calculate the WEIGHT of your crew's {{crateMass}} kg gift crate on Earth (g = 10 N/kg). Enter the number in N:",
-            unit: "N",
-            ansKey: "earthWeight",
+            needs: ["engineer", "comms"],
+            prompt: "How many joules does the headlamp waste every second?",
+            unit: "J",
+            ansKey: "lampWaste",
             tol: 0.5,
-            hint: "Multiply the Quartermaster's crate mass (kg) by Earth's gravity (10 N/kg) from the Chief Engineer.",
-            explain: "Weight = mass × 10 N/kg. Mass is in kg and weight is the gravitational force in newtons (N)."
+            hint: "Use the Chief Engineer Elf's Energy Rule with the Comms Officer Elf's Energy Audit.",
+            explain: "Energy is never lost: what goes in comes out. The part that is not light is wasted as thermal energy."
           },
           {
             type: "choice",
@@ -783,15 +776,15 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ]
         },
         variants: [
-          { planetDrop: "moon", tideType: "Spring tide", gasFact: "vacuum" },
-          { planetDrop: "earth", tideType: "Spring tide", gasFact: "vacuum" },
-          { planetDrop: "jupiter", tideType: "Spring tide", gasFact: "vacuum" }
+          { planetDrop: "moon", t1: 4.1, t2: 0.8, t3: 4.3, t4: 0.7, needM: 2, deepAns: 2, tideType: "Spring tide", gasFact: "vacuum" },
+          { planetDrop: "earth", t1: 3.6, t2: 1.9, t3: 3.8, t4: 2.1, needM: 2, deepAns: 3, tideType: "Spring tide", gasFact: "vacuum" },
+          { planetDrop: "jupiter", t1: 5.2, t2: 2.4, t3: 5.0, t4: 1.4, needM: 3, deepAns: 2, tideType: "Spring tide", gasFact: "vacuum" }
         ],
         roles: {
           navigator: "Switch between the Space Corridor and Spring Tide views on your navigator screen to inspect particles and alignment.",
           engineer: "Space Law: Gravity keeps Earth orbiting the Sun. Because space is a vacuum (no particles), there is no air resistance to slow planets down.",
-          quartermaster: "Solar System Log: Planets formed when gravity pulled a spinning cloud of dust and gas together into bigger, stronger-pulling clumps.",
-          comms: "Tide Beacon: When the Sun, Earth and Moon line up in a straight line, their pulls add together to make the biggest tidal range."
+          quartermaster: "Solar System Log: Planets formed when gravity pulled a spinning cloud of dust and gas together. Harbour Rule: the sleigh-boat needs at least {{needM}} m of water to sail.",
+          comms: "Harbour Log (water depth): {{t1}} m at 03:10 · {{t2}} m at 09:25 · {{t3}} m at 15:35 · {{t4}} m at 21:50."
         },
         locks: [
           {
@@ -800,11 +793,11 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             prompt: "In a vacuum tube with NO air inside, you drop a heavy reindeer bell and a feather at the exact same instant. What happens?",
             opts: [
               "The heavy bell lands first because gravity pulls harder on metal",
-              "Both fall together and hit the bottom at the exact same time",
+              "The feather lands first because air pushes up on wide bells",
               "Both float in mid-air because vacuum means zero gravity",
-              "The feather lands first because air pushes up on wide bells"
+              "Both fall together and hit the bottom at the exact same time"
             ],
-            ans: 1,
+            ans: 3,
             hint: "Check the Navigator Elf's Vacuum Space Corridor note and ask the Chief Engineer Elf about air resistance.",
             explain: "A vacuum has no particles so there is no air resistance; gravity accelerates both objects down together at the same rate."
           },
@@ -823,18 +816,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             explain: "The Sun's gravity constantly pulls the Earth sideways into a curved orbit, and in a vacuum there is no air resistance to slow it down."
           },
           {
-            type: "choice",
-            needs: ["comms"],
-            prompt: "When do coastal cities see the BIGGEST tidal range (highest high tide and lowest low tide)?",
-            opts: [
-              "When the Sun, Earth and Moon are in a straight line",
-              "When the Moon sits at a right angle to the Sun",
-              "When Earth reaches the coldest week of winter",
-              "When the Moon moves behind Jupiter's shadow"
-            ],
-            ans: 0,
-            hint: "Ask the Comms Officer Elf what alignment makes the Sun and Moon's gravitational pulls add together.",
-            explain: "When the Sun, Earth and Moon align, their gravitational pulls combine to produce the largest tidal range (a spring tide)."
+            type: "number",
+            needs: ["quartermaster", "comms"],
+            prompt: "At how many of the four times in the Harbour Log can the sleigh-boat sail?",
+            unit: "times",
+            ansKey: "deepAns",
+            tol: 0.1,
+            hint: "Check each depth in the Comms Officer Elf's log against the Quartermaster Elf's Harbour Rule. \"At least\" includes the exact depth.",
+            explain: "At low tide the water is too shallow for the boat; at high tide it is deep enough. Tides rise and fall about twice a day."
           }
         ]
       },
@@ -851,14 +840,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ]
         },
         variants: [
-          { targetStep: "Evaporation", stateFrom: "Liquid", stateTo: "Gas", tempCheck: 100 },
-          { targetStep: "Condensation", stateFrom: "Gas", stateTo: "Liquid", tempCheck: 0 },
-          { targetStep: "Precipitation", stateFrom: "Liquid/Solid", stateTo: "Rain/Snow", tempCheck: 100 }
+          { targetStep: "Evaporation", startC: 20, riseAns: 80, stateFrom: "Liquid", stateTo: "Gas", tempCheck: 100 },
+          { targetStep: "Condensation", startC: 35, riseAns: 65, stateFrom: "Gas", stateTo: "Liquid", tempCheck: 0 },
+          { targetStep: "Precipitation", startC: 12, riseAns: 88, stateFrom: "Liquid/Solid", stateTo: "Rain/Snow", tempCheck: 100 }
         ],
         roles: {
           navigator: "Run the heating bench to watch pure water melt at 0 °C and boil at 100 °C while the thermometer pauses flat during the change of state.",
           engineer: "Cycle Rule: Energy from the Sun drives evaporation from open water. High in the cold air, water vapour cools and condenses into liquid droplets.",
-          quartermaster: "Mixture vs Compound: Salt water is a MIXTURE (easy to separate by evaporation); pure water H₂O is a COMPOUND of bonded H and O atoms.",
+          quartermaster: "Bench Log: the beaker of pure snowmelt starts at {{startC}} °C. Find out on the heating bench where it starts to boil.",
           comms: "Condenser Check: Report why alloys like steel are harder than pure iron when rebuilding the sleigh's runners."
         },
         locks: [
@@ -867,28 +856,24 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             needs: ["navigator", "engineer"],
             prompt: "During the water cycle, what causes liquid ocean water to turn into water vapour gas and rise into the sky?",
             opts: [
-              "Gravity pulls water droplets upwards into cold clouds",
               "Energy from the Sun heats surface water so it evaporates",
+              "Gravity pulls water droplets upwards into cold clouds",
               "Condensation warms the air until water molecules split",
               "Salt crystals push fresh water molecules into the sky"
             ],
-            ans: 1,
+            ans: 0,
             hint: "Check the Chief Engineer Elf's Cycle Rule on what supplies the energy for evaporation.",
             explain: "Thermal energy from the Sun causes liquid water to evaporate into water vapour; cooling high up causes condensation into clouds."
           },
           {
-            type: "choice",
-            needs: ["quartermaster"],
-            prompt: "Why is pure water (H₂O) classified as a COMPOUND while salty snowmelt is classified as a MIXTURE?",
-            opts: [
-              "H₂O atoms are chemically bonded in a fixed ratio; salt water can vary",
-              "H₂O is always a liquid; mixtures are always solid crystals",
-              "Salt water cannot be separated even by boiling the beaker",
-              "Pure water contains only one type of atom; salt water contains two types"
-            ],
-            ans: 0,
-            hint: "Compare the Quartermaster Elf's definitions of compound and mixture.",
-            explain: "A compound has different atoms chemically bonded in a fixed ratio; a mixture has substances mingled together with no chemical bonds."
+            type: "number",
+            needs: ["navigator", "quartermaster"],
+            prompt: "By how many °C must the snowmelt warm up before it starts to boil?",
+            unit: "°C",
+            ansKey: "riseAns",
+            tol: 0.5,
+            hint: "The Navigator Elf finds the boiling plateau on the heating bench. Subtract the Quartermaster Elf's starting temperature.",
+            explain: "Pure water boils at 100 °C. The temperature then stays flat until all the water has turned to steam."
           },
           {
             type: "choice",
@@ -4889,8 +4874,9 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     makeStamp, matchStamp, makeSeed, isRound2Seed, isRound2Class, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
   };
 
-  // Round 2 tracks set wrongWaitS: a wrong answer freezes that lock for a few seconds, so guessing
-  // through the options is slower than reading the crew's clues.
+  // A track with wrongWaitS freezes a lock after a wrong answer, so guessing through the options is
+  // slower than reading the crew's clues. Each repeat miss on the same lock adds another wrongWaitS,
+  // up to three times as long (20 s, 40 s, 60 s).
   function waitLeft(key) {
     const until = (state.student.waitUntil || {})[key] || 0;
     return Math.max(0, Math.ceil((until - Date.now()) / 1000));
@@ -4899,7 +4885,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const secs = Number(track && track.wrongWaitS) || 0;
     if (!secs) return;
     state.student.waitUntil = state.student.waitUntil || {};
-    state.student.waitUntil[key] = Date.now() + secs * 1000;
+    const tries = Math.min(3, Math.max(1, (state.student.wrongTries || {})[key] || 1));
+    state.student.waitUntil[key] = Date.now() + secs * tries * 1000;
     tickFreeze();
   }
   let freezeTimer = null;
