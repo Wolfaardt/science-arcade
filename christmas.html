@@ -4841,13 +4841,20 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     return false;
   }
 
-  function makeSeed() {
-    for (let tries = 0; tries < 50; tries++) {
-      let s = "";
-      for (let i = 0; i < 4; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+  // A Round 2 code starts "R2", so the code itself says which round it opens (7F/8F, 17 Dec 2026:
+  // consoles remembered the Round 1 class and a new code put students back into Round 1).
+  // A Round 1 code never starts "R2".
+  const ROUND2_PREFIX = "R2";
+  function isRound2Seed(seed) { return String(seed || "").toUpperCase().startsWith(ROUND2_PREFIX); }
+  function isRound2Class(cid) { return /-R2$/.test(String(cid || "")); }
+  function makeSeed(round2) {
+    for (let tries = 0; tries < 200; tries++) {
+      let s = round2 ? ROUND2_PREFIX : "";
+      while (s.length < 4) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      if (!round2 && isRound2Seed(s)) continue;
       if (!hasCollisions(s)) return s;
     }
-    return "X7M4";
+    return round2 ? "R2XM" : "X7M4";
   }
 
   function lesson2Word(seed) {
@@ -4879,7 +4886,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   }
 
   window.CHRISTMAS_ENGINE = {
-    makeStamp, matchStamp, makeSeed, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
+    makeStamp, matchStamp, makeSeed, isRound2Seed, isRound2Class, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
   };
 
   // Round 2 tracks set wrongWaitS: a wrong answer freezes that lock for a few seconds, so guessing
@@ -5105,7 +5112,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const hadScores = Object.values(t.progress).some(p => p && (p.bells || p.stop));
     if (hadScores && !confirm(`Start ${classInfo(cid).label}? This clears ${classInfo(t.classId).label}'s crews and scores. Use 💾 Save / Load first if you want to keep them.`)) return false;
     Object.assign(t, {
-      classId: cid, seed: makeSeed(), phase: "setup", absent: {}, crews: [], swapPick: null,
+      classId: cid, seed: makeSeed(isRound2Class(cid)), phase: "setup", absent: {}, crews: [], swapPick: null,
       l2Open: false, progress: {}, stopWinners: {}, lastLog: "",
       blizzardTimer: 90, blizzardRunning: false, blizzardRevealed: false, activeBlizzardId: 1
     });
@@ -5115,6 +5122,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   }
 
   let wolfCtrl = { say() {}, react() {} };
+  let pendingWolfMsg = ""; // shown once by the next render
   let blizzardInterval = null;
 
   // =========================================================================
@@ -5919,6 +5927,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <div class="row">
             <span class="chip gold" style="font-size:1.05em">🔑 Session Seed: <strong>${esc(t.seed)}</strong></span>
+            ${isRound2Class(t.classId) ? `<span class="chip cranberry" style="font-size:1.05em">Students pick: <strong>${esc(cInfo.label)}</strong></span>` : ""}
             ${t.l2Open
               ? `<span class="chip pine" style="font-size:1.05em">🔓 Lesson 2 Word: <strong>${esc(l2Word)}</strong></span>`
               : `<button type="button" class="btn-pine" data-action="unlock-l2">🔓 Unlock Lesson 2 (Stops 4–6)</button>`}
@@ -6230,11 +6239,12 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     else app.innerHTML = renderStudent();
 
     const mount = document.getElementById("wolf-mount");
-    const wolfMsg = state.view === "landing"
+    const wolfMsg = pendingWolfMsg ? pendingWolfMsg : state.view === "landing"
       ? "Ho ho ho! Pick your class, Plickers number, and Elf role — or open the Sleigh Bridge!"
       : state.view === "teacher"
         ? (state.teacher.phase === "setup" ? "Tick off absent elves, deal the sleigh crews, and project our Arctic flight map!" : `Session Seed ${state.teacher.seed} is live! Type crew Verification Stamps as they finish each stop.`)
         : `Talk with your crew elves — nobody can crack all 3 locks without sharing screens!`;
+    pendingWolfMsg = "";
     wolfCtrl = window.SANTA_WOLF.mount(mount, wolfMsg);
 
     app.querySelectorAll("dialog").forEach(wireDialog);
@@ -6252,7 +6262,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         else if (act === "toggle-mute") { window.SANTA_WOLF.audio.setMuted(!window.SANTA_WOLF.audio.isMuted()); render(); }
         else if (act === "go-landing") { state.view = "landing"; render(); }
         else if (act === "enter-teacher") { state.view = "teacher"; saveTeacher(); render(); }
-        else if (act === "new-seed") { state.teacher.seed = makeSeed(); saveTeacher(); render(); }
+        else if (act === "new-seed") { state.teacher.seed = makeSeed(isRound2Class(state.teacher.classId)); saveTeacher(); render(); }
         else if (act === "go-live-map") { state.teacher.phase = "live"; saveTeacher(); render(); }
         else if (act === "change-class") { state.teacher.phase = "setup"; saveTeacher(); render(); document.getElementById("tch-class")?.focus(); }
         else if (act === "edit-attendance") { state.teacher.phase = "setup"; saveTeacher(); render(); }
@@ -6595,9 +6605,22 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       if (errEl) errEl.innerHTML = `<div class="feedback-msg try">Enter the 4-character Session Seed shown on Professor Wolf's board.</div>`;
       return;
     }
+    // The code decides the round: a Round 2 code moves a console still on the Round 1 class
+    // to that class's Round 2 (a fresh game, so its Round 1 ticks are cleared).
+    let moved = "";
+    if (isRound2Seed(seed) && !isRound2Class(s.classId)) {
+      const r2 = CFG.classes.find(c => c.id === `${s.classId}-R2`);
+      if (!r2) {
+        if (errEl) errEl.innerHTML = `<div class="feedback-msg try">That is a Round 2 code. Pick your class's "Round 2" in the Class menu.</div>`;
+        return;
+      }
+      Object.assign(s, { classId: r2.id, solved: {}, wrongTries: {}, bonusSolved: {}, waitUntil: {}, inst: {}, l2Input: "", l2Unlocked: false, stopId: 1 });
+      moved = r2.label;
+    }
     s.card = String(cNum);
     s.seed = seed;
     state.view = "student";
+    if (moved) pendingWolfMsg = `That is a Round 2 code, so I moved you to ${moved}. Fresh start!`;
     saveStudent();
     render();
   }
