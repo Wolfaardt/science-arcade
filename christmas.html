@@ -332,7 +332,7 @@ dialog::backdrop {
 
 <script>
 window.__WOLF_SVG__ = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 460\" width=\"440\" height=\"460\" id=\"pw-wolf\">\n  <defs>\n    <!-- Hand-inked storybook line wobble -->\n    <filter id=\"pw-ink-wobble\" x=\"-6%\" y=\"-6%\" width=\"112%\" height=\"112%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.032\" numOctaves=\"2\" seed=\"7\" result=\"noise\"/>\n      <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"1.35\" xChannelSelector=\"R\" yChannelSelector=\"G\"/>\n    </filter>\n    <!-- Watercolor / naturalist paper grain -->\n    <filter id=\"pw-paper-grain\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.52\" numOctaves=\"3\" seed=\"11\" result=\"grain\"/>\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 0.14 0\" in=\"grain\" result=\"tinted\"/>\n      <feComposite in=\"tinted\" in2=\"SourceGraphic\" operator=\"atop\"/>\n    </filter>\n    <!-- Vintage naturalist gradients -->\n    <radialGradient id=\"pw-fur-head\" cx=\"46%\" cy=\"36%\" r=\"62%\">\n      <stop offset=\"0%\" stop-color=\"#b7afa3\"/>\n      <stop offset=\"56%\" stop-color=\"#8b8378\"/>\n      <stop offset=\"100%\" stop-color=\"#665f55\"/>\n    </radialGradient>\n    <radialGradient id=\"pw-fur-muzzle\" cx=\"50%\" cy=\"40%\" r=\"58%\">\n      <stop offset=\"0%\" stop-color=\"#fdf9f1\"/>\n      <stop offset=\"68%\" stop-color=\"#efe6d6\"/>\n      <stop offset=\"100%\" stop-color=\"#d4c6b0\"/>\n    </radialGradient>\n    <linearGradient id=\"pw-coat-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"62%\" stop-color=\"#f5f1e7\"/>\n      <stop offset=\"100%\" stop-color=\"#e1d9c9\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-shirt-grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#f5eedf\"/>\n      <stop offset=\"100%\" stop-color=\"#dfd3bc\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-tweed-grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#a27549\"/>\n      <stop offset=\"100%\" stop-color=\"#704d2d\"/>\n    </linearGradient>\n    <pattern id=\"pw-tweed-weave\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M0 0 H8 V8 H0 Z\" fill=\"url(#pw-tweed-grad)\"/>\n      <path d=\"M0 4 L4 0 M4 8 L8 4\" stroke=\"#53371e\" stroke-width=\"0.95\" opacity=\"0.34\"/>\n      <path d=\"M0 4 L4 8 M4 0 L8 4\" stroke=\"#cfa274\" stroke-width=\"0.75\" opacity=\"0.26\"/>\n    </pattern>\n    <radialGradient id=\"pw-eye-amber\" cx=\"42%\" cy=\"38%\" r=\"58%\">\n      <stop offset=\"0%\" stop-color=\"#f2b644\"/>\n      <stop offset=\"65%\" stop-color=\"#c67818\"/>\n      <stop offset=\"100%\" stop-color=\"#773e08\"/>\n    </radialGradient>\n    <linearGradient id=\"pw-flask-liquid\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#76c7f6\"/>\n      <stop offset=\"100%\" stop-color=\"#2e7cb8\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-wood-pointer\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#7d4a26\"/>\n      <stop offset=\"100%\" stop-color=\"#c88d55\"/>\n    </linearGradient>\n    <radialGradient id=\"pw-nose-grad\" cx=\"40%\" cy=\"32%\" r=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#4e4b49\"/>\n      <stop offset=\"60%\" stop-color=\"#252220\"/>\n      <stop offset=\"100%\" stop-color=\"#11100f\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Ground shadow under bust -->\n  <ellipse id=\"pw-shadow\" cx=\"205\" cy=\"444\" rx=\"128\" ry=\"12\" fill=\"#3a2f22\" opacity=\"0.10\"/>\n\n  <!-- ================= LAYER: BODY & LAB COAT ================= -->\n  <g id=\"pw-layer-body\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Back coat collar shadow -->\n    <path d=\"M135 256 C165 244, 245 244, 275 256 L290 296 L120 296 Z\" fill=\"#dcd4c4\" stroke=\"#3b3229\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n    <!-- Field shirt & herringbone tweed waistcoat -->\n    <path d=\"M158 262 L252 262 L262 430 L148 430 Z\" fill=\"url(#pw-shirt-grad)\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M164 268 L205 316 L246 268 L256 430 L154 430 Z\" fill=\"url(#pw-tweed-weave)\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n    <!-- Waistcoat seam & buttons -->\n    <path d=\"M205 316 L205 430\" stroke=\"#3b3229\" stroke-width=\"1.8\"/>\n    <circle cx=\"205\" cy=\"336\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"364\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"392\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"418\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <!-- Open-collar cream field shirt (no bow tie) -->\n    <path d=\"M168 256 L192 296 L205 312 L218 296 L242 256 L232 246 L205 262 L178 246 Z\" fill=\"url(#pw-shirt-grad)\" stroke=\"#3b3229\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n    <path d=\"M205 266 L205 312\" stroke=\"#5c4f41\" stroke-width=\"1.6\"/>\n    <circle cx=\"205\" cy=\"288\" r=\"2.6\" fill=\"#e6dcc6\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n\n    <!-- Lab coat left & right panels -->\n    <path d=\"M138 256 C106 270, 88 308, 84 366 L80 434 L166 434 L172 346 L146 280 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M272 256 C304 270, 322 308, 326 366 L330 434 L244 434 L238 346 L264 280 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <!-- Lab coat lapels & naturalist ink fold hatching -->\n    <path d=\"M138 256 L176 346 L154 352 L126 300 L142 292 L126 278 Z\" fill=\"#f9f6ee\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n    <path d=\"M272 256 L234 346 L256 352 L284 300 L268 292 L284 278 Z\" fill=\"#f9f6ee\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n    <path d=\"M114 335 C118 366, 114 402, 110 426 M124 352 L122 378\" fill=\"none\" stroke=\"#9e9483\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <path d=\"M292 340 C288 370, 290 404, 294 426 M282 356 L284 382\" fill=\"none\" stroke=\"#9e9483\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <!-- Coat buttons & lower pockets -->\n    <circle cx=\"156\" cy=\"368\" r=\"4.5\" fill=\"#ede6d6\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    <circle cx=\"154\" cy=\"402\" r=\"4.5\" fill=\"#ede6d6\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    <path d=\"M92 384 L148 384 L146 426 C146 430, 94 430, 92 426 Z\" fill=\"#f1ece0\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M262 384 L318 384 L316 426 C314 430, 264 430, 262 426 Z\" fill=\"#f1ece0\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n\n    <!-- Chest pocket with leather field notebook & colored pencils -->\n    <g id=\"pw-chest-pocket\" transform=\"translate(248, 316)\">\n      <path d=\"M4 -20 L23 -24 L27 12 L7 14 Z\" fill=\"#b86b43\" stroke=\"#3b3229\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n      <path d=\"M7 -17 L21 -20\" stroke=\"#faf3e3\" stroke-width=\"2\"/>\n      <!-- Blue, red & ochre pencils -->\n      <path d=\"M25 -25 L30 -25 L30 12 L25 12 Z\" fill=\"#3a7ab8\" stroke=\"#3b3229\" stroke-width=\"1.5\"/>\n      <polygon points=\"25,-25 27.5,-33 30,-25\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.3\"/>\n      <polygon points=\"26.5,-30 27.5,-33 28.5,-30\" fill=\"#234d7a\"/>\n      <path d=\"M32 -21 L37 -20 L35 12 L30 12 Z\" fill=\"#c94b45\" stroke=\"#3b3229\" stroke-width=\"1.5\"/>\n      <polygon points=\"32,-21 35,-29 37,-20\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.3\"/>\n      <polygon points=\"34,-26 35,-29 36,-25.5\" fill=\"#82221d\"/>\n      <path d=\"M38 -16 L42 -15 L40 12 L36 12 Z\" fill=\"#d9a13b\" stroke=\"#3b3229\" stroke-width=\"1.4\"/>\n      <polygon points=\"38,-16 40.5,-23 42,-15\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n      <!-- Pocket front -->\n      <path d=\"M0 0 L44 0 L42 42 C41 48, 3 48, 2 42 Z\" fill=\"#f5f0e5\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M0 7 L44 7\" stroke=\"#b9af9d\" stroke-width=\"1.3\"/>\n    </g>\n\n    <!-- Fluffy silver-cream neck ruff over open collar -->\n    <path d=\"M148 228 C144 252, 164 268, 182 262 C192 272, 218 272, 228 262 C246 268, 266 252, 262 228 Z\"\n          fill=\"url(#pw-fur-muzzle)\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M168 248 L173 257 M189 253 L191 262 M205 252 L205 262 M221 253 L219 262 M242 248 L237 257\" stroke=\"#8e806d\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- ================= POSE GROUPS (ONLY ONE VISIBLE AT A TIME) ================= -->\n\n  <!-- POSE 1: NEUTRAL -->\n  <g id=\"pw-pose-neutral\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M84 388 C94 382, 110 382, 118 386\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M306 274 C338 308, 342 358, 314 388 C294 404, 260 396, 246 382 L254 358 C272 366, 294 366, 300 350 C306 332, 298 308, 286 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M248 358 C232 354, 218 362, 218 372 C218 384, 234 388, 248 384 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 2: EXPLAIN (Concept C signature open-paw gesture to the right) -->\n  <g id=\"pw-pose-explain\" class=\"pw-pose\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Left arm resting calmly -->\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M97 410 L97 418 M104 411 L104 419 M111 410 L111 418\" stroke=\"#3b3229\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n    <!-- Right arm sweeping warmly outward -->\n    <path d=\"M294 274 C326 296, 352 292, 376 266 L396 286 C366 320, 326 328, 286 306 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M374 268 L394 288 L402 280 L382 260 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <!-- Open gesturing wolf paw with pads -->\n    <g transform=\"translate(404, 256) rotate(-14)\">\n      <path d=\"M-12 18 C-20 8, -22 -6, -12 -10 C-6 -12, -4 -2, -4 4 C-4 -10, 4 -18, 10 -14 C14 -10, 10 0, 8 4 C14 -8, 22 -8, 22 2 C22 10, 14 14, 10 14 C16 14, 20 20, 14 26 C6 32, -8 28, -12 18 Z\"\n            fill=\"#a3998b\" stroke=\"#3b3229\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/>\n      <ellipse cx=\"1\" cy=\"18\" rx=\"6.5\" ry=\"5.5\" fill=\"#63584b\"/>\n      <circle cx=\"-8\" cy=\"6\" r=\"2.2\" fill=\"#63584b\"/>\n      <circle cx=\"3\" cy=\"2\" r=\"2.2\" fill=\"#63584b\"/>\n      <circle cx=\"11\" cy=\"8\" r=\"2.2\" fill=\"#63584b\"/>\n    </g>\n  </g>\n\n  <!-- POSE 3: POINT (articulated right pointer arm aims smoothly at target) -->\n  <g id=\"pw-pose-point\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <g id=\"pw-arm-pointer\" style=\"transform-origin: 294px 292px;\">\n      <path d=\"M294 272 C322 276, 354 282, 372 284 L370 314 C344 314, 314 312, 288 306 Z\"\n            fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M368 284 L378 285 L376 314 L366 314 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <line x1=\"354\" y1=\"306\" x2=\"434\" y2=\"274\" stroke=\"#3b3229\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n      <line x1=\"354\" y1=\"306\" x2=\"434\" y2=\"274\" stroke=\"url(#pw-wood-pointer)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n      <path d=\"M376 286 C394 284, 404 294, 398 306 C392 314, 378 314, 374 308 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M385 292 C392 292, 395 296, 393 301\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    </g>\n  </g>\n\n  <!-- POSE 4: FLASK (holding bubbling blue conical flask) -->\n  <g id=\"pw-pose-flask\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 312, 82 362, 118 378 L156 382 L160 356 L128 348 C116 334, 118 306, 126 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M306 274 C334 308, 330 354, 294 366 L248 352 L254 328 L286 334 C298 322, 296 304, 286 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <g id=\"pw-flask-prop\" transform=\"translate(205, 344)\">\n      <circle cx=\"0\" cy=\"-58\" r=\"5\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.85\"/>\n      <circle cx=\"9\" cy=\"-72\" r=\"7\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.85\"/>\n      <circle cx=\"-6\" cy=\"-84\" r=\"4\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.8\"/>\n      <path d=\"M-12 -46 L12 -46 L12 -22 L42 36 C45 42, 41 48, 34 48 L-34 48 C-41 48, -45 42, -42 36 L-12 -22 Z\"\n            fill=\"#eef8ff\" fill-opacity=\"0.72\" stroke=\"#3b3229\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n      <path d=\"M-24 6 L24 6 L40 36 C42 40, 39 45, 33 45 L-33 45 C-39 45, -42 40, -40 36 Z\"\n            fill=\"url(#pw-flask-liquid)\" opacity=\"0.88\"/>\n      <ellipse cx=\"0\" cy=\"6\" rx=\"24\" ry=\"4.5\" fill=\"#9cd8fb\" stroke=\"#2e7cb8\" stroke-width=\"1.3\"/>\n      <path d=\"M-12 -50 H12 A3 3 0 0 1 12 -44 H-12 A3 3 0 0 1 -12 -50 Z\" fill=\"#ffffff\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <path d=\"M-18 14 L-30 36\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\"0.75\"/>\n    </g>\n    <path d=\"M156 356 C174 352, 184 364, 178 378 C170 388, 154 386, 150 376 Z\" fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M254 326 C234 322, 222 332, 228 346 C234 356, 250 354, 256 344 Z\" fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 5: THINK (paw resting thoughtfully on chin) -->\n  <g id=\"pw-pose-think\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M304 276 C334 306, 336 348, 306 364 C282 374, 260 350, 248 308 L234 258 L260 250 L280 318 C288 326, 298 318, 296 302 L286 290\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M234 258 L260 250 L263 260 L237 268 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.8\"/>\n    <path d=\"M226 232 C236 226, 252 232, 256 248 C258 258, 244 264, 232 256 C224 250, 220 238, 226 232 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 6: CELEBRATE (both paws raised happily) -->\n  <g id=\"pw-pose-celebrate\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M116 266 C80 264, 48 242, 46 206 L78 202 C82 224, 98 238, 134 246 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M46 206 L78 202 L80 212 L48 216 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <g transform=\"translate(60, 184) rotate(-12)\">\n      <path d=\"M-12 18 C-18 4, -14 -14, -4 -14 C2 -14, 4 -4, 4 2 C6 -10, 16 -12, 18 0 C20 12, 12 22, 0 24 C-8 24, -10 22, -12 18 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <ellipse cx=\"2\" cy=\"11\" rx=\"6\" ry=\"5\" fill=\"#63584b\"/>\n    </g>\n    <path d=\"M294 266 C330 264, 362 242, 364 206 L332 202 C328 224, 312 238, 276 246 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M364 206 L332 202 L330 212 L362 216 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <g transform=\"translate(350, 184) rotate(12)\">\n      <path d=\"M12 18 C18 4, 14 -14, 4 -14 C-2 -14, -4 -4, -4 2 C-6 -10, -16 -12, -18 0 C-20 12, -12 22, 0 24 C8 24, 10 22, 12 18 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <ellipse cx=\"-2\" cy=\"11\" rx=\"6\" ry=\"5\" fill=\"#63584b\"/>\n    </g>\n  </g>\n\n  <!-- ================= LAYER: HEAD & FACE ================= -->\n  <g id=\"pw-layer-head\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Silver-tufted wolf ears -->\n    <path d=\"M134 114 C122 70, 128 38, 142 28 C162 42, 178 72, 182 102 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M142 98 C136 72, 138 50, 145 42 C156 54, 166 76, 170 96 Z\"\n          fill=\"#dfd0be\" stroke=\"#6c5d4c\" stroke-width=\"1.4\"/>\n    <path d=\"M149 82 L162 78 M146 68 L158 66\" stroke=\"#b9afa0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <path d=\"M276 114 C288 70, 282 38, 268 28 C248 42, 232 72, 228 102 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M268 98 C274 72, 272 50, 265 42 C254 54, 244 76, 240 96 Z\"\n          fill=\"#dfd0be\" stroke=\"#6c5d4c\" stroke-width=\"1.4\"/>\n    <path d=\"M261 82 L248 78 M264 68 L252 66\" stroke=\"#b9afa0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <!-- Head silhouette with silver cheek tufts -->\n    <path d=\"M168 94 C188 84, 222 84, 242 94 C264 106, 276 132, 278 156\n             L292 164 L276 174 L288 186 L270 194\n             C260 226, 236 244, 205 244 C174 244, 150 226, 140 194\n             L122 186 L134 174 L118 164 L132 156\n             C134 132, 146 106, 168 94 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n\n    <!-- Fine naturalist hatching strokes on forehead & cheeks -->\n    <path d=\"M196 104 L193 116 M205 100 L205 114 M214 104 L217 116\" stroke=\"#5b5145\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n    <path d=\"M138 158 L149 162 M134 178 L146 177 M272 158 L261 162 M276 178 L264 177\" stroke=\"#5b5145\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.65\"/>\n    <path d=\"M150 109 L154 118 M260 109 L256 118\" stroke=\"#d9d1c5\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <!-- Cream cheek & muzzle mask -->\n    <path d=\"M138 176 C144 162, 166 154, 184 166 C192 148, 198 134, 205 134 C212 134, 218 148, 226 166\n             C244 154, 266 162, 272 176 C268 206, 242 238, 205 238 C168 238, 142 206, 138 176 Z\"\n          fill=\"url(#pw-fur-muzzle)\" stroke=\"#8c7d6b\" stroke-width=\"1.4\" filter=\"url(#pw-paper-grain)\"/>\n\n    <!-- Whiskers -->\n    <path d=\"M164 196 L124 192 M162 204 L126 208 M246 196 L286 192 M248 204 L284 208\"\n          stroke=\"#5c5145\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n\n    <!-- Nose -->\n    <path d=\"M190 176 C190 167, 220 167, 220 176 C220 186, 211 193, 205 193 C199 193, 190 186, 190 176 Z\"\n          fill=\"url(#pw-nose-grad)\" stroke=\"#1a1715\" stroke-width=\"1.6\"/>\n    <ellipse cx=\"199\" cy=\"174\" rx=\"4.5\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.45\"/>\n\n    <!-- ================= EYES (3 STATES) ================= -->\n    <g id=\"pw-eyes-open\" class=\"pw-eye\">\n      <ellipse cx=\"172\" cy=\"144\" rx=\"14\" ry=\"12\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <ellipse cx=\"238\" cy=\"144\" rx=\"14\" ry=\"12\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <g id=\"pw-pupils\">\n        <circle cx=\"173\" cy=\"144\" r=\"8.2\" fill=\"url(#pw-eye-amber)\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n        <circle cx=\"173.5\" cy=\"144\" r=\"4.2\" fill=\"#1d1814\"/>\n        <circle cx=\"170.5\" cy=\"141\" r=\"2.2\" fill=\"#ffffff\"/>\n        <circle cx=\"239\" cy=\"144\" r=\"8.2\" fill=\"url(#pw-eye-amber)\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n        <circle cx=\"239.5\" cy=\"144\" r=\"4.2\" fill=\"#1d1814\"/>\n        <circle cx=\"236.5\" cy=\"141\" r=\"2.2\" fill=\"#ffffff\"/>\n      </g>\n    </g>\n\n    <g id=\"pw-eyes-half\" class=\"pw-eye\" style=\"display:none\">\n      <ellipse cx=\"172\" cy=\"144\" rx=\"14\" ry=\"11\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <circle cx=\"173\" cy=\"146\" r=\"7\" fill=\"url(#pw-eye-amber)\"/>\n      <circle cx=\"173.5\" cy=\"146\" r=\"3.6\" fill=\"#1d1814\"/>\n      <path d=\"M157 144 C164 132, 180 132, 187 144 Z\" fill=\"#8b8378\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <ellipse cx=\"238\" cy=\"144\" rx=\"14\" ry=\"11\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <circle cx=\"239\" cy=\"146\" r=\"7\" fill=\"url(#pw-eye-amber)\"/>\n      <circle cx=\"239.5\" cy=\"146\" r=\"3.6\" fill=\"#1d1814\"/>\n      <path d=\"M223 144 C230 132, 246 132, 253 144 Z\" fill=\"#8b8378\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    </g>\n\n    <g id=\"pw-eyes-blink\" class=\"pw-eye\" style=\"display:none\">\n      <path d=\"M158 145 C165 151, 179 151, 186 145\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n      <path d=\"M224 145 C231 151, 245 151, 252 145\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- ================= MOODS / EYEBROWS (5 STATES) ================= -->\n    <g id=\"pw-mood-friendly\" class=\"pw-mood\">\n      <path d=\"M156 125 C166 118, 178 119, 186 125\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 125 C232 119, 244 118, 254 125\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-curious\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M156 127 C166 123, 178 123, 186 127\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 121 C234 111, 246 112, 256 120\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-excited\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M154 119 C165 109, 178 110, 186 119\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 119 C232 110, 245 109, 256 119\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <ellipse cx=\"154\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.32\"/>\n      <ellipse cx=\"256\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.32\"/>\n    </g>\n    <g id=\"pw-mood-puzzled\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M156 122 C166 125, 178 128, 186 131\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 131 C232 128, 244 125, 254 122\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-aha\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M154 118 C165 108, 178 109, 186 118\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 118 C232 109, 245 108, 256 118\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <ellipse cx=\"154\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.34\"/>\n      <ellipse cx=\"256\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.34\"/>\n      <path d=\"M296 72 L308 64 M302 88 L318 88 M294 102 L306 108\" stroke=\"#d99a00\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Round brass naturalist spectacles -->\n    <g id=\"pw-glasses\">\n      <circle cx=\"172\" cy=\"146\" r=\"22\" fill=\"#ffffff\" fill-opacity=\"0.16\" stroke=\"#9a7438\" stroke-width=\"3.4\"/>\n      <circle cx=\"238\" cy=\"146\" r=\"22\" fill=\"#ffffff\" fill-opacity=\"0.16\" stroke=\"#9a7438\" stroke-width=\"3.4\"/>\n      <circle cx=\"172\" cy=\"146\" r=\"23.5\" fill=\"none\" stroke=\"#533d1b\" stroke-width=\"0.9\" opacity=\"0.5\"/>\n      <circle cx=\"238\" cy=\"146\" r=\"23.5\" fill=\"none\" stroke=\"#533d1b\" stroke-width=\"0.9\" opacity=\"0.5\"/>\n      <path d=\"M194 144 C200 139, 210 139, 216 144\" fill=\"none\" stroke=\"#9a7438\" stroke-width=\"3.1\"/>\n      <path d=\"M138 139 L150 144 M260 144 L272 139\" stroke=\"#9a7438\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n      <path d=\"M159 134 C163 130, 168 130, 172 132\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\" opacity=\"0.72\"/>\n      <path d=\"M225 134 C229 130, 234 130, 238 132\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\" opacity=\"0.72\"/>\n    </g>\n\n    <!-- ================= MOUTH VISEMES (7 STATES) ================= -->\n    <path id=\"pw-philtrum\" d=\"M205 193 L205 204\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n\n    <g id=\"pw-mouth-closed\" class=\"pw-mouth\">\n      <path d=\"M181 202 C191 211, 200 210, 205 204 C210 210, 219 211, 229 202\"\n            fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"pw-mouth-slight\" class=\"pw-mouth\" style=\"display:none\">\n      <ellipse cx=\"205\" cy=\"209\" rx=\"14\" ry=\"4.5\" fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.2\"/>\n    </g>\n\n    <g id=\"pw-mouth-ah\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M182 202 C194 206, 216 206, 228 202 C226 226, 216 231, 205 231 C194 231, 184 226, 182 202 Z\"\n            fill=\"#4d1a1d\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n      <path d=\"M188 203 L191 209 L195 204 L215 204 L219 209 L222 203 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M192 224 C198 216, 212 216, 218 224 C212 229, 198 229, 192 224 Z\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-ee\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M177 202 C192 204, 218 204, 233 202 C230 217, 220 221, 205 221 C190 221, 180 217, 177 202 Z\"\n            fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M182 204 C195 206, 215 206, 228 204 L225 210 C214 212, 196 212, 185 210 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M193 217 C200 213, 210 213, 217 217 Z\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-oo\" class=\"pw-mouth\" style=\"display:none\">\n      <ellipse cx=\"205\" cy=\"212\" rx=\"10\" ry=\"11\" fill=\"#4d1a1d\" stroke=\"#3b3229\" stroke-width=\"2.4\"/>\n      <ellipse cx=\"205\" cy=\"217\" rx=\"5\" ry=\"3.5\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-fv\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M184 203 C196 205, 214 205, 226 203 C224 212, 214 215, 205 215 C196 215, 186 212, 184 203 Z\"\n            fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M190 204 L220 204 L218 210 L192 210 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M188 212 C198 209, 212 209, 222 212\" fill=\"none\" stroke=\"#b99c85\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"pw-mouth-smile\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M174 198 C190 207, 220 207, 236 198 C231 223, 218 228, 205 228 C192 228, 179 223, 174 198 Z\"\n            fill=\"#531d20\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n      <path d=\"M181 201 C195 207, 215 207, 229 201 L224 208 C213 210, 197 210, 186 208 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M191 221 C198 213, 212 213, 219 221 C212 226, 198 226, 191 221 Z\" fill=\"#e07c7f\"/>\n      <path d=\"M170 196 C173 199, 175 201, 177 202 M240 196 C237 199, 235 201, 233 202\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n</svg>\n";
-window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label": "6F · Grade 6 Science", "track": "g06", "cards": [{"code": "6F-01", "num": 1}, {"code": "6F-02", "num": 2}, {"code": "6F-03", "num": 3}, {"code": "6F-04", "num": 4}, {"code": "6F-05", "num": 5}, {"code": "6F-06", "num": 6}, {"code": "6F-07", "num": 7}, {"code": "6F-08", "num": 8}, {"code": "6F-09", "num": 9}, {"code": "6F-10", "num": 10}, {"code": "6F-11", "num": 11}, {"code": "6F-12", "num": 12}, {"code": "6F-13", "num": 13}, {"code": "6F-14", "num": 14}, {"code": "6F-15", "num": 15}, {"code": "6F-16", "num": 16}, {"code": "6F-17", "num": 17}, {"code": "6F-18", "num": 18}, {"code": "6F-19", "num": 19}, {"code": "6F-20", "num": 20}, {"code": "6F-21", "num": 21}, {"code": "6F-22", "num": 22}]}, {"id": "7F", "label": "7F · Grade 7 Science", "track": "g07", "cards": [{"code": "7F-01", "num": 1}, {"code": "7F-02", "num": 2}, {"code": "7F-03", "num": 3}, {"code": "7F-04", "num": 4}, {"code": "7F-05", "num": 5}, {"code": "7F-06", "num": 6}, {"code": "7F-07", "num": 7}, {"code": "7F-08", "num": 8}, {"code": "7F-09", "num": 9}, {"code": "7F-10", "num": 10}, {"code": "7F-11", "num": 11}, {"code": "7F-12", "num": 12}, {"code": "7F-13", "num": 13}, {"code": "7F-14", "num": 14}, {"code": "7F-15", "num": 15}, {"code": "7F-16", "num": 16}, {"code": "7F-17", "num": 17}, {"code": "7F-18", "num": 18}]}, {"id": "8F", "label": "8F · Grade 8 Science", "track": "g08", "cards": [{"code": "8F-01", "num": 1}, {"code": "8F-02", "num": 2}, {"code": "8F-03", "num": 3}, {"code": "8F-04", "num": 4}, {"code": "8F-05", "num": 5}, {"code": "8F-06", "num": 6}, {"code": "8F-07", "num": 7}, {"code": "8F-08", "num": 8}, {"code": "8F-10", "num": 10}, {"code": "8F-11", "num": 11}, {"code": "8F-12", "num": 12}, {"code": "8F-13", "num": 13}, {"code": "8F-14", "num": 14}, {"code": "8F-15", "num": 15}, {"code": "8F-16", "num": 16}, {"code": "8F-17", "num": 17}, {"code": "8F-18", "num": 18}, {"code": "8F-19", "num": 19}]}, {"id": "9-0620", "label": "Grade 9 · 0620 Chemistry", "track": "g9-igcse1", "cards": [{"code": "9B-01", "num": 1}, {"code": "9A-04", "num": 4}, {"code": "9A-05", "num": 5}, {"code": "9A-06", "num": 6}, {"code": "9A-07", "num": 7}, {"code": "9B-03", "num": 3}, {"code": "9B-04", "num": 4}, {"code": "9A-09", "num": 9}, {"code": "9A-10", "num": 10}, {"code": "9B-06", "num": 6}, {"code": "9B-07", "num": 7}, {"code": "9B-10", "num": 10}, {"code": "9B-11", "num": 11}]}, {"id": "9-0654", "label": "Grade 9 · 0654 Co-ordinated", "track": "g9-0654", "cards": [{"code": "9A-01", "num": 1}, {"code": "9A-02", "num": 2}, {"code": "9A-03", "num": 3}, {"code": "9A-08", "num": 8}, {"code": "9B-02", "num": 2}, {"code": "9B-05", "num": 5}, {"code": "9A-11", "num": 11}, {"code": "9A-12", "num": 12}, {"code": "9B-08", "num": 8}, {"code": "9B-09", "num": 9}, {"code": "9A-13", "num": 13}, {"code": "9A-14", "num": 14}]}, {"id": "10A", "label": "10A · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10A-01", "num": 1}, {"code": "10A-02", "num": 2}, {"code": "10A-03", "num": 3}, {"code": "10A-04", "num": 4}, {"code": "10A-05", "num": 5}, {"code": "10A-06", "num": 6}, {"code": "10A-07", "num": 7}, {"code": "10A-08", "num": 8}, {"code": "10A-09", "num": 9}, {"code": "10A-10", "num": 10}, {"code": "10A-11", "num": 11}, {"code": "10A-12", "num": 12}, {"code": "10A-13", "num": 13}, {"code": "10A-14", "num": 14}, {"code": "10A-15", "num": 15}]}, {"id": "10B", "label": "10B · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10B-01", "num": 1}, {"code": "10B-02", "num": 2}, {"code": "10B-03", "num": 3}, {"code": "10B-04", "num": 4}, {"code": "10B-05", "num": 5}, {"code": "10B-06", "num": 6}, {"code": "10B-07", "num": 7}, {"code": "10B-08", "num": 8}, {"code": "10B-09", "num": 9}, {"code": "10B-10", "num": 10}, {"code": "10B-11", "num": 11}, {"code": "10B-12", "num": 12}, {"code": "10B-13", "num": 13}, {"code": "10B-14", "num": 14}, {"code": "10B-15", "num": 15}, {"code": "10B-16", "num": 16}]}]};
+window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label": "6F · Grade 6 Science", "track": "g06", "cards": [{"code": "6F-01", "num": 1}, {"code": "6F-02", "num": 2}, {"code": "6F-03", "num": 3}, {"code": "6F-04", "num": 4}, {"code": "6F-05", "num": 5}, {"code": "6F-06", "num": 6}, {"code": "6F-07", "num": 7}, {"code": "6F-08", "num": 8}, {"code": "6F-09", "num": 9}, {"code": "6F-10", "num": 10}, {"code": "6F-11", "num": 11}, {"code": "6F-12", "num": 12}, {"code": "6F-13", "num": 13}, {"code": "6F-14", "num": 14}, {"code": "6F-15", "num": 15}, {"code": "6F-16", "num": 16}, {"code": "6F-17", "num": 17}, {"code": "6F-18", "num": 18}, {"code": "6F-19", "num": 19}, {"code": "6F-20", "num": 20}, {"code": "6F-21", "num": 21}, {"code": "6F-22", "num": 22}]}, {"id": "7F", "label": "7F · Grade 7 Science", "track": "g07", "cards": [{"code": "7F-01", "num": 1}, {"code": "7F-02", "num": 2}, {"code": "7F-03", "num": 3}, {"code": "7F-04", "num": 4}, {"code": "7F-05", "num": 5}, {"code": "7F-06", "num": 6}, {"code": "7F-07", "num": 7}, {"code": "7F-08", "num": 8}, {"code": "7F-09", "num": 9}, {"code": "7F-10", "num": 10}, {"code": "7F-11", "num": 11}, {"code": "7F-12", "num": 12}, {"code": "7F-13", "num": 13}, {"code": "7F-14", "num": 14}, {"code": "7F-15", "num": 15}, {"code": "7F-16", "num": 16}, {"code": "7F-17", "num": 17}, {"code": "7F-18", "num": 18}]}, {"id": "8F", "label": "8F · Grade 8 Science", "track": "g08", "cards": [{"code": "8F-01", "num": 1}, {"code": "8F-02", "num": 2}, {"code": "8F-03", "num": 3}, {"code": "8F-04", "num": 4}, {"code": "8F-05", "num": 5}, {"code": "8F-06", "num": 6}, {"code": "8F-07", "num": 7}, {"code": "8F-08", "num": 8}, {"code": "8F-10", "num": 10}, {"code": "8F-11", "num": 11}, {"code": "8F-12", "num": 12}, {"code": "8F-13", "num": 13}, {"code": "8F-14", "num": 14}, {"code": "8F-15", "num": 15}, {"code": "8F-16", "num": 16}, {"code": "8F-17", "num": 17}, {"code": "8F-18", "num": 18}, {"code": "8F-19", "num": 19}]}, {"id": "9-0620", "label": "Grade 9 · 0620 Chemistry", "track": "g9-igcse1", "cards": [{"code": "9B-01", "num": 1}, {"code": "9A-04", "num": 4}, {"code": "9A-05", "num": 5}, {"code": "9A-06", "num": 6}, {"code": "9A-07", "num": 7}, {"code": "9B-03", "num": 3}, {"code": "9B-04", "num": 4}, {"code": "9A-09", "num": 9}, {"code": "9A-10", "num": 10}, {"code": "9B-06", "num": 6}, {"code": "9B-07", "num": 7}, {"code": "9B-10", "num": 10}, {"code": "9B-11", "num": 11}]}, {"id": "9-0654", "label": "Grade 9 · 0654 Co-ordinated", "track": "g9-0654", "cards": [{"code": "9A-01", "num": 1}, {"code": "9A-02", "num": 2}, {"code": "9A-03", "num": 3}, {"code": "9A-08", "num": 8}, {"code": "9B-02", "num": 2}, {"code": "9B-05", "num": 5}, {"code": "9A-11", "num": 11}, {"code": "9A-12", "num": 12}, {"code": "9B-08", "num": 8}, {"code": "9B-09", "num": 9}, {"code": "9A-13", "num": 13}, {"code": "9A-14", "num": 14}]}, {"id": "10A", "label": "10A · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10A-01", "num": 1}, {"code": "10A-02", "num": 2}, {"code": "10A-03", "num": 3}, {"code": "10A-04", "num": 4}, {"code": "10A-05", "num": 5}, {"code": "10A-06", "num": 6}, {"code": "10A-07", "num": 7}, {"code": "10A-08", "num": 8}, {"code": "10A-09", "num": 9}, {"code": "10A-10", "num": 10}, {"code": "10A-11", "num": 11}, {"code": "10A-12", "num": 12}, {"code": "10A-13", "num": 13}, {"code": "10A-14", "num": 14}, {"code": "10A-15", "num": 15}]}, {"id": "10B", "label": "10B · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10B-01", "num": 1}, {"code": "10B-02", "num": 2}, {"code": "10B-03", "num": 3}, {"code": "10B-04", "num": 4}, {"code": "10B-05", "num": 5}, {"code": "10B-06", "num": 6}, {"code": "10B-07", "num": 7}, {"code": "10B-08", "num": 8}, {"code": "10B-09", "num": 9}, {"code": "10B-10", "num": 10}, {"code": "10B-11", "num": 11}, {"code": "10B-12", "num": 12}, {"code": "10B-13", "num": 13}, {"code": "10B-14", "num": 14}, {"code": "10B-15", "num": 15}, {"code": "10B-16", "num": 16}]}, {"id": "6F-R2", "label": "6F · Round 2 (new stops)", "track": "g06r2", "cards": [{"code": "6F-01", "num": 1}, {"code": "6F-02", "num": 2}, {"code": "6F-03", "num": 3}, {"code": "6F-04", "num": 4}, {"code": "6F-05", "num": 5}, {"code": "6F-06", "num": 6}, {"code": "6F-07", "num": 7}, {"code": "6F-08", "num": 8}, {"code": "6F-09", "num": 9}, {"code": "6F-10", "num": 10}, {"code": "6F-11", "num": 11}, {"code": "6F-12", "num": 12}, {"code": "6F-13", "num": 13}, {"code": "6F-14", "num": 14}, {"code": "6F-15", "num": 15}, {"code": "6F-16", "num": 16}, {"code": "6F-17", "num": 17}, {"code": "6F-18", "num": 18}, {"code": "6F-19", "num": 19}, {"code": "6F-20", "num": 20}, {"code": "6F-21", "num": 21}, {"code": "6F-22", "num": 22}]}, {"id": "7F-R2", "label": "7F · Round 2 (new stops)", "track": "g07r2", "cards": [{"code": "7F-01", "num": 1}, {"code": "7F-02", "num": 2}, {"code": "7F-03", "num": 3}, {"code": "7F-04", "num": 4}, {"code": "7F-05", "num": 5}, {"code": "7F-06", "num": 6}, {"code": "7F-07", "num": 7}, {"code": "7F-08", "num": 8}, {"code": "7F-09", "num": 9}, {"code": "7F-10", "num": 10}, {"code": "7F-11", "num": 11}, {"code": "7F-12", "num": 12}, {"code": "7F-13", "num": 13}, {"code": "7F-14", "num": 14}, {"code": "7F-15", "num": 15}, {"code": "7F-16", "num": 16}, {"code": "7F-17", "num": 17}, {"code": "7F-18", "num": 18}]}, {"id": "8F-R2", "label": "8F · Round 2 (new stops)", "track": "g08r2", "cards": [{"code": "8F-01", "num": 1}, {"code": "8F-02", "num": 2}, {"code": "8F-03", "num": 3}, {"code": "8F-04", "num": 4}, {"code": "8F-05", "num": 5}, {"code": "8F-06", "num": 6}, {"code": "8F-07", "num": 7}, {"code": "8F-08", "num": 8}, {"code": "8F-10", "num": 10}, {"code": "8F-11", "num": 11}, {"code": "8F-12", "num": 12}, {"code": "8F-13", "num": 13}, {"code": "8F-14", "num": 14}, {"code": "8F-15", "num": 15}, {"code": "8F-16", "num": 16}, {"code": "8F-17", "num": 17}, {"code": "8F-18", "num": 18}, {"code": "8F-19", "num": 19}]}]};
 </script>
 <script>/* Santa Professor Wolf companion + festive sound effects for Operation: Save Santa Wolf's Sleigh! */
 (function () {
@@ -3436,6 +3436,1331 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   };
 })();
 </script>
+<script>/* Round 2 — "Frostbite Strikes Back!" — a fresh 6-stop replay for classes that finished Round 1
+ * in one lesson (7F, 17 Dec 2026); 6F and 8F get one too in case they do the same. New questions, mostly number locks that need clues from two or
+ * three screens, and wrongWaitS: a wrong answer freezes that lock for a few seconds so guessing
+ * through the options is slower than reading the crew's clues.
+ * Every fact, formula and number is drawn from each grade's Core Notes (Units 1–3).
+ */
+(function () {
+  window.CHRISTMAS_TRACKS = window.CHRISTMAS_TRACKS || {};
+
+  // =========================================================================
+  // GRADE 7 (7F) ROUND 2 — U01 Respiration · U02 Properties of materials · U03 Forces & energy
+  // =========================================================================
+  window.CHRISTMAS_TRACKS.g07r2 = {
+    id: "g07r2",
+    label: "Grade 7 (7F) · Round 2",
+    strap: "Round 2 · Frostbite Strikes Back! · Breathing · Solutions · Forces & Pressure",
+    classes: ["7F-R2"],
+    units: ["U01 Respiration", "U02 Properties of materials", "U03 Forces & energy"],
+    wrongWaitS: 20,
+    stops: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "Frostbite's Ice Cave",
+        unitTag: "U01 Breathing",
+        story: "Frostbite is back! Dasher sledged up the ice cave and is gasping. Count his breaths and check the lung rig before he flies again.",
+        instrument: {
+          kind: "respiration",
+          tubes: [
+            { id: "inhaled", label: "Cave Air (In)", limewater: "clear", co2: "0.04%", o2: "21%" },
+            { id: "exhaled", label: "Dasher's Breath", limewater: "milky", co2: "4%", o2: "16%" }
+          ]
+        },
+        variants: [
+          { breaths: 8, secs: 30, rateAns: 16 },
+          { breaths: 7, secs: 20, rateAns: 21 },
+          { breaths: 6, secs: 15, rateAns: 24 }
+        ],
+        roles: {
+          navigator: "Pull the diaphragm handle and test BOTH limewater tubes. Read out the carbon dioxide and oxygen figures for each tube.",
+          engineer: "Rate Rule: breathing rate = number of breaths in ONE minute. Counted for less than 60 s? Scale up: breaths ÷ seconds counted × 60. Gas Law: bigger volume → lower pressure; smaller volume → higher pressure. Air moves from higher to lower pressure.",
+          quartermaster: "Stopwatch Log: Dasher took {{breaths}} breaths in {{secs}} s after sledging up the ice cave.",
+          comms: "Muscle Memo: when you breathe OUT, the intercostal muscles and the diaphragm RELAX. Ask the Chief Engineer what that does to the volume and pressure in the chest."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "Calculate Dasher's breathing rate in breaths per minute:",
+            unit: "breaths/min",
+            ansKey: "rateAns",
+            tol: 0.5,
+            hint: "Use the Chief Engineer Elf's Rate Rule on the Quartermaster Elf's stopwatch log.",
+            explain: "Breathing rate is breaths in one minute, so scale the count up to 60 s: breaths ÷ seconds × 60."
+          },
+          {
+            type: "choice",
+            needs: ["navigator"],
+            prompt: "Compare the two tubes on the rig. How much MORE carbon dioxide is in breathed-out air than in breathed-in air?",
+            opts: [
+              "About 4 times more",
+              "About 10 times more",
+              "About 1000 times more",
+              "About 100 times more"
+            ],
+            ans: 3,
+            hint: "Ask the Navigator Elf for both CO₂ figures, then divide the bigger one by the smaller one.",
+            explain: "Breathed-in air has about 0.04% carbon dioxide and breathed-out air about 4%: 4 ÷ 0.04 = 100 times more, made by respiration in the cells."
+          },
+          {
+            type: "choice",
+            needs: ["engineer", "comms"],
+            prompt: "Which chain describes breathing OUT in the right order?",
+            opts: [
+              "Muscles contract → chest volume falls → pressure rises → air out",
+              "Muscles relax → chest volume rises → pressure falls → air out",
+              "Muscles relax → chest volume falls → pressure rises → air out",
+              "Muscles contract → chest volume rises → pressure falls → air out"
+            ],
+            ans: 2,
+            hint: "Start with the Comms Officer Elf's Muscle Memo, then follow the Chief Engineer Elf's Gas Law.",
+            explain: "Breathing out: the muscles relax, the chest volume decreases, so the pressure in the lungs increases and air is pushed out."
+          }
+        ]
+      },
+      {
+        id: 2,
+        lesson: 1,
+        title: "The Cocoa Concentration Crisis",
+        unitTag: "U02 Concentration & Solubility",
+        story: "Frostbite watered down the cocoa and stole the de-icer! Work out the cocoa's concentration and mix a saturated de-icer for the runway.",
+        instrument: {
+          kind: "chromatography",
+          pens: [
+            { id: "A", label: "Holly Green Pen", dyeDist: 2.1, spots: 1 },
+            { id: "B", label: "Frostbite's Ink", dyeDist: 3.3, spots: 2 },
+            { id: "C", label: "Tinsel Gold Pen", dyeDist: 4.8, spots: 1 }
+          ],
+          solventFront: 6.0
+        },
+        variants: [
+          { mass: 6, vol: 40, concAns: 15, salt: "copper sulfate", waterG: 50, dissAns: 16 },
+          { mass: 7, vol: 20, concAns: 35, salt: "sodium chloride", waterG: 250, dissAns: 90 },
+          { mass: 3, vol: 25, concAns: 12, salt: "potassium chlorate", waterG: 300, dissAns: 21 }
+        ],
+        roles: {
+          navigator: "Dip the strip and switch between the three pens. Count the spots each ink makes: one spot, or more than one?",
+          engineer: "Formulas: concentration in g/100 cm³ = mass of solute (g) ÷ volume of solution (cm³) × 100. Solubility is for 100 g of water: twice the water dissolves twice as much, half the water dissolves half as much.",
+          quartermaster: "Cocoa Tank: {{mass}} g of sugar was dissolved to make {{vol}} cm³ of solution. Solubility table at 20 °C (g per 100 g of water): calcium chloride 74 · sodium chloride 36 · copper sulfate 32 · potassium chlorate 7.",
+          comms: "Runway De-icer Order: make a SATURATED solution of {{salt}} using {{waterG}} g of water at 20 °C."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "Calculate the concentration of the sugar solution in the cocoa tank:",
+            unit: "g/100 cm³",
+            ansKey: "concAns",
+            tol: 0.2,
+            hint: "Divide the Quartermaster Elf's mass by the volume, then multiply by 100 (Chief Engineer Elf's formula).",
+            explain: "Concentration = mass ÷ volume × 100, giving grams of solute in every 100 cm³."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster", "comms"],
+            prompt: "What mass of {{salt}} dissolves in {{waterG}} g of water at 20 °C to make it saturated?",
+            unit: "g",
+            ansKey: "dissAns",
+            tol: 0.2,
+            hint: "Find {{salt}} in the Quartermaster Elf's table (per 100 g), then scale it to the Comms Officer Elf's {{waterG}} g of water.",
+            explain: "Solubility is given per 100 g of water, so scale it: mass = solubility × (mass of water ÷ 100)."
+          },
+          {
+            type: "choice",
+            needs: ["navigator"],
+            prompt: "On the strip, Frostbite's Ink makes two spots. What does that tell you about the ink?",
+            opts: [
+              "It is a pure substance made of one single dye",
+              "It is a mixture of at least two different dyes",
+              "It is pure, because both spots came from one pen",
+              "It is a mixture of exactly one dye and the water"
+            ],
+            ans: 1,
+            hint: "Ask the Navigator Elf how many spots a pure substance gives.",
+            explain: "A pure substance gives one spot. Two or more spots mean a mixture: the number of spots is the number of coloured substances."
+          }
+        ]
+      },
+      {
+        id: 3,
+        lesson: 1,
+        title: "The Runway Speed Trap",
+        unitTag: "U03 Speed & Moments",
+        story: "Frostbite tilted the loading beam and set a speed trap on the runway! Time the sleigh and balance the crates before take-off.",
+        instrument: {
+          kind: "lever_pressure",
+          leftForce: 500,
+          leftDist: 1.8,
+          rightForce: 300
+        },
+        variants: [
+          { speed: 12, dist: 840, timeAns: 70, leftF: 500, leftD: 1.8, rightF: 300, rightD: 3.0, momAns: 900 },
+          { speed: 15, dist: 1200, timeAns: 80, leftF: 450, leftD: 2.0, rightF: 600, rightD: 1.5, momAns: 900 },
+          { speed: 25, dist: 1500, timeAns: 60, leftF: 700, leftD: 1.5, rightF: 350, rightD: 3.0, momAns: 1050 }
+        ],
+        roles: {
+          navigator: "Slide the blue crate along the loading beam until the seesaw reads BALANCED. Read out its distance from the pivot.",
+          engineer: "Formula Triangle: speed = distance ÷ time, so time = distance ÷ speed and distance = speed × time. Moment = force × distance from the pivot, in N m.",
+          quartermaster: "Radar Log: the sleigh passed the speed trap at a steady {{speed}} m/s. The runway is {{dist}} m long.",
+          comms: "Loading Spec: the red crate weighs {{leftF}} N and sits {{leftD}} m left of the pivot. The blue crate weighs {{rightF}} N."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "How long, in seconds, does the sleigh take to cover the whole runway?",
+            unit: "s",
+            ansKey: "timeAns",
+            tol: 0.5,
+            hint: "Rearrange with the Chief Engineer Elf's formula triangle: time = distance ÷ speed.",
+            explain: "time = distance ÷ speed. Check: speed × time should give the runway length back."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "comms"],
+            prompt: "Calculate the moment of the red crate about the pivot:",
+            unit: "N m",
+            ansKey: "momAns",
+            tol: 1,
+            hint: "Multiply the Comms Officer Elf's red crate force by its distance from the pivot.",
+            explain: "Moment = force × distance from the pivot, in newton metres (N m)."
+          },
+          {
+            type: "number",
+            needs: ["navigator", "comms"],
+            prompt: "At what distance from the pivot does the blue crate balance the beam?",
+            unit: "m",
+            ansKey: "rightD",
+            tol: 0.05,
+            hint: "Find it on the Navigator Elf's beam, or calculate: red crate's moment ÷ blue crate's force.",
+            explain: "Balanced when the moments are equal: blue distance = red moment ÷ blue force. The heavier crate sits closer to the pivot."
+          }
+        ]
+      },
+      {
+        id: 4,
+        lesson: 2,
+        title: "The Snowdrift Pressure Pass",
+        unitTag: "U03 Pressure",
+        story: "Deep snowdrifts on the pass and a freezing night ahead! Check the trolley runners and the sealed water bottles before Frostbite's trap springs.",
+        instrument: {
+          kind: "lever_pressure",
+          mode: "pressure",
+          forceN: 1200,
+          narrowArea: 4,
+          wideArea: 24
+        },
+        variants: [
+          { weight: 400, wheels: 4, wheelArea: 2, pAns: 50 },
+          { weight: 900, wheels: 4, wheelArea: 5, pAns: 45 },
+          { weight: 600, wheels: 2, wheelArea: 10, pAns: 30 }
+        ],
+        roles: {
+          navigator: "Switch between the narrow blades and the wide snow-skis. Watch what happens to the pressure when only the area changes.",
+          engineer: "Pressure Law: pressure = force ÷ area. If a weight is shared equally between several runners, find the force on ONE runner first. Area in cm² gives pressure in N/cm².",
+          quartermaster: "Gift Trolley: total weight {{weight}} N, shared equally between {{wheels}} runners. Each runner touches the ice over {{wheelArea}} cm².",
+          comms: "Weather Report: tonight is much colder than the workshop. When a gas cools, its particles move more slowly, so they hit the walls of their container less often and less hard."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "Calculate the pressure under ONE trolley runner:",
+            unit: "N/cm²",
+            ansKey: "pAns",
+            tol: 0.5,
+            hint: "Share the Quartermaster Elf's weight between the runners first, then divide by one runner's area.",
+            explain: "Force on one runner = total weight ÷ number of runners. Then pressure = force ÷ area of one runner."
+          },
+          {
+            type: "choice",
+            needs: ["navigator", "engineer"],
+            prompt: "The narrow blades and the wide skis carry the same sleigh. Why do the narrow blades sink into the snow?",
+            opts: [
+              "Narrow blades add extra force, so the pressure rises",
+              "The same force acts on a smaller area, so pressure rises",
+              "The same force acts on a larger area, so pressure rises",
+              "Narrow blades make the sleigh lighter, so pressure falls"
+            ],
+            ans: 1,
+            hint: "Ask the Navigator Elf which number changed on the tester, and which stayed the same.",
+            explain: "The weight (force) is the same. A smaller area gives a bigger pressure, so the narrow blades sink."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "A sealed plastic water bottle is carried from the warm workshop into the freezing night. What happens, and why?",
+            opts: [
+              "It swells, because the cold air particles get bigger",
+              "It caves in, as the air inside has stopped moving",
+              "It caves in, as slower particles inside hit the walls less",
+              "It swells, because more air particles rush in through the lid"
+            ],
+            ans: 2,
+            hint: "Read the Comms Officer Elf's Weather Report: what do cooling particles do to the pressure inside?",
+            explain: "The air inside cools, its particles slow down and hit the walls less often and less hard, so the pressure inside falls and the air outside pushes the bottle in."
+          }
+        ]
+      },
+      {
+        id: 5,
+        lesson: 2,
+        title: "The Forged Gift Tag",
+        unitTag: "U02 Chromatography & Results",
+        story: "Frostbite forged a gift tag and scribbled on the lab notebook! Run the chromatogram and find the result that does not fit.",
+        instrument: {
+          kind: "chromatography",
+          pens: [
+            { id: "A", label: "Elf Blue Pen", dyeDist: 1.8, spots: 1 },
+            { id: "B", label: "Gift Tag Ink", dyeDist: 3.0, spots: 2 },
+            { id: "C", label: "Frostbite's Marker", dyeDist: 4.2, spots: 1 }
+          ],
+          solventFront: 6.0
+        },
+        variants: [
+          { pen: "Elf Blue Pen", rfAns: 0.30, a: 6, b: 9, c: 13, d: 13, e: 22, anomAns: 50 },
+          { pen: "Gift Tag Ink", rfAns: 0.50, a: 6, b: 4, c: 13, d: 17, e: 22, anomAns: 30 },
+          { pen: "Frostbite's Marker", rfAns: 0.70, a: 6, b: 9, c: 13, d: 17, e: 15, anomAns: 60 }
+        ],
+        roles: {
+          navigator: "Dip the strip. Choose a pen, then slide the ruler to the centre of its main spot and read the distance from the pencil start line.",
+          engineer: "Rf Rule: Rf = distance from start line to spot ÷ distance from start line to solvent front. No unit, always less than 1. Set-up Rule: the solvent must stay BELOW the start line and the spot.",
+          quartermaster: "Evidence Bag: the forged gift tag was written with the {{pen}}. Measure that pen's main spot!",
+          comms: "Lab Notebook (salt dissolved in 20 g of water): 20 °C → {{a}} g · 30 °C → {{b}} g · 40 °C → {{c}} g · 50 °C → {{d}} g · 60 °C → {{e}} g."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["navigator", "engineer", "quartermaster"],
+            prompt: "Calculate the Rf value of the main spot from the {{pen}} (to 2 d.p.):",
+            unit: "",
+            ansKey: "rfAns",
+            tol: 0.03,
+            hint: "The Navigator Elf measures the {{pen}}'s main spot; divide it by the solvent front distance.",
+            explain: "Rf = distance moved by the spot ÷ distance moved by the solvent front, both measured from the pencil start line."
+          },
+          {
+            type: "number",
+            needs: ["comms"],
+            prompt: "One result in the Comms Officer Elf's Lab Notebook does not fit the pattern. Type the temperature (°C) of that anomalous result:",
+            unit: "°C",
+            ansKey: "anomAns",
+            tol: 0.5,
+            hint: "As the temperature goes up, the mass that dissolves should go up too. Which result breaks that pattern?",
+            explain: "An anomaly is a result that does not fit the pattern. Repeat it, and leave it out when you calculate a mean."
+          },
+          {
+            type: "choice",
+            needs: ["engineer"],
+            prompt: "Frostbite set up a strip with the solvent ABOVE the ink spot. What will the elves see?",
+            opts: [
+              "The ink dissolves into the solvent in the beaker instead",
+              "The ink climbs the strip twice as fast and splits apart",
+              "The ink spot stays fixed because pencil holds it in place",
+              "The ink turns colourless but separates as normal anyway"
+            ],
+            ans: 0,
+            hint: "Check the Chief Engineer Elf's Set-up Rule. Where does the ink go if the solvent covers it?",
+            explain: "If the solvent covers the spot, the ink dissolves into the solvent in the beaker instead of moving up the paper, so there is no clear result."
+          }
+        ]
+      },
+      {
+        id: 6,
+        lesson: 2,
+        title: "The Return Flight Showdown",
+        unitTag: "U01–U03 Final Boss",
+        story: "Frostbite's last stand over Kazan! Read the flight recorder, check the engine forces and patch up Santa Wolf's blood report to win.",
+        instrument: {
+          kind: "respiration",
+          tubes: [
+            { id: "inhaled", label: "Kazan Night Air", limewater: "clear", co2: "0.04%", o2: "21%" },
+            { id: "exhaled", label: "Santa Wolf's Breath", limewater: "milky", co2: "4%", o2: "16%" }
+          ]
+        },
+        variants: [
+          { d1: 3, t1: 10, d2: 9, t2: 22, partAns: 0.5, thrust: 900, drag: 600 },
+          { d1: 2, t1: 6, d2: 14, t2: 26, partAns: 0.6, thrust: 1200, drag: 800 },
+          { d1: 1, t1: 4, d2: 10, t2: 16, partAns: 0.75, thrust: 750, drag: 500 }
+        ],
+        roles: {
+          navigator: "Run the bell jar and both limewater tubes one last time. Which tube's air has been through Santa Wolf's air sacs?",
+          engineer: "Graph Rule: speed for part of a journey = (later distance − earlier distance) ÷ (later time − earlier time). Distance in km and time in minutes give km/min. Force Rule: forces equal and opposite = balanced; not equal = unbalanced, so the speed changes.",
+          quartermaster: "Flight Recorder: {{d1}} km from Kazan at {{t1}} min, then {{d2}} km from Kazan at {{t2}} min. Engines: {{thrust}} N forward; air resistance {{drag}} N backward.",
+          comms: "Medical Kit: red blood cells have NO nucleus and NO mitochondria. In the lungs, haemoglobin joins with oxygen to make oxyhaemoglobin."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "Calculate the sleigh's speed between the two flight recorder readings:",
+            unit: "km/min",
+            ansKey: "partAns",
+            tol: 0.02,
+            hint: "Subtract the two distances and the two times first, then use the Chief Engineer Elf's Graph Rule.",
+            explain: "Speed for part of a journey = distance travelled in that part ÷ time taken for that part. km ÷ min gives km/min."
+          },
+          {
+            type: "choice",
+            needs: ["engineer", "quartermaster"],
+            prompt: "The engines push {{thrust}} N forward and air resistance pushes {{drag}} N back. What happens to the sleigh?",
+            opts: [
+              "Forces are balanced, so it keeps a steady speed",
+              "Forces are unbalanced, so it slows down gradually",
+              "Forces are balanced, so it stops in mid-air at once",
+              "Forces are unbalanced, so it speeds up going forward"
+            ],
+            ans: 3,
+            hint: "Compare the Quartermaster Elf's two engine forces using the Chief Engineer Elf's Force Rule.",
+            explain: "The forward force is bigger than the backward force, so the forces are unbalanced in the direction of movement and the sleigh speeds up."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Why does a red blood cell have NO mitochondria?",
+            opts: [
+              "So it does not use up the oxygen it is carrying",
+              "So it has more room to store glucose for the cells",
+              "So it can make its own haemoglobin from the oxygen",
+              "So it can squeeze its nucleus through capillaries"
+            ],
+            ans: 0,
+            hint: "Mitochondria are where respiration happens. What does respiration use up?",
+            explain: "Respiration happens in mitochondria and uses oxygen. With no mitochondria, the red blood cell does not use up the oxygen it is carrying."
+          }
+        ]
+      }
+    ],
+    blizzards: [
+      {
+        id: 1,
+        title: "Blizzard Alert #1 — Do Plants Breathe?",
+        prompt: "Frostbite says, \"Pine trees respire, so pine trees must breathe.\" Which statement shows why he is wrong?",
+        opts: [
+          "Plants only respire at night when their leaves are closed",
+          "Respiration is a reaction in cells; breathing moves air",
+          "Breathing happens in cells; respiration is muscle movement",
+          "Plants breathe through their roots instead of their leaves"
+        ],
+        ans: 1,
+        takeaway: "Breathing moves air in and out using muscles. Respiration is a chemical reaction in every living cell. Plants respire all the time, but they do not breathe."
+      },
+      {
+        id: 2,
+        title: "Blizzard Alert #2 — Has the Smell Stopped?",
+        prompt: "Gingerbread smell has spread evenly through the workshop. An elf says, \"The smell particles have stopped moving now.\" Is the elf right?",
+        opts: [
+          "Yes — diffusion ends because the particles run out of energy",
+          "Yes — evenly spread particles freeze in place in the room air",
+          "No — the particles keep moving; only the spreading stops",
+          "No — the particles now all move back towards the oven"
+        ],
+        ans: 2,
+        takeaway: "Diffusion stops when the concentration is equal everywhere, but the particles never stop moving."
+      }
+    ],
+    bonuses: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "Reindeer Bonus Crate #1",
+        prompt: "Why do the trachea and bronchi have rings of cartilage?",
+        opts: ["To hold the tube open", "To make sounds in the throat", "To warm the air going in", "To swap oxygen into blood"],
+        ans: 0,
+        explain: "The cartilage rings hold the tubes open, so they do not collapse when you breathe in."
+      },
+      {
+        id: 2,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #2",
+        prompt: "Which change makes a solution MORE concentrated?",
+        opts: ["Stirring it for longer", "Warming it in a water bath", "Evaporating some water", "Pouring it into a jug"],
+        ans: 2,
+        explain: "Only more solute or less solvent raises the concentration. Stirring and warming add no particles."
+      },
+      {
+        id: 3,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #3",
+        prompt: "Why is a dam wall wider at the bottom than at the top?",
+        opts: ["Water pressure is lowest at the bottom", "Water pressure increases with depth", "The top needs room for a road", "Cold water sinks and freezes there"],
+        ans: 1,
+        explain: "Pressure in a liquid increases with depth, so the wall must be strongest at the bottom."
+      }
+    ]
+  };
+  // =========================================================================
+  // GRADE 6 (6F) ROUND 2 — U01 Cells · U02 Materials & structure · U03 Forces & energy
+  // =========================================================================
+  window.CHRISTMAS_TRACKS.g06r2 = {
+    id: "g06r2",
+    label: "Grade 6 (6F) · Round 2",
+    strap: "Round 2 · Frostbite Strikes Back! · Cells · Atoms & Mixtures · Gravity, Tides & Energy",
+    classes: ["6F-R2"],
+    units: ["U01 Cells", "U02 Materials & structure", "U03 Forces & energy"],
+    wrongWaitS: 20,
+    stops: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "The Frosted Greenhouse",
+        unitTag: "U01 Cells & Specialised Cells",
+        story: "Frostbite is back and has frosted the greenhouse slides! Focus the microscope, count the cell parts and prove which cells are plant cells.",
+        instrument: {
+          kind: "microscope",
+          samples: [
+            { id: "leaf", name: "Mistletoe Palisade Cell", parts: ["Cell wall", "Cell membrane", "Cytoplasm", "Nucleus", "Mitochondria", "Sap vacuole", "Chloroplasts"], focusTarget: 62, desc: "Tall, thin leaf cell near the top of the leaf, packed with chloroplasts." },
+            { id: "root", name: "Fir Root Hair Cell", parts: ["Cell wall", "Cell membrane", "Cytoplasm", "Nucleus", "Mitochondria", "Sap vacuole"], focusTarget: 44, desc: "Long, thin root hair underground. Look closely: no chloroplasts!" },
+            { id: "blood", name: "Elf Red Blood Cell", parts: ["Cell membrane", "Cytoplasm", "Haemoglobin"], focusTarget: 76, desc: "Small, bendy disc full of haemoglobin, with no nucleus." }
+          ]
+        },
+        variants: [
+          { sample: "Mistletoe Palisade Cell", partsAns: 7 },
+          { sample: "Fir Root Hair Cell", partsAns: 6 },
+          { sample: "Mistletoe Palisade Cell", partsAns: 7 }
+        ],
+        roles: {
+          navigator: "Pick each specimen and turn the focus knob until it locks sharp. Then read out every part you can see, one by one.",
+          engineer: "Plant Check: look for the CELL WALL first. Every plant cell has one, even a root cell with no chloroplasts. Animal cells never have a cell wall or a large sap vacuole.",
+          quartermaster: "Sample Order: your crew must inspect the {{sample}} and count how many different parts it has.",
+          comms: "Airway Report: ciliated cells sweep mucus out of the airways. Their cilia beat all the time, and each ciliated cell has many mitochondria."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["navigator", "quartermaster"],
+            prompt: "Focus on the Quartermaster Elf's sample. How many different cell parts does the Navigator Elf see in it?",
+            unit: "parts",
+            ansKey: "partsAns",
+            tol: 0.1,
+            hint: "The Navigator Elf must focus the {{sample}} until it is sharp, then count the list of parts out loud.",
+            explain: "A palisade cell has all seven plant-cell parts. A root hair cell has six: it has no chloroplasts because it is underground in the dark."
+          },
+          {
+            type: "choice",
+            needs: ["navigator", "engineer"],
+            prompt: "The Fir Root Hair Cell has NO chloroplasts. Is it a plant cell or an animal cell?",
+            opts: [
+              "Animal cell, because it has no chloroplasts",
+              "Plant cell, because it has a cell wall and sap vacuole",
+              "Animal cell, because it lives underground in the dark",
+              "Plant cell, because it has a nucleus and mitochondria"
+            ],
+            ans: 1,
+            hint: "Use the Chief Engineer Elf's Plant Check on the parts the Navigator Elf reads out.",
+            explain: "It has a cell wall and a sap vacuole, so it is a plant cell. 'No chloroplasts' does not mean 'animal cell'."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Why does a ciliated cell have many mitochondria?",
+            opts: [
+              "They make the sticky mucus that traps dust and bacteria",
+              "They store cell sap so the cell stays firm and upright",
+              "They release the energy the cilia need to keep moving",
+              "They absorb light energy so the cilia can photosynthesise"
+            ],
+            ans: 2,
+            hint: "What is the job of mitochondria? What do beating cilia need?",
+            explain: "Mitochondria release energy from food. The cilia beat all the time, so the cell needs lots of energy."
+          }
+        ]
+      },
+      {
+        id: 2,
+        lesson: 1,
+        title: "The Frozen Formula Vault",
+        unitTag: "U02 Elements, Compounds & States",
+        story: "Frostbite scrambled the labels in the chemical vault! Count the atoms, name the compounds and explain the frozen heating curve.",
+        instrument: {
+          kind: "heating",
+          substances: [
+            { id: "water", name: "Sleigh Coolant (Pure Water)", mp: 0, bp: 100, formula: "H₂O" }
+          ]
+        },
+        variants: [
+          { tempC: -12, formula: "CuSO₄", formulaName: "copper sulfate", atomsAns: 6 },
+          { tempC: 30, formula: "MgCl₂", formulaName: "magnesium chloride", atomsAns: 3 },
+          { tempC: 105, formula: "CaCO₃", formulaName: "calcium carbonate", atomsAns: 5 }
+        ],
+        roles: {
+          navigator: "Slide the heater from −20 °C to 120 °C. Watch the particles, and find the two flat parts of the heating curve.",
+          engineer: "Formula Rule: a small number after a symbol counts the atoms of the element just before it. No number means one atom. Naming Rule: metal + non-metal + oxygen ends in -ate; only two elements ends in -ide.",
+          quartermaster: "Vault Label: the frozen crate holds {{formulaName}}, formula {{formula}}.",
+          comms: "Symbol Key: Ca = calcium · C = carbon · O = oxygen · Cu = copper · S = sulfur · Mg = magnesium · Cl = chlorine. A capital letter starts a new element."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster", "comms"],
+            prompt: "How many atoms in total are shown in the Quartermaster Elf's formula?",
+            unit: "atoms",
+            ansKey: "atomsAns",
+            tol: 0.1,
+            hint: "Split {{formula}} into elements with the Comms Officer Elf's Symbol Key, then add up the atoms using the Chief Engineer Elf's Formula Rule.",
+            explain: "Count every element: a small number after a symbol is the number of that atom; no number means one."
+          },
+          {
+            type: "choice",
+            needs: ["engineer", "comms"],
+            prompt: "Copper, sulfur and oxygen are bonded together in one compound. What is its name?",
+            opts: [
+              "Copper sulfide",
+              "Sulfur copperate",
+              "Copper sulfur oxide",
+              "Copper sulfate"
+            ],
+            ans: 3,
+            hint: "Metal first, then check the Chief Engineer Elf's Naming Rule for compounds with oxygen.",
+            explain: "Metal name first, and a compound of a metal, a non-metal and oxygen ends in -ate: copper sulfate (CuSO₄)."
+          },
+          {
+            type: "choice",
+            needs: ["navigator"],
+            prompt: "While the ice melts at 0 °C, the heating curve stays flat. Where does the heat energy go?",
+            opts: [
+              "It breaks the ice particles out of their regular pattern",
+              "It makes each ice particle itself expand and get bigger",
+              "It escapes because ice cannot take in any more energy",
+              "It is destroyed as the ice particles stop moving at 0 °C"
+            ],
+            ans: 0,
+            hint: "Ask the Navigator Elf to watch the particles just below and just above 0 °C.",
+            explain: "While a solid melts, the energy pulls the particles out of their regular pattern instead of raising the temperature."
+          }
+        ]
+      },
+      {
+        id: 3,
+        lesson: 1,
+        title: "The Moon Cargo Bay",
+        unitTag: "U03 Weight, Mass & Orbits",
+        story: "Frostbite is sending our gift sacks to the Moon Base! Work out each sack's mass, then its weight on the Moon, before the rocket leaves.",
+        instrument: {
+          kind: "planet",
+          planets: [
+            { id: "moon", name: "Moon Base", g: 1.6, air: "Vacuum (no air)" },
+            { id: "earth", name: "Earth (North Pole)", g: 10, air: "Atmosphere" },
+            { id: "mars", name: "Mars Depot", g: 3.7, air: "Thin air" }
+          ]
+        },
+        variants: [
+          { earthW: 40, massAns: 4, moonAns: 6.4 },
+          { earthW: 150, massAns: 15, moonAns: 24 },
+          { earthW: 80, massAns: 8, moonAns: 12.8 }
+        ],
+        roles: {
+          navigator: "Switch the gravity balance between the Moon, Earth and Mars. Read out each world's strength of gravity in N/kg.",
+          engineer: "Gravity Equation: weight (N) = mass (kg) × strength of gravity (N/kg). To find a mass, divide the weight by the strength of gravity. On Earth it is 10 N/kg.",
+          quartermaster: "Cargo Manifest: a sack of gifts weighs {{earthW}} N on Earth.",
+          comms: "Orbit Report: gravity always pulls towards the centre of the bigger mass. The Sun holds the planets in orbit; the Earth holds the Moon. Space is a vacuum, so there is no air resistance."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "What is the MASS of the sack of gifts?",
+            unit: "kg",
+            ansKey: "massAns",
+            tol: 0.1,
+            hint: "Mass = weight ÷ strength of gravity. Use Earth's 10 N/kg.",
+            explain: "Mass = weight ÷ 10 N/kg on Earth. Mass is in kilograms; weight is a force in newtons."
+          },
+          {
+            type: "number",
+            needs: ["navigator", "engineer", "quartermaster"],
+            prompt: "What will the same sack WEIGH on the Moon?",
+            unit: "N",
+            ansKey: "moonAns",
+            tol: 0.1,
+            hint: "Use the sack's mass and the Navigator Elf's Moon value for the strength of gravity (not 10 N/kg!).",
+            explain: "The mass stays the same on the Moon. Weight = mass × 1.6 N/kg, so the sack weighs much less there."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Which force keeps the Moon moving in its orbit around the Earth?",
+            opts: [
+              "Air resistance pushing the Moon around",
+              "The Sun's light pushing on the Moon",
+              "The Earth's gravity pulling the Moon",
+              "The Moon's own magnetism holding on"
+            ],
+            ans: 2,
+            hint: "Read the Comms Officer Elf's Orbit Report. Which force always pulls towards the bigger mass?",
+            explain: "The Earth's gravity always pulls the Moon towards the Earth, which keeps turning its path into an orbit."
+          }
+        ]
+      },
+      {
+        id: 4,
+        lesson: 2,
+        title: "The Tidal Harbour",
+        unitTag: "U03 Tides",
+        story: "Lesson 2! The sleigh-boats are stuck in Frostbite's harbour. Read the tide gauge and work out when the water will be deep enough to sail.",
+        instrument: {
+          kind: "planet",
+          planets: [
+            { id: "moon", name: "The Moon", g: 1.6, air: "Pulls the oceans into a bulge" },
+            { id: "earth", name: "The Earth", g: 10, air: "Spins once every 24 hours" }
+          ]
+        },
+        variants: [
+          { h1: 4.1, h2: 0.8, rangeAns: 3.3, hiTime: 3, nextAns: 15 },
+          { h1: 5.2, h2: 1.4, rangeAns: 3.8, hiTime: 5, nextAns: 17 },
+          { h1: 3.6, h2: 0.5, rangeAns: 3.1, hiTime: 8, nextAns: 20 }
+        ],
+        roles: {
+          navigator: "Switch between the Moon and the Earth on the balance. Read out what each one does to the tides.",
+          engineer: "Tide Rule: tidal range = depth at high tide − depth at low tide. High tides are about 12 hours apart. High tide to the next low tide is about 6 hours.",
+          quartermaster: "Tide Gauge: high tide this morning was {{h1}} m deep. Low tide was {{h2}} m deep.",
+          comms: "Harbour Log: this morning's high tide came at {{hiTime}}:00. Tidal forces come from the gravitational pull between the Earth, the Moon and the Sun."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "Calculate the tidal range at the harbour:",
+            unit: "m",
+            ansKey: "rangeAns",
+            tol: 0.05,
+            hint: "Use the Chief Engineer Elf's Tide Rule on the Quartermaster Elf's two depths.",
+            explain: "Tidal range = high tide depth − low tide depth."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "comms"],
+            prompt: "At about what hour (24-hour clock) will the NEXT high tide come?",
+            unit: ":00",
+            ansKey: "nextAns",
+            tol: 0.5,
+            hint: "High tides are about 12 hours apart. Add 12 hours to the Comms Officer Elf's time.",
+            explain: "The Earth spins once every 24 hours, so each place gets two high tides a day, about 12 hours apart."
+          },
+          {
+            type: "choice",
+            needs: ["navigator", "comms"],
+            prompt: "What causes the tides?",
+            opts: [
+              "Strong winds from the North Pole pushing the seas",
+              "The Sun's heat making the ocean water expand daily",
+              "Rivers pouring extra water into the sea each day",
+              "Gravity of the Moon and Sun pulling on the oceans"
+            ],
+            ans: 3,
+            hint: "Read the Comms Officer Elf's Harbour Log and ask the Navigator Elf what the Moon does to the oceans.",
+            explain: "Tidal forces come from the gravitational attraction between the Earth, the Moon and the Sun. Water moves more easily than land, so the oceans bulge."
+          }
+        ]
+      },
+      {
+        id: 5,
+        lesson: 2,
+        title: "The Sorting Shed",
+        unitTag: "U02 Mixtures, Air & Water Cycle",
+        story: "Frostbite tipped the iron filings into the sulfur and drained the air tanks! Refill the tanks and sort the shed before the sleigh can fly.",
+        instrument: {
+          kind: "heating",
+          substances: [
+            { id: "water", name: "Runway Meltwater", mp: 0, bp: 100, formula: "H₂O" }
+          ]
+        },
+        variants: [
+          { tempC: 20, tankL: 100, oxyAns: 21 },
+          { tempC: 60, tankL: 200, oxyAns: 42 },
+          { tempC: -5, tankL: 500, oxyAns: 105 }
+        ],
+        roles: {
+          navigator: "Slide the heater and watch the meltwater particles. Where are they touching, and where are they far apart?",
+          engineer: "Air Card: clean dry air is a mixture — 78% nitrogen, 21% oxygen and about 1% other gases (mostly argon). To find a percentage of an amount: amount × percentage ÷ 100.",
+          quartermaster: "Tank Gauge: the sleigh's air tank holds {{tankL}} litres of clean dry air.",
+          comms: "Shed Notes: the iron and sulfur were only STIRRED together, never heated. Mixtures keep their own properties and can be separated by physical methods. Rain that soaks into the soil and moves slowly underground feeds springs and rivers."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "How many litres of the air in the tank are oxygen?",
+            unit: "litres",
+            ansKey: "oxyAns",
+            tol: 0.5,
+            hint: "Find 21% of the Quartermaster Elf's tank volume (Chief Engineer Elf's Air Card).",
+            explain: "Air is 21% oxygen, so oxygen = volume × 21 ÷ 100."
+          },
+          {
+            type: "choice",
+            needs: ["engineer", "comms"],
+            prompt: "Iron filings and sulfur powder were stirred together but NOT heated. How can the elves separate them?",
+            opts: [
+              "Heat it strongly until it glows bright red",
+              "Hold a magnet wrapped in plastic film over it",
+              "Dissolve it, then boil away all the water",
+              "Leave it to settle overnight in the cold"
+            ],
+            ans: 1,
+            hint: "Read the Comms Officer Elf's Shed Notes. Is it a mixture or a compound? Which one is magnetic?",
+            explain: "It is a mixture, so the iron is still magnetic. A magnet pulls the iron out and leaves the yellow sulfur behind."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Rain soaks down into the soil and moves slowly underground to feed springs. Which part of the water cycle is this?",
+            opts: ["Surface run-off", "Groundwater", "Precipitation", "Evaporation"],
+            ans: 1,
+            hint: "Check the last line of the Comms Officer Elf's Shed Notes.",
+            explain: "Groundwater is rain that soaks into the soil and rocks and moves slowly underground."
+          }
+        ]
+      },
+      {
+        id: 6,
+        lesson: 2,
+        title: "The Lantern Energy Audit",
+        unitTag: "U01–U03 Final Boss",
+        story: "Frostbite's last trick: he swapped our lanterns for wasteful ones and spilt the oats! Audit the energy, weigh the oats and land safely in Kazan.",
+        instrument: {
+          kind: "planet",
+          planets: [
+            { id: "earth", name: "Earth (Kazan Roof)", g: 10, air: "Atmosphere" },
+            { id: "moon", name: "Moon Base", g: 1.6, air: "Vacuum (no air)" }
+          ]
+        },
+        variants: [
+          { lightPct: 15, wastePct: 85, grams: 300, oatsAns: 3 },
+          { lightPct: 50, wastePct: 50, grams: 250, oatsAns: 2.5 },
+          { lightPct: 25, wastePct: 75, grams: 800, oatsAns: 8 }
+        ],
+        roles: {
+          navigator: "Check the gravity balance on Earth and on the Moon. Which value of gravity is the right one for the roof in Kazan?",
+          engineer: "Weight Rule: weight (N) = mass (kg) × 10 N/kg on Earth. Change grams to kilograms first: 1000 g = 1 kg. Energy Rule: the useful part and the wasted part always add up to 100%.",
+          quartermaster: "Supply Log: a bag of reindeer oats has a mass of {{grams}} g. Frostbite's lantern turns only {{lightPct}}% of its electrical energy into light.",
+          comms: "Landing Report: a reindeer slid down a snowy Kazan roof and landed in the snow with a thump."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "What percentage of the lantern's energy is wasted (dissipated)?",
+            unit: "%",
+            ansKey: "wastePct",
+            tol: 0.5,
+            hint: "Useful + wasted = 100%. Take the Quartermaster Elf's light percentage away from 100.",
+            explain: "Every energy change wastes some energy. Wasted = 100% − useful. The wasted energy spreads into the surroundings as thermal energy."
+          },
+          {
+            type: "number",
+            needs: ["navigator", "engineer", "quartermaster"],
+            prompt: "What does the bag of oats weigh on the roof in Kazan?",
+            unit: "N",
+            ansKey: "oatsAns",
+            tol: 0.05,
+            hint: "Change the Quartermaster Elf's grams into kilograms first, then multiply by Earth's 10 N/kg.",
+            explain: "Mass in kg × 10 N/kg = weight in N. Grams must be changed to kilograms first."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Which energy chain matches the Comms Officer Elf's Landing Report?",
+            opts: [
+              "kinetic → gravitational potential → sound and light",
+              "chemical → elastic potential → kinetic and thermal",
+              "gravitational potential → kinetic → sound and thermal",
+              "gravitational potential → chemical → light and sound"
+            ],
+            ans: 2,
+            hint: "Up on the roof first, then moving, then the thump of the landing.",
+            explain: "High on the roof it stores gravitational potential energy; sliding down it changes to kinetic; the landing gives sound and thermal energy."
+          }
+        ]
+      }
+    ],
+    blizzards: [
+      {
+        id: 1,
+        title: "Blizzard Alert #1 — The Heavy Sack!",
+        prompt: "An elf says, \"My sack of gifts weighs 12 kg.\" What is wrong with what the elf said?",
+        opts: [
+          "Nothing: kilograms are the correct unit of weight",
+          "Sacks have no weight unless they are on the Moon",
+          "Weight is measured in joules, like all energy",
+          "Kilograms measure mass; weight is in newtons"
+        ],
+        ans: 3,
+        takeaway: "Mass is in kilograms (kg). Weight is a force, measured in newtons (N). On Earth a 12 kg sack weighs 120 N."
+      },
+      {
+        id: 2,
+        title: "Blizzard Alert #2 — Symbol Scramble!",
+        prompt: "Why is the symbol for chlorine Cl and not just C?",
+        opts: [
+          "C is already carbon; each element needs its own symbol",
+          "Chlorine is a gas, so its symbol needs two letters",
+          "The l stands for liquid, the state of chlorine",
+          "Symbols always use the first and last letters"
+        ],
+        ans: 0,
+        takeaway: "Every element needs a different symbol. C was already carbon, so chlorine is Cl: capital first letter, small second letter."
+      }
+    ],
+    bonuses: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "Reindeer Bonus Crate #1",
+        prompt: "Which level is made of several DIFFERENT tissues working together?",
+        opts: ["A cell", "A tissue", "An organ", "A nucleus"],
+        ans: 2,
+        explain: "An organ, such as the heart or a leaf, is made of several different tissues."
+      },
+      {
+        id: 2,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #2",
+        prompt: "How many elements are known to scientists?",
+        opts: ["92", "100", "108", "118"],
+        ans: 3,
+        explain: "There are 118 known elements: 94 occur naturally and 24 are made by scientists."
+      },
+      {
+        id: 3,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #3",
+        prompt: "Which energy is stored in a stretched elastic band?",
+        opts: ["Elastic potential", "Kinetic", "Thermal", "Sound"],
+        ans: 0,
+        explain: "Something stretched or squeezed out of shape stores elastic potential energy."
+      }
+    ]
+  };
+
+  // =========================================================================
+  // GRADE 8 (8F) ROUND 2 — U01 Photosynthesis & carbon · U02 Atoms & bonding · U03 Density & energy
+  // =========================================================================
+  window.CHRISTMAS_TRACKS.g08r2 = {
+    id: "g08r2",
+    label: "Grade 8 (8F) · Round 2",
+    strap: "Round 2 · Frostbite Strikes Back! · Photosynthesis & Carbon · Atoms & Ions · Density & Energy",
+    classes: ["8F-R2"],
+    units: ["U01 Photosynthesis & Carbon", "U02 Properties of Materials", "U03 Density & Thermal Energy"],
+    wrongWaitS: 20,
+    stops: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "The Dark Greenhouse",
+        unitTag: "U01 Photosynthesis",
+        story: "Frostbite switched off the greenhouse lamps! Measure the pondweed's bubbles, average the counts and test the leaves for starch.",
+        instrument: { kind: "photosynthesis" },
+        variants: [
+          { dist: 20, bubAns: 28, c1: 24, c2: 26, c3: 40, meanAns: 25 },
+          { dist: 30, bubAns: 22, c1: 31, c2: 12, c3: 29, meanAns: 30 },
+          { dist: 40, bubAns: 16, c1: 17, c2: 15, c3: 31, meanAns: 16 }
+        ],
+        roles: {
+          navigator: "Switch the lamp ON and slide it to the distance the Quartermaster Elf orders. Read out the oxygen bubbles per minute.",
+          engineer: "Mean Rule: add the repeat counts and divide by how many you used. Leave out any anomalous result that does not fit the pattern.",
+          quartermaster: "Lab Order: set the lamp exactly {{dist}} cm from the pondweed. Starch Test Card: 1 boil the leaf in water for 2 minutes · 2 burner OFF, leaf in ethanol in the hot water · 3 dip in warm water · 4 iodine on a white tile.",
+          comms: "Yesterday's Counts (bubbles per minute, three repeats at one distance): {{c1}} · {{c2}} · {{c3}}."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["navigator", "quartermaster"],
+            prompt: "Set the lamp to the Quartermaster Elf's distance. How many bubbles per minute does the pondweed give off?",
+            unit: "bubbles/min",
+            ansKey: "bubAns",
+            tol: 0.5,
+            hint: "The Navigator Elf must slide the lamp to exactly {{dist}} cm with the lamp ON.",
+            explain: "As the light intensity increases (lamp closer), the rate of photosynthesis increases, so more oxygen bubbles come off."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "comms"],
+            prompt: "Calculate the mean of yesterday's counts, leaving out the anomalous result:",
+            unit: "bubbles/min",
+            ansKey: "meanAns",
+            tol: 0.5,
+            hint: "Spot the count that does not fit the other two, then average the two that agree.",
+            explain: "An anomalous result is left out of the mean. Suggest why it happened, such as a miscount or the lamp moving during the count."
+          },
+          {
+            type: "choice",
+            needs: ["quartermaster"],
+            prompt: "Step 1 of the Starch Test Card: why is the leaf boiled in water first?",
+            opts: [
+              "To break the cell membranes so iodine can reach the starch",
+              "To dissolve the green chlorophyll out of the leaf cells",
+              "To kill the leaf so it stops making any more starch",
+              "To make the leaf soft and bendy before adding iodine"
+            ],
+            ans: 0,
+            hint: "Iodine cannot get through cell membranes on its own.",
+            explain: "Boiling breaks the cell membranes, so the iodine can reach the starch. The ethanol (step 2) is what removes the chlorophyll."
+          }
+        ]
+      },
+      {
+        id: 2,
+        lesson: 1,
+        title: "The Atom Forge Break-in",
+        unitTag: "U02 Atoms, Ions & Bonds",
+        story: "Frostbite smashed the atom models in the forge! Count the particles inside each atom and ion before the forge cools.",
+        instrument: {
+          kind: "atom_forge",
+          atoms: [
+            { sym: "Na", z: 11, shells: [2, 8, 1], ion: "Na⁺ (2.8)", group: 1, period: 3 },
+            { sym: "Cl", z: 17, shells: [2, 8, 7], ion: "Cl⁻ (2.8.8)", group: 7, period: 3 },
+            { sym: "O", z: 8, shells: [2, 6], ion: "O²⁻ (2.8)", group: 6, period: 2 }
+          ]
+        },
+        variants: [
+          { el: "lithium", z: 3, massNo: 7, nAns: 4, ionName: "sodium ion (Na⁺)", ionElec: 10 },
+          { el: "magnesium", z: 12, massNo: 24, nAns: 12, ionName: "chloride ion (Cl⁻)", ionElec: 18 },
+          { el: "carbon", z: 6, massNo: 12, nAns: 6, ionName: "oxide ion (O²⁻)", ionElec: 10 }
+        ],
+        roles: {
+          navigator: "Click each atom in the Shell Inspector. Read out its shells and the structure of the ion it forms.",
+          engineer: "Atom Rules: protons = atomic number. Electrons in an atom = atomic number. Neutrons = mass number − atomic number. An ion has gained or lost ELECTRONS; the protons never change.",
+          quartermaster: "Forge Record: {{el}} has atomic number {{z}} and mass number {{massNo}}.",
+          comms: "Repair Ticket: rebuild one {{ionName}}. Bond Note: non-metal atoms share pairs of electrons; a metal and a non-metal form ions."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "How many neutrons are in one atom of the Quartermaster Elf's element?",
+            unit: "neutrons",
+            ansKey: "nAns",
+            tol: 0.1,
+            hint: "Neutrons = mass number − atomic number (Chief Engineer Elf's Atom Rules).",
+            explain: "The mass number counts protons + neutrons, so neutrons = mass number − atomic number."
+          },
+          {
+            type: "number",
+            needs: ["navigator", "comms"],
+            prompt: "How many electrons does the ion on the Comms Officer Elf's Repair Ticket have?",
+            unit: "electrons",
+            ansKey: "ionElec",
+            tol: 0.1,
+            hint: "Find that atom in the Navigator Elf's Shell Inspector and add up the shells of its ION.",
+            explain: "Metal atoms lose electrons and non-metal atoms gain them, so each ion ends up with a full outer shell."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Methane (CH₄) is made only of non-metals. How are its atoms held together?",
+            opts: [
+              "By ionic bonds between positive and negative ions",
+              "By covalent bonds — shared pairs of electrons",
+              "By the carbon atom losing four electrons to hydrogen",
+              "By weak forces between separate methane molecules"
+            ],
+            ans: 1,
+            hint: "Read the Comms Officer Elf's Bond Note. What happens when non-metals react?",
+            explain: "Non-metal atoms share electrons. Each shared pair is a covalent bond: carbon (2.4) shares with four hydrogen atoms."
+          }
+        ]
+      },
+      {
+        id: 3,
+        lesson: 1,
+        title: "The Ice Barge Float Test",
+        unitTag: "U03 Density",
+        story: "Frostbite swapped the labels on the cargo blocks! Measure each block's density and check what floats before the ice barge sails.",
+        instrument: {
+          kind: "density",
+          blocks: [
+            { id: "cargo", name: "Mystery Cargo Block", mass: 54, vol: 60 }
+          ]
+        },
+        variants: [
+          { massG: 54, v1: 40, v2: 100, densAns: 0.9, cuVol: 20, cuAns: 180 },
+          { massG: 120, v1: 30, v2: 80, densAns: 2.4, cuVol: 15, cuAns: 135 },
+          { massG: 135, v1: 45, v2: 95, densAns: 2.7, cuVol: 30, cuAns: 270 }
+        ],
+        roles: {
+          navigator: "Read the balance, then lower the cargo block into the measuring cylinder. Read the water level before AND after.",
+          engineer: "Density Rule: density = mass ÷ volume. Rearranged: mass = density × volume. Displacement: the rise in the water level is the volume of the object.",
+          quartermaster: "Copper Order: the sleigh needs {{cuVol}} cm³ of copper wire. Copper has a density of 9.0 g/cm³.",
+          comms: "Spill Report: crude oil has leaked from a tanker near the ice barge, and it is floating on top of the sea."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["navigator", "engineer"],
+            prompt: "Calculate the density of the Mystery Cargo Block:",
+            unit: "g/cm³",
+            ansKey: "densAns",
+            tol: 0.05,
+            hint: "Volume = water level after − water level before. Then density = mass ÷ volume.",
+            explain: "The rise in water level is the block's volume. Density = mass ÷ volume, in g/cm³."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "What is the mass of the copper wire in the Quartermaster Elf's order?",
+            unit: "g",
+            ansKey: "cuAns",
+            tol: 0.5,
+            hint: "Rearrange the Chief Engineer Elf's rule: mass = density × volume.",
+            explain: "mass = density × volume. g/cm³ × cm³ leaves grams."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Why does the crude oil in the Comms Officer Elf's Spill Report float on the sea?",
+            opts: [
+              "Crude oil is more dense than sea water",
+              "Oil particles are lighter than air particles",
+              "Crude oil is less dense than sea water",
+              "Sea water pushes oil up because it is cold"
+            ],
+            ans: 2,
+            hint: "A less dense liquid floats on a more dense one.",
+            explain: "Crude oil is less dense than water, so it floats on the sea and washes up on beaches."
+          }
+        ]
+      },
+      {
+        id: 4,
+        lesson: 2,
+        title: "The Cabin Energy Audit",
+        unitTag: "U03 Energy & Temperature",
+        story: "Lesson 2! Frostbite sabotaged the sleigh engine and the cabin heaters. Balance the energy books and log the temperature changes.",
+        instrument: {
+          kind: "density",
+          mode: "thermal",
+          cans: [
+            { id: "black", name: "Dull Black Can", rate: "Best emitter and best absorber" },
+            { id: "silver", name: "Shiny Silver Can", rate: "Reflects radiation away" },
+            { id: "white", name: "White Can", rate: "Poor emitter and poor absorber" }
+          ]
+        },
+        variants: [
+          { k: 25, t: 35, exAns: 40, startT: 40.0, endT: 33.5, tchAns: 6.5 },
+          { k: 20, t: 45, exAns: 35, startT: 62.5, endT: 48.0, tchAns: 14.5 },
+          { k: 30, t: 40, exAns: 30, startT: 25.0, endT: 71.5, tchAns: 46.5 }
+        ],
+        roles: {
+          navigator: "Switch between the three cans. Which surfaces are the best absorbers of radiation, and which are the worst?",
+          engineer: "Energy Law: energy cannot be created or destroyed. Total energy input = total energy output (100% in = 100% out). Temperature change = final temperature − starting temperature, written as a positive number.",
+          quartermaster: "Engine Report (input 100%): {{k}}% kinetic energy · {{t}}% thermal and sound energy · the rest is chemical energy left in the exhaust gas.",
+          comms: "Cabin Thermometer: {{startT}} °C at the start, {{endT}} °C at the end."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "What percentage of the engine's input is chemical energy left in the exhaust gas?",
+            unit: "%",
+            ansKey: "exAns",
+            tol: 0.5,
+            hint: "All the outputs must add up to the 100% input.",
+            explain: "Energy is conserved: the outputs add up to 100%, so the exhaust share is 100% minus the other two."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "comms"],
+            prompt: "What is the temperature change in the cabin?",
+            unit: "°C",
+            ansKey: "tchAns",
+            tol: 0.1,
+            hint: "Find the difference between the Comms Officer Elf's two readings, and write it as a positive number.",
+            explain: "Temperature change is the difference between the final and starting temperatures."
+          },
+          {
+            type: "choice",
+            needs: ["navigator"],
+            prompt: "Why are houses in hot countries often painted white?",
+            opts: [
+              "White paint conducts heat out of the walls faster",
+              "White surfaces emit more radiation than black ones",
+              "White paint stops convection currents inside",
+              "White surfaces absorb less of the Sun's radiation"
+            ],
+            ans: 3,
+            hint: "Ask the Navigator Elf which cans are poor absorbers.",
+            explain: "Dull black surfaces absorb radiation best; white and shiny surfaces absorb less, so a white house stays cooler."
+          }
+        ]
+      },
+      {
+        id: 5,
+        lesson: 2,
+        title: "The Carbon Cycle Clock",
+        unitTag: "U01 Carbon Cycle & Climate",
+        story: "Frostbite jammed the carbon cycle clock! Read the indicator tubes and the climate log to set it running again.",
+        instrument: { kind: "photosynthesis" },
+        variants: [
+          { yrs: 20, slAns: 60, yellowAns: 4 },
+          { yrs: 15, slAns: 45, yellowAns: 4 },
+          { yrs: 40, slAns: 120, yellowAns: 4 }
+        ],
+        roles: {
+          navigator: "Try the lamp ON and the dark cupboard. Watch what colour the hydrogencarbonate indicator turns each time.",
+          engineer: "Indicator Rule: red = low carbon dioxide (the start colour) · yellow = more carbon dioxide · purple = no carbon dioxide. In the dark, living things only respire. Animals never photosynthesise. In light, a plant photosynthesises faster than it respires.",
+          quartermaster: "Tube Rack (all start red): A plant, dark · B plant, light · C maggots, dark · D maggots, light · E plant + maggots, dark · F plant + maggots, light.",
+          comms: "Climate Log: sea level has been rising by about 3 mm per year. Forest Log: leaves fall onto the forest floor and slowly disappear."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["comms"],
+            prompt: "At this rate, how many millimetres will sea level rise in {{yrs}} years?",
+            unit: "mm",
+            ansKey: "slAns",
+            tol: 0.5,
+            hint: "Multiply the Comms Officer Elf's yearly rise by the number of years.",
+            explain: "Sea level rises because sea water expands as it warms and ice on land melts into the sea."
+          },
+          {
+            type: "number",
+            needs: ["navigator", "engineer", "quartermaster"],
+            prompt: "How many of the six tubes A–F turn YELLOW?",
+            unit: "tubes",
+            ansKey: "yellowAns",
+            tol: 0.1,
+            hint: "Go through the Quartermaster Elf's rack one tube at a time with the Chief Engineer Elf's Indicator Rule. Which tubes gain carbon dioxide?",
+            explain: "A, C, D and E turn yellow: in the dark, or with animals only, there is respiration but no photosynthesis, so carbon dioxide rises. B and F have a plant in the light."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Which PROCESS returns the carbon in the fallen leaves to the air?",
+            opts: ["Decomposers", "Decomposition", "Photosynthesis", "Combustion"],
+            ans: 1,
+            hint: "The question asks for a process, not the organisms that do it.",
+            explain: "Decomposition: microorganisms break down dead leaves and respire, releasing carbon dioxide. 'Decomposers' names the organisms, not the process."
+          }
+        ]
+      },
+      {
+        id: 6,
+        lesson: 2,
+        title: "The Kazan Ion Lock",
+        unitTag: "U01–U03 Final Boss",
+        story: "Frostbite's final lock over Kazan! Place the mystery element, balance the motor's energy and name the structure to win.",
+        instrument: {
+          kind: "atom_forge",
+          atoms: [
+            { sym: "Mg", z: 12, shells: [2, 8, 2], ion: "Mg²⁺ (2.8)", group: 2, period: 3 },
+            { sym: "Cl", z: 17, shells: [2, 8, 7], ion: "Cl⁻ (2.8.8)", group: 7, period: 3 },
+            { sym: "Ne", z: 10, shells: [2, 8], ion: "Full outer shell: no ion", group: 8, period: 2 }
+          ]
+        },
+        variants: [
+          { cfg: "2.8.3", perAns: 3, eIn: 250, eUse: 180, wasteAns: 70 },
+          { cfg: "2.5", perAns: 2, eIn: 400, eUse: 300, wasteAns: 100 },
+          { cfg: "2.8.8.2", perAns: 4, eIn: 150, eUse: 90, wasteAns: 60 }
+        ],
+        roles: {
+          navigator: "Click through Mg, Cl and Ne. Compare each atom's shells with its group and period. What does the number of shells tell you?",
+          engineer: "Table Rules: group = number of outer electrons; period = number of shells with electrons in them. Energy Law: wasted energy = energy input − useful energy.",
+          quartermaster: "Lock Clue: the mystery element has the electronic structure {{cfg}}. Motor Log: {{eIn}} J of electrical energy in, {{eUse}} J of useful kinetic energy out.",
+          comms: "Lab Sheet: ammonia melts at −77 °C."
+        },
+        locks: [
+          {
+            type: "number",
+            needs: ["navigator", "engineer", "quartermaster"],
+            prompt: "Which PERIOD of the Periodic Table is the mystery element in?",
+            unit: "",
+            ansKey: "perAns",
+            tol: 0.1,
+            hint: "Count the shells in {{cfg}}: each number between the dots is one shell.",
+            explain: "The period is the number of shells with electrons in them."
+          },
+          {
+            type: "number",
+            needs: ["engineer", "quartermaster"],
+            prompt: "How many joules of energy does the motor waste?",
+            unit: "J",
+            ansKey: "wasteAns",
+            tol: 0.5,
+            hint: "Use the Chief Engineer Elf's Energy Law with the Quartermaster Elf's Motor Log.",
+            explain: "Wasted energy = input − useful output. It dissipates as thermal and sound energy; it is not destroyed."
+          },
+          {
+            type: "choice",
+            needs: ["comms"],
+            prompt: "Ammonia melts at −77 °C. What kind of structure does ammonia have?",
+            opts: [
+              "Simple molecules, with weak forces between them",
+              "Giant ionic lattice, with strong ionic bonds",
+              "Giant covalent network, like silicon dioxide",
+              "Giant covalent layers, like slippery graphite"
+            ],
+            ans: 0,
+            hint: "A low melting point means only weak forces have to be overcome.",
+            explain: "A very low melting point means only weak forces between molecules have to be overcome, so ammonia is made of simple molecules."
+          }
+        ]
+      }
+    ],
+    blizzards: [
+      {
+        id: 1,
+        title: "Blizzard Alert #1 — The Proton Myth!",
+        prompt: "An elf says, \"A positive ion is an atom that has GAINED protons.\" What is true?",
+        opts: [
+          "Right: gaining protons makes the ion positive",
+          "Wrong: it gained neutrons, which carry charge",
+          "Wrong: it lost electrons; protons never change",
+          "Right: protons move in from the outer shell"
+        ],
+        ans: 2,
+        takeaway: "The nucleus never changes when an atom reacts. A positive ion has lost electrons, so it has more protons than electrons."
+      },
+      {
+        id: 2,
+        title: "Blizzard Alert #2 — Does Cold Move?",
+        prompt: "An icicle feels cold in your hand. What is really moving?",
+        opts: [
+          "Cold moves out of the icicle and into your hand",
+          "Thermal energy moves from the icicle to your hand",
+          "Nothing moves; ice only feels cold to the skin",
+          "Thermal energy moves from your hand into the icicle"
+        ],
+        ans: 3,
+        takeaway: "Cold is not energy and does not move. Thermal energy always moves from hotter to colder: out of your hand, into the ice."
+      }
+    ],
+    bonuses: [
+      {
+        id: 1,
+        lesson: 1,
+        title: "Reindeer Bonus Crate #1",
+        prompt: "Which mineral does a plant need to make chlorophyll?",
+        opts: ["Nitrate", "Magnesium", "Starch", "Chlorophyll"],
+        ans: 1,
+        explain: "Magnesium is needed to make chlorophyll. Without it, the leaves turn yellow."
+      },
+      {
+        id: 2,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #2",
+        prompt: "Which element has the electronic structure 2.8.1?",
+        opts: ["Lithium", "Neon", "Sodium", "Potassium"],
+        ans: 2,
+        explain: "Sodium has 11 electrons: 2 in the first shell, 8 in the second and 1 in the third."
+      },
+      {
+        id: 3,
+        lesson: 2,
+        title: "Reindeer Bonus Crate #3",
+        prompt: "What is the density of water in g/cm³?",
+        opts: ["0.92", "1000", "2.4", "1.0"],
+        ans: 3,
+        explain: "Water is 1.0 g/cm³, which is the same as 1000 kg/m³."
+      }
+    ]
+  };
+
+})();
+</script>
 <script>/* Operation: Save Santa Wolf's Sleigh! — Dual-Mode App (Teacher Projector + Student Elf Console) */
 (function () {
   "use strict";
@@ -3557,6 +4882,37 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     makeStamp, matchStamp, makeSeed, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
   };
 
+  // Round 2 tracks set wrongWaitS: a wrong answer freezes that lock for a few seconds, so guessing
+  // through the options is slower than reading the crew's clues.
+  function waitLeft(key) {
+    const until = (state.student.waitUntil || {})[key] || 0;
+    return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  }
+  function freezeLock(track, key) {
+    const secs = Number(track && track.wrongWaitS) || 0;
+    if (!secs) return;
+    state.student.waitUntil = state.student.waitUntil || {};
+    state.student.waitUntil[key] = Date.now() + secs * 1000;
+    tickFreeze();
+  }
+  let freezeTimer = null;
+  function tickFreeze() {
+    clearTimeout(freezeTimer);
+    const keys = Object.keys(state.student.waitUntil || {});
+    const live = keys.some(k => waitLeft(k) > 0);
+    if (!live) return;
+    freezeTimer = setTimeout(() => {
+      // Refresh only the countdown text and buttons, so a half-typed number is not wiped.
+      document.querySelectorAll("[data-freeze-key]").forEach(el => {
+        const left = waitLeft(el.dataset.freezeKey);
+        if (left > 0) el.textContent = `❄️ Frozen by Frostbite for ${left}s — check your crew's clues before you try again.`;
+        else el.remove();
+      });
+      document.querySelectorAll("[data-freeze-btn]").forEach(b => { if (waitLeft(b.dataset.freezeBtn) === 0) b.disabled = false; });
+      tickFreeze();
+    }, 1000);
+  }
+
   function interpolate(text, variant) {
     return String(text || "").replace(/\{\{(\w+)\}\}/g, (_, k) => (variant && variant[k] !== undefined ? variant[k] : _));
   }
@@ -3671,6 +5027,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       solved: {},      // key: `${stopId}:${lockIdx}` -> { ok, tries }
       wrongTries: {},  // key: `${stopId}:${lockIdx}` -> number
       bonusSolved: {}, // key: bonusId -> true
+      waitUntil: {},   // key: `${stopId}:${lockIdx}` -> ms timestamp; Round 2 freeze after a wrong answer
       inst: {}         // interactive instrument UI local state per stop
     },
     teacher: {
@@ -3741,6 +5098,21 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     }
   }
   ensureTeacherProgress();
+
+  // A new class is a new game: drop the last class's crews, scores, Lesson 2 unlock and seed.
+  function startTeacherClass(cid) {
+    const t = state.teacher;
+    const hadScores = Object.values(t.progress).some(p => p && (p.bells || p.stop));
+    if (hadScores && !confirm(`Start ${classInfo(cid).label}? This clears ${classInfo(t.classId).label}'s crews and scores. Use 💾 Save / Load first if you want to keep them.`)) return false;
+    Object.assign(t, {
+      classId: cid, seed: makeSeed(), phase: "setup", absent: {}, crews: [], swapPick: null,
+      l2Open: false, progress: {}, stopWinners: {}, lastLog: "",
+      blizzardTimer: 90, blizzardRunning: false, blizzardRevealed: false, activeBlizzardId: 1
+    });
+    clearInterval(blizzardInterval);
+    ensureTeacherProgress();
+    return true;
+  }
 
   let wolfCtrl = { say() {}, react() {} };
   let blizzardInterval = null;
@@ -4555,6 +5927,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             <button type="button" data-action="open-blizzard:1">❄️ Blizzard #1</button>
             <button type="button" data-action="open-blizzard:2">❄️ Blizzard #2</button>
             <button type="button" data-action="edit-attendance">📋 Day 2 Attendance</button>
+            <button type="button" data-action="change-class">🔁 Change Class</button>
             <button type="button" data-action="open-save-dlg">💾 Save / Load</button>
             <button type="button" data-action="open-override-dlg">🛠 Manual Adjust</button>
             <button type="button" class="btn-gold" data-action="open-awards-dlg">🏆 Awards</button>
@@ -4786,6 +6159,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
                 const key = `${stop.id}:${li}`;
                 const solved = !!s.solved[key]?.ok;
                 const wrongCnt = s.wrongTries[key] || 0;
+                const frozen = !solved && waitLeft(key) > 0;
                 const needsTxt = lk.needs.map(r => ROLE_META[r].title).join(" + ");
                 const promptTxt = interpolate(lk.prompt, variant);
                 return `
@@ -4799,7 +6173,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
                       <div>
                         ${lk.opts.map((opt, oi) => {
                           const cls = solved && oi === lk.ans ? "right" : "";
-                          return `<button type="button" class="opt-btn ${cls}" ${solved ? "disabled" : ""} data-ans-choice="${stop.id}:${li}:${oi}">
+                          return `<button type="button" class="opt-btn ${cls}" ${solved || frozen ? "disabled" : ""} ${frozen ? `data-freeze-btn="${key}"` : ""} data-ans-choice="${stop.id}:${li}:${oi}">
                             <strong>${String.fromCharCode(65 + oi)}.</strong> ${esc(interpolate(opt, variant))}
                           </button>`;
                         }).join("")}
@@ -4808,9 +6182,10 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
                       <div class="row">
                         <input type="number" step="any" id="num-${stop.id}-${li}" ${solved ? `disabled value="${variant[lk.ansKey]}"` : ""} placeholder="Enter value" style="width:150px;padding:9px 12px;border-radius:10px;border:2px solid var(--line)">
                         <span><strong>${esc(lk.unit || "")}</strong></span>
-                        <button type="button" class="btn-primary" ${solved ? "disabled" : ""} data-ans-num="${stop.id}:${li}">Check</button>
+                        <button type="button" class="btn-primary" ${solved || frozen ? "disabled" : ""} ${frozen ? `data-freeze-btn="${key}"` : ""} data-ans-num="${stop.id}:${li}">Check</button>
                       </div>
                     `}
+                    ${frozen ? `<div class="feedback-msg try" data-freeze-key="${key}">❄️ Frozen by Frostbite for ${waitLeft(key)}s — check your crew's clues before you try again.</div>` : ""}
                     ${solved ? `<div class="feedback-msg good">✅ ${esc(lk.explain)}</div>` : wrongCnt > 0 ? `<div class="feedback-msg try">💡 Not quite — ${esc(interpolate(lk.hint, variant))}</div>` : ""}
                   </div>`;
               }).join("")}
@@ -4879,6 +6254,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         else if (act === "enter-teacher") { state.view = "teacher"; saveTeacher(); render(); }
         else if (act === "new-seed") { state.teacher.seed = makeSeed(); saveTeacher(); render(); }
         else if (act === "go-live-map") { state.teacher.phase = "live"; saveTeacher(); render(); }
+        else if (act === "change-class") { state.teacher.phase = "setup"; saveTeacher(); render(); document.getElementById("tch-class")?.focus(); }
         else if (act === "edit-attendance") { state.teacher.phase = "setup"; saveTeacher(); render(); }
         else if (act === "unlock-l2") { state.teacher.l2Open = true; saveTeacher(); wolfCtrl.react("celebrate"); render(); }
         else if (act === "form-crews") formTeacherCrews();
@@ -4957,7 +6333,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
 
     // Landing form inputs
     const stuCls = document.getElementById("stu-class");
-    if (stuCls) stuCls.addEventListener("change", e => { state.student.classId = e.target.value; saveStudent(); render(); });
+    if (stuCls) stuCls.addEventListener("change", e => {
+      // A different class (e.g. 7F → 7F Round 2) is a fresh game: clear this device's locks and unlocks.
+      // A seed change alone keeps them, so a wrong seed can be fixed without losing work.
+      if (e.target.value !== state.student.classId) {
+        Object.assign(state.student, { solved: {}, wrongTries: {}, bonusSolved: {}, waitUntil: {}, inst: {}, l2Input: "", l2Unlocked: false, stopId: 1 });
+      }
+      state.student.classId = e.target.value; saveStudent(); render();
+    });
     const stuCard = document.getElementById("stu-card");
     if (stuCard) stuCard.addEventListener("input", e => { state.student.card = e.target.value; });
     const stuSeed = document.getElementById("stu-seed");
@@ -4975,9 +6358,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     // Teacher setup controls
     const tchCls = document.getElementById("tch-class");
     if (tchCls) tchCls.addEventListener("change", e => {
-      state.teacher.classId = e.target.value;
-      state.teacher.crews = [];
-      state.teacher.swapPick = null;
+      if (!startTeacherClass(e.target.value)) { e.target.value = state.teacher.classId; return; }
       saveTeacher(); render();
     });
     const tchSize = document.getElementById("tch-csize");
@@ -5111,6 +6492,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       const stop = track.stops.find(x => x.id === sid);
       const lk = stop.locks[li];
       const key = `${sid}:${li}`;
+      if (waitLeft(key) > 0) return;
       if (oi === lk.ans) {
         state.student.solved[key] = { ok: true, tries: (state.student.wrongTries[key] || 0) + 1 };
         saveStudent();
@@ -5119,6 +6501,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         render();
       } else {
         state.student.wrongTries[key] = (state.student.wrongTries[key] || 0) + 1;
+        freezeLock(track, key);
         saveStudent();
         wolfCtrl.react("wrong");
         render();
@@ -5135,6 +6518,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       const variant = variantFor(stop, state.student.seed, state.student.crewNum);
       const target = Number(variant[lk.ansKey]);
       const key = `${sid}:${li}`;
+      if (waitLeft(key) > 0) return;
       if (!isNaN(val) && Math.abs(val - target) <= (lk.tol || 0.1)) {
         state.student.solved[key] = { ok: true, tries: (state.student.wrongTries[key] || 0) + 1 };
         saveStudent();
@@ -5143,6 +6527,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         render();
       } else {
         state.student.wrongTries[key] = (state.student.wrongTries[key] || 0) + 1;
+        freezeLock(track, key);
         saveStudent();
         wolfCtrl.react("wrong");
         render();
@@ -5219,6 +6604,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
 
   document.addEventListener("DOMContentLoaded", () => {
     initSnow();
+    tickFreeze();
     render();
   });
 })();
