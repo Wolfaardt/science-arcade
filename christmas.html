@@ -5001,10 +5001,10 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
 
   const CFG = window.CHRISTMAS_CONFIG || { classes: [] };
   const TRACKS = window.CHRISTMAS_TRACKS || {};
-  // v2 (17 Dec 2026): Wolf cleared all game data. A new key gives every device a fresh start;
-  // the old v1 saves are left in place, unread, so nothing is destroyed.
-  const STUDENT_STORE = "christmas-wolf:student:v2";
-  const TEACHER_STORE = "christmas-wolf:teacher:v2";
+  // Wolf clears all game data by moving to a new key (v2 and v3, both 17 Dec 2026): every device
+  // starts fresh on reload; older saves are left in place, unread, so nothing is destroyed.
+  const STUDENT_STORE = "christmas-wolf:student:v3";
+  const TEACHER_STORE = "christmas-wolf:teacher:v3";
   const LOCAL_ROSTER_STORE = "christmas-wolf:local-rosters:v1";
 
   const params = new URLSearchParams(location.search);
