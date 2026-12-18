@@ -332,7 +332,7 @@ dialog::backdrop {
 
 <script>
 window.__WOLF_SVG__ = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 460\" width=\"440\" height=\"460\" id=\"pw-wolf\">\n  <defs>\n    <!-- Hand-inked storybook line wobble -->\n    <filter id=\"pw-ink-wobble\" x=\"-6%\" y=\"-6%\" width=\"112%\" height=\"112%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.032\" numOctaves=\"2\" seed=\"7\" result=\"noise\"/>\n      <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"1.35\" xChannelSelector=\"R\" yChannelSelector=\"G\"/>\n    </filter>\n    <!-- Watercolor / naturalist paper grain -->\n    <filter id=\"pw-paper-grain\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.52\" numOctaves=\"3\" seed=\"11\" result=\"grain\"/>\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 0.14 0\" in=\"grain\" result=\"tinted\"/>\n      <feComposite in=\"tinted\" in2=\"SourceGraphic\" operator=\"atop\"/>\n    </filter>\n    <!-- Vintage naturalist gradients -->\n    <radialGradient id=\"pw-fur-head\" cx=\"46%\" cy=\"36%\" r=\"62%\">\n      <stop offset=\"0%\" stop-color=\"#b7afa3\"/>\n      <stop offset=\"56%\" stop-color=\"#8b8378\"/>\n      <stop offset=\"100%\" stop-color=\"#665f55\"/>\n    </radialGradient>\n    <radialGradient id=\"pw-fur-muzzle\" cx=\"50%\" cy=\"40%\" r=\"58%\">\n      <stop offset=\"0%\" stop-color=\"#fdf9f1\"/>\n      <stop offset=\"68%\" stop-color=\"#efe6d6\"/>\n      <stop offset=\"100%\" stop-color=\"#d4c6b0\"/>\n    </radialGradient>\n    <linearGradient id=\"pw-coat-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"62%\" stop-color=\"#f5f1e7\"/>\n      <stop offset=\"100%\" stop-color=\"#e1d9c9\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-shirt-grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#f5eedf\"/>\n      <stop offset=\"100%\" stop-color=\"#dfd3bc\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-tweed-grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#a27549\"/>\n      <stop offset=\"100%\" stop-color=\"#704d2d\"/>\n    </linearGradient>\n    <pattern id=\"pw-tweed-weave\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M0 0 H8 V8 H0 Z\" fill=\"url(#pw-tweed-grad)\"/>\n      <path d=\"M0 4 L4 0 M4 8 L8 4\" stroke=\"#53371e\" stroke-width=\"0.95\" opacity=\"0.34\"/>\n      <path d=\"M0 4 L4 8 M4 0 L8 4\" stroke=\"#cfa274\" stroke-width=\"0.75\" opacity=\"0.26\"/>\n    </pattern>\n    <radialGradient id=\"pw-eye-amber\" cx=\"42%\" cy=\"38%\" r=\"58%\">\n      <stop offset=\"0%\" stop-color=\"#f2b644\"/>\n      <stop offset=\"65%\" stop-color=\"#c67818\"/>\n      <stop offset=\"100%\" stop-color=\"#773e08\"/>\n    </radialGradient>\n    <linearGradient id=\"pw-flask-liquid\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#76c7f6\"/>\n      <stop offset=\"100%\" stop-color=\"#2e7cb8\"/>\n    </linearGradient>\n    <linearGradient id=\"pw-wood-pointer\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#7d4a26\"/>\n      <stop offset=\"100%\" stop-color=\"#c88d55\"/>\n    </linearGradient>\n    <radialGradient id=\"pw-nose-grad\" cx=\"40%\" cy=\"32%\" r=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#4e4b49\"/>\n      <stop offset=\"60%\" stop-color=\"#252220\"/>\n      <stop offset=\"100%\" stop-color=\"#11100f\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Ground shadow under bust -->\n  <ellipse id=\"pw-shadow\" cx=\"205\" cy=\"444\" rx=\"128\" ry=\"12\" fill=\"#3a2f22\" opacity=\"0.10\"/>\n\n  <!-- ================= LAYER: BODY & LAB COAT ================= -->\n  <g id=\"pw-layer-body\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Back coat collar shadow -->\n    <path d=\"M135 256 C165 244, 245 244, 275 256 L290 296 L120 296 Z\" fill=\"#dcd4c4\" stroke=\"#3b3229\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n    <!-- Field shirt & herringbone tweed waistcoat -->\n    <path d=\"M158 262 L252 262 L262 430 L148 430 Z\" fill=\"url(#pw-shirt-grad)\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M164 268 L205 316 L246 268 L256 430 L154 430 Z\" fill=\"url(#pw-tweed-weave)\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n    <!-- Waistcoat seam & buttons -->\n    <path d=\"M205 316 L205 430\" stroke=\"#3b3229\" stroke-width=\"1.8\"/>\n    <circle cx=\"205\" cy=\"336\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"364\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"392\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <circle cx=\"205\" cy=\"418\" r=\"3.8\" fill=\"#463424\" stroke=\"#241910\" stroke-width=\"1\"/>\n    <!-- Open-collar cream field shirt (no bow tie) -->\n    <path d=\"M168 256 L192 296 L205 312 L218 296 L242 256 L232 246 L205 262 L178 246 Z\" fill=\"url(#pw-shirt-grad)\" stroke=\"#3b3229\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n    <path d=\"M205 266 L205 312\" stroke=\"#5c4f41\" stroke-width=\"1.6\"/>\n    <circle cx=\"205\" cy=\"288\" r=\"2.6\" fill=\"#e6dcc6\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n\n    <!-- Lab coat left & right panels -->\n    <path d=\"M138 256 C106 270, 88 308, 84 366 L80 434 L166 434 L172 346 L146 280 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M272 256 C304 270, 322 308, 326 366 L330 434 L244 434 L238 346 L264 280 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <!-- Lab coat lapels & naturalist ink fold hatching -->\n    <path d=\"M138 256 L176 346 L154 352 L126 300 L142 292 L126 278 Z\" fill=\"#f9f6ee\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n    <path d=\"M272 256 L234 346 L256 352 L284 300 L268 292 L284 278 Z\" fill=\"#f9f6ee\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n    <path d=\"M114 335 C118 366, 114 402, 110 426 M124 352 L122 378\" fill=\"none\" stroke=\"#9e9483\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <path d=\"M292 340 C288 370, 290 404, 294 426 M282 356 L284 382\" fill=\"none\" stroke=\"#9e9483\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <!-- Coat buttons & lower pockets -->\n    <circle cx=\"156\" cy=\"368\" r=\"4.5\" fill=\"#ede6d6\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    <circle cx=\"154\" cy=\"402\" r=\"4.5\" fill=\"#ede6d6\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    <path d=\"M92 384 L148 384 L146 426 C146 430, 94 430, 92 426 Z\" fill=\"#f1ece0\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M262 384 L318 384 L316 426 C314 430, 264 430, 262 426 Z\" fill=\"#f1ece0\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n\n    <!-- Chest pocket with leather field notebook & colored pencils -->\n    <g id=\"pw-chest-pocket\" transform=\"translate(248, 316)\">\n      <path d=\"M4 -20 L23 -24 L27 12 L7 14 Z\" fill=\"#b86b43\" stroke=\"#3b3229\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n      <path d=\"M7 -17 L21 -20\" stroke=\"#faf3e3\" stroke-width=\"2\"/>\n      <!-- Blue, red & ochre pencils -->\n      <path d=\"M25 -25 L30 -25 L30 12 L25 12 Z\" fill=\"#3a7ab8\" stroke=\"#3b3229\" stroke-width=\"1.5\"/>\n      <polygon points=\"25,-25 27.5,-33 30,-25\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.3\"/>\n      <polygon points=\"26.5,-30 27.5,-33 28.5,-30\" fill=\"#234d7a\"/>\n      <path d=\"M32 -21 L37 -20 L35 12 L30 12 Z\" fill=\"#c94b45\" stroke=\"#3b3229\" stroke-width=\"1.5\"/>\n      <polygon points=\"32,-21 35,-29 37,-20\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.3\"/>\n      <polygon points=\"34,-26 35,-29 36,-25.5\" fill=\"#82221d\"/>\n      <path d=\"M38 -16 L42 -15 L40 12 L36 12 Z\" fill=\"#d9a13b\" stroke=\"#3b3229\" stroke-width=\"1.4\"/>\n      <polygon points=\"38,-16 40.5,-23 42,-15\" fill=\"#eed0a8\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n      <!-- Pocket front -->\n      <path d=\"M0 0 L44 0 L42 42 C41 48, 3 48, 2 42 Z\" fill=\"#f5f0e5\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M0 7 L44 7\" stroke=\"#b9af9d\" stroke-width=\"1.3\"/>\n    </g>\n\n    <!-- Fluffy silver-cream neck ruff over open collar -->\n    <path d=\"M148 228 C144 252, 164 268, 182 262 C192 272, 218 272, 228 262 C246 268, 266 252, 262 228 Z\"\n          fill=\"url(#pw-fur-muzzle)\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M168 248 L173 257 M189 253 L191 262 M205 252 L205 262 M221 253 L219 262 M242 248 L237 257\" stroke=\"#8e806d\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- ================= POSE GROUPS (ONLY ONE VISIBLE AT A TIME) ================= -->\n\n  <!-- POSE 1: NEUTRAL -->\n  <g id=\"pw-pose-neutral\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M84 388 C94 382, 110 382, 118 386\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M306 274 C338 308, 342 358, 314 388 C294 404, 260 396, 246 382 L254 358 C272 366, 294 366, 300 350 C306 332, 298 308, 286 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M248 358 C232 354, 218 362, 218 372 C218 384, 234 388, 248 384 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 2: EXPLAIN (Concept C signature open-paw gesture to the right) -->\n  <g id=\"pw-pose-explain\" class=\"pw-pose\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Left arm resting calmly -->\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M97 410 L97 418 M104 411 L104 419 M111 410 L111 418\" stroke=\"#3b3229\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n    <!-- Right arm sweeping warmly outward -->\n    <path d=\"M294 274 C326 296, 352 292, 376 266 L396 286 C366 320, 326 328, 286 306 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M374 268 L394 288 L402 280 L382 260 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <!-- Open gesturing wolf paw with pads -->\n    <g transform=\"translate(404, 256) rotate(-14)\">\n      <path d=\"M-12 18 C-20 8, -22 -6, -12 -10 C-6 -12, -4 -2, -4 4 C-4 -10, 4 -18, 10 -14 C14 -10, 10 0, 8 4 C14 -8, 22 -8, 22 2 C22 10, 14 14, 10 14 C16 14, 20 20, 14 26 C6 32, -8 28, -12 18 Z\"\n            fill=\"#a3998b\" stroke=\"#3b3229\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/>\n      <ellipse cx=\"1\" cy=\"18\" rx=\"6.5\" ry=\"5.5\" fill=\"#63584b\"/>\n      <circle cx=\"-8\" cy=\"6\" r=\"2.2\" fill=\"#63584b\"/>\n      <circle cx=\"3\" cy=\"2\" r=\"2.2\" fill=\"#63584b\"/>\n      <circle cx=\"11\" cy=\"8\" r=\"2.2\" fill=\"#63584b\"/>\n    </g>\n  </g>\n\n  <!-- POSE 3: POINT (articulated right pointer arm aims smoothly at target) -->\n  <g id=\"pw-pose-point\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <g id=\"pw-arm-pointer\" style=\"transform-origin: 294px 292px;\">\n      <path d=\"M294 272 C322 276, 354 282, 372 284 L370 314 C344 314, 314 312, 288 306 Z\"\n            fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M368 284 L378 285 L376 314 L366 314 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <line x1=\"354\" y1=\"306\" x2=\"434\" y2=\"274\" stroke=\"#3b3229\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n      <line x1=\"354\" y1=\"306\" x2=\"434\" y2=\"274\" stroke=\"url(#pw-wood-pointer)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n      <path d=\"M376 286 C394 284, 404 294, 398 306 C392 314, 378 314, 374 308 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M385 292 C392 292, 395 296, 393 301\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"1.6\"/>\n    </g>\n  </g>\n\n  <!-- POSE 4: FLASK (holding bubbling blue conical flask) -->\n  <g id=\"pw-pose-flask\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 312, 82 362, 118 378 L156 382 L160 356 L128 348 C116 334, 118 306, 126 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M306 274 C334 308, 330 354, 294 366 L248 352 L254 328 L286 334 C298 322, 296 304, 286 292\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <g id=\"pw-flask-prop\" transform=\"translate(205, 344)\">\n      <circle cx=\"0\" cy=\"-58\" r=\"5\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.85\"/>\n      <circle cx=\"9\" cy=\"-72\" r=\"7\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.85\"/>\n      <circle cx=\"-6\" cy=\"-84\" r=\"4\" fill=\"#bde4fc\" stroke=\"#2e7cb8\" stroke-width=\"1.5\" opacity=\"0.8\"/>\n      <path d=\"M-12 -46 L12 -46 L12 -22 L42 36 C45 42, 41 48, 34 48 L-34 48 C-41 48, -45 42, -42 36 L-12 -22 Z\"\n            fill=\"#eef8ff\" fill-opacity=\"0.72\" stroke=\"#3b3229\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n      <path d=\"M-24 6 L24 6 L40 36 C42 40, 39 45, 33 45 L-33 45 C-39 45, -42 40, -40 36 Z\"\n            fill=\"url(#pw-flask-liquid)\" opacity=\"0.88\"/>\n      <ellipse cx=\"0\" cy=\"6\" rx=\"24\" ry=\"4.5\" fill=\"#9cd8fb\" stroke=\"#2e7cb8\" stroke-width=\"1.3\"/>\n      <path d=\"M-12 -50 H12 A3 3 0 0 1 12 -44 H-12 A3 3 0 0 1 -12 -50 Z\" fill=\"#ffffff\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <path d=\"M-18 14 L-30 36\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\"0.75\"/>\n    </g>\n    <path d=\"M156 356 C174 352, 184 364, 178 378 C170 388, 154 386, 150 376 Z\" fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M254 326 C234 322, 222 332, 228 346 C234 356, 250 354, 256 344 Z\" fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 5: THINK (paw resting thoughtfully on chin) -->\n  <g id=\"pw-pose-think\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M104 274 C76 306, 72 356, 86 392 C94 402, 114 398, 120 382 C110 348, 112 316, 124 294\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M90 392 C86 408, 92 420, 104 420 C115 420, 120 408, 116 392 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n    <path d=\"M304 276 C334 306, 336 348, 306 364 C282 374, 260 350, 248 308 L234 258 L260 250 L280 318 C288 326, 298 318, 296 302 L286 290\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M234 258 L260 250 L263 260 L237 268 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.8\"/>\n    <path d=\"M226 232 C236 226, 252 232, 256 248 C258 258, 244 264, 232 256 C224 250, 220 238, 226 232 Z\"\n          fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n  </g>\n\n  <!-- POSE 6: CELEBRATE (both paws raised happily) -->\n  <g id=\"pw-pose-celebrate\" class=\"pw-pose\" style=\"display:none\" filter=\"url(#pw-ink-wobble)\">\n    <path d=\"M116 266 C80 264, 48 242, 46 206 L78 202 C82 224, 98 238, 134 246 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M46 206 L78 202 L80 212 L48 216 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <g transform=\"translate(60, 184) rotate(-12)\">\n      <path d=\"M-12 18 C-18 4, -14 -14, -4 -14 C2 -14, 4 -4, 4 2 C6 -10, 16 -12, 18 0 C20 12, 12 22, 0 24 C-8 24, -10 22, -12 18 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <ellipse cx=\"2\" cy=\"11\" rx=\"6\" ry=\"5\" fill=\"#63584b\"/>\n    </g>\n    <path d=\"M294 266 C330 264, 362 242, 364 206 L332 202 C328 224, 312 238, 276 246 Z\"\n          fill=\"url(#pw-coat-grad)\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M364 206 L332 202 L330 212 L362 216 Z\" fill=\"#efe4cf\" stroke=\"#3b3229\" stroke-width=\"1.9\"/>\n    <g transform=\"translate(350, 184) rotate(12)\">\n      <path d=\"M12 18 C18 4, 14 -14, 4 -14 C-2 -14, -4 -4, -4 2 C-6 -10, -16 -12, -18 0 C-20 12, -12 22, 0 24 C8 24, 10 22, 12 18 Z\"\n            fill=\"#9d9384\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <ellipse cx=\"-2\" cy=\"11\" rx=\"6\" ry=\"5\" fill=\"#63584b\"/>\n    </g>\n  </g>\n\n  <!-- ================= LAYER: HEAD & FACE ================= -->\n  <g id=\"pw-layer-head\" filter=\"url(#pw-ink-wobble)\">\n    <!-- Silver-tufted wolf ears -->\n    <path d=\"M134 114 C122 70, 128 38, 142 28 C162 42, 178 72, 182 102 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M142 98 C136 72, 138 50, 145 42 C156 54, 166 76, 170 96 Z\"\n          fill=\"#dfd0be\" stroke=\"#6c5d4c\" stroke-width=\"1.4\"/>\n    <path d=\"M149 82 L162 78 M146 68 L158 66\" stroke=\"#b9afa0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <path d=\"M276 114 C288 70, 282 38, 268 28 C248 42, 232 72, 228 102 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n    <path d=\"M268 98 C274 72, 272 50, 265 42 C254 54, 244 76, 240 96 Z\"\n          fill=\"#dfd0be\" stroke=\"#6c5d4c\" stroke-width=\"1.4\"/>\n    <path d=\"M261 82 L248 78 M264 68 L252 66\" stroke=\"#b9afa0\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <!-- Head silhouette with silver cheek tufts -->\n    <path d=\"M168 94 C188 84, 222 84, 242 94 C264 106, 276 132, 278 156\n             L292 164 L276 174 L288 186 L270 194\n             C260 226, 236 244, 205 244 C174 244, 150 226, 140 194\n             L122 186 L134 174 L118 164 L132 156\n             C134 132, 146 106, 168 94 Z\"\n          fill=\"url(#pw-fur-head)\" stroke=\"#3b3229\" stroke-width=\"2.6\" stroke-linejoin=\"round\" filter=\"url(#pw-paper-grain)\"/>\n\n    <!-- Fine naturalist hatching strokes on forehead & cheeks -->\n    <path d=\"M196 104 L193 116 M205 100 L205 114 M214 104 L217 116\" stroke=\"#5b5145\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n    <path d=\"M138 158 L149 162 M134 178 L146 177 M272 158 L261 162 M276 178 L264 177\" stroke=\"#5b5145\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.65\"/>\n    <path d=\"M150 109 L154 118 M260 109 L256 118\" stroke=\"#d9d1c5\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n\n    <!-- Cream cheek & muzzle mask -->\n    <path d=\"M138 176 C144 162, 166 154, 184 166 C192 148, 198 134, 205 134 C212 134, 218 148, 226 166\n             C244 154, 266 162, 272 176 C268 206, 242 238, 205 238 C168 238, 142 206, 138 176 Z\"\n          fill=\"url(#pw-fur-muzzle)\" stroke=\"#8c7d6b\" stroke-width=\"1.4\" filter=\"url(#pw-paper-grain)\"/>\n\n    <!-- Whiskers -->\n    <path d=\"M164 196 L124 192 M162 204 L126 208 M246 196 L286 192 M248 204 L284 208\"\n          stroke=\"#5c5145\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n\n    <!-- Nose -->\n    <path d=\"M190 176 C190 167, 220 167, 220 176 C220 186, 211 193, 205 193 C199 193, 190 186, 190 176 Z\"\n          fill=\"url(#pw-nose-grad)\" stroke=\"#1a1715\" stroke-width=\"1.6\"/>\n    <ellipse cx=\"199\" cy=\"174\" rx=\"4.5\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.45\"/>\n\n    <!-- ================= EYES (3 STATES) ================= -->\n    <g id=\"pw-eyes-open\" class=\"pw-eye\">\n      <ellipse cx=\"172\" cy=\"144\" rx=\"14\" ry=\"12\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <ellipse cx=\"238\" cy=\"144\" rx=\"14\" ry=\"12\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <g id=\"pw-pupils\">\n        <circle cx=\"173\" cy=\"144\" r=\"8.2\" fill=\"url(#pw-eye-amber)\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n        <circle cx=\"173.5\" cy=\"144\" r=\"4.2\" fill=\"#1d1814\"/>\n        <circle cx=\"170.5\" cy=\"141\" r=\"2.2\" fill=\"#ffffff\"/>\n        <circle cx=\"239\" cy=\"144\" r=\"8.2\" fill=\"url(#pw-eye-amber)\" stroke=\"#3b3229\" stroke-width=\"1.2\"/>\n        <circle cx=\"239.5\" cy=\"144\" r=\"4.2\" fill=\"#1d1814\"/>\n        <circle cx=\"236.5\" cy=\"141\" r=\"2.2\" fill=\"#ffffff\"/>\n      </g>\n    </g>\n\n    <g id=\"pw-eyes-half\" class=\"pw-eye\" style=\"display:none\">\n      <ellipse cx=\"172\" cy=\"144\" rx=\"14\" ry=\"11\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <circle cx=\"173\" cy=\"146\" r=\"7\" fill=\"url(#pw-eye-amber)\"/>\n      <circle cx=\"173.5\" cy=\"146\" r=\"3.6\" fill=\"#1d1814\"/>\n      <path d=\"M157 144 C164 132, 180 132, 187 144 Z\" fill=\"#8b8378\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <ellipse cx=\"238\" cy=\"144\" rx=\"14\" ry=\"11\" fill=\"#fcfaf5\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n      <circle cx=\"239\" cy=\"146\" r=\"7\" fill=\"url(#pw-eye-amber)\"/>\n      <circle cx=\"239.5\" cy=\"146\" r=\"3.6\" fill=\"#1d1814\"/>\n      <path d=\"M223 144 C230 132, 246 132, 253 144 Z\" fill=\"#8b8378\" stroke=\"#3b3229\" stroke-width=\"2\"/>\n    </g>\n\n    <g id=\"pw-eyes-blink\" class=\"pw-eye\" style=\"display:none\">\n      <path d=\"M158 145 C165 151, 179 151, 186 145\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n      <path d=\"M224 145 C231 151, 245 151, 252 145\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- ================= MOODS / EYEBROWS (5 STATES) ================= -->\n    <g id=\"pw-mood-friendly\" class=\"pw-mood\">\n      <path d=\"M156 125 C166 118, 178 119, 186 125\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 125 C232 119, 244 118, 254 125\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-curious\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M156 127 C166 123, 178 123, 186 127\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 121 C234 111, 246 112, 256 120\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-excited\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M154 119 C165 109, 178 110, 186 119\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 119 C232 110, 245 109, 256 119\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <ellipse cx=\"154\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.32\"/>\n      <ellipse cx=\"256\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.32\"/>\n    </g>\n    <g id=\"pw-mood-puzzled\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M156 122 C166 125, 178 128, 186 131\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 131 C232 128, 244 125, 254 122\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n    <g id=\"pw-mood-aha\" class=\"pw-mood\" style=\"display:none\">\n      <path d=\"M154 118 C165 108, 178 109, 186 118\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <path d=\"M224 118 C232 109, 245 108, 256 118\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <ellipse cx=\"154\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.34\"/>\n      <ellipse cx=\"256\" cy=\"176\" rx=\"11\" ry=\"6\" fill=\"#e5887b\" opacity=\"0.34\"/>\n      <path d=\"M296 72 L308 64 M302 88 L318 88 M294 102 L306 108\" stroke=\"#d99a00\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Round brass naturalist spectacles -->\n    <g id=\"pw-glasses\">\n      <circle cx=\"172\" cy=\"146\" r=\"22\" fill=\"#ffffff\" fill-opacity=\"0.16\" stroke=\"#9a7438\" stroke-width=\"3.4\"/>\n      <circle cx=\"238\" cy=\"146\" r=\"22\" fill=\"#ffffff\" fill-opacity=\"0.16\" stroke=\"#9a7438\" stroke-width=\"3.4\"/>\n      <circle cx=\"172\" cy=\"146\" r=\"23.5\" fill=\"none\" stroke=\"#533d1b\" stroke-width=\"0.9\" opacity=\"0.5\"/>\n      <circle cx=\"238\" cy=\"146\" r=\"23.5\" fill=\"none\" stroke=\"#533d1b\" stroke-width=\"0.9\" opacity=\"0.5\"/>\n      <path d=\"M194 144 C200 139, 210 139, 216 144\" fill=\"none\" stroke=\"#9a7438\" stroke-width=\"3.1\"/>\n      <path d=\"M138 139 L150 144 M260 144 L272 139\" stroke=\"#9a7438\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n      <path d=\"M159 134 C163 130, 168 130, 172 132\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\" opacity=\"0.72\"/>\n      <path d=\"M225 134 C229 130, 234 130, 238 132\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\" opacity=\"0.72\"/>\n    </g>\n\n    <!-- ================= MOUTH VISEMES (7 STATES) ================= -->\n    <path id=\"pw-philtrum\" d=\"M205 193 L205 204\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n\n    <g id=\"pw-mouth-closed\" class=\"pw-mouth\">\n      <path d=\"M181 202 C191 211, 200 210, 205 204 C210 210, 219 211, 229 202\"\n            fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"pw-mouth-slight\" class=\"pw-mouth\" style=\"display:none\">\n      <ellipse cx=\"205\" cy=\"209\" rx=\"14\" ry=\"4.5\" fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.2\"/>\n    </g>\n\n    <g id=\"pw-mouth-ah\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M182 202 C194 206, 216 206, 228 202 C226 226, 216 231, 205 231 C194 231, 184 226, 182 202 Z\"\n            fill=\"#4d1a1d\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n      <path d=\"M188 203 L191 209 L195 204 L215 204 L219 209 L222 203 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M192 224 C198 216, 212 216, 218 224 C212 229, 198 229, 192 224 Z\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-ee\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M177 202 C192 204, 218 204, 233 202 C230 217, 220 221, 205 221 C190 221, 180 217, 177 202 Z\"\n            fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M182 204 C195 206, 215 206, 228 204 L225 210 C214 212, 196 212, 185 210 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M193 217 C200 213, 210 213, 217 217 Z\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-oo\" class=\"pw-mouth\" style=\"display:none\">\n      <ellipse cx=\"205\" cy=\"212\" rx=\"10\" ry=\"11\" fill=\"#4d1a1d\" stroke=\"#3b3229\" stroke-width=\"2.4\"/>\n      <ellipse cx=\"205\" cy=\"217\" rx=\"5\" ry=\"3.5\" fill=\"#d97577\"/>\n    </g>\n\n    <g id=\"pw-mouth-fv\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M184 203 C196 205, 214 205, 226 203 C224 212, 214 215, 205 215 C196 215, 186 212, 184 203 Z\"\n            fill=\"#5e2426\" stroke=\"#3b3229\" stroke-width=\"2.1\"/>\n      <path d=\"M190 204 L220 204 L218 210 L192 210 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M188 212 C198 209, 212 209, 222 212\" fill=\"none\" stroke=\"#b99c85\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"pw-mouth-smile\" class=\"pw-mouth\" style=\"display:none\">\n      <path d=\"M174 198 C190 207, 220 207, 236 198 C231 223, 218 228, 205 228 C192 228, 179 223, 174 198 Z\"\n            fill=\"#531d20\" stroke=\"#3b3229\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/>\n      <path d=\"M181 201 C195 207, 215 207, 229 201 L224 208 C213 210, 197 210, 186 208 Z\" fill=\"#fcf9f0\"/>\n      <path d=\"M191 221 C198 213, 212 213, 219 221 C212 226, 198 226, 191 221 Z\" fill=\"#e07c7f\"/>\n      <path d=\"M170 196 C173 199, 175 201, 177 202 M240 196 C237 199, 235 201, 233 202\" fill=\"none\" stroke=\"#3b3229\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n</svg>\n";
-window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label": "6F · Grade 6 Science", "track": "g06", "cards": [{"code": "6F-01", "num": 1, "name": "Aleksei A.", "short": "Aleksei A."}, {"code": "6F-02", "num": 2, "name": "Elif A.", "short": "Elif A."}, {"code": "6F-03", "num": 3, "name": "Esma A.", "short": "Esma A."}, {"code": "6F-04", "num": 4, "name": "Aaron B.", "short": "Aaron B."}, {"code": "6F-05", "num": 5, "name": "Dmitriy B.", "short": "Dmitriy B."}, {"code": "6F-06", "num": 6, "name": "Arslan D.", "short": "Arslan D."}, {"code": "6F-07", "num": 7, "name": "Lev G.", "short": "Lev G."}, {"code": "6F-08", "num": 8, "name": "Said K.", "short": "Said K."}, {"code": "6F-09", "num": 9, "name": "Margarita K.", "short": "Margarita K."}, {"code": "6F-10", "num": 10, "name": "Amelia K.", "short": "Amelia K."}, {"code": "6F-11", "num": 11, "name": "Varvara M.", "short": "Varvara M."}, {"code": "6F-12", "num": 12, "name": "Murad M.", "short": "Murad M."}, {"code": "6F-13", "num": 13, "name": "Yasmin M.", "short": "Yasmin M."}, {"code": "6F-14", "num": 14, "name": "Mariia M.", "short": "Mariia M."}, {"code": "6F-15", "num": 15, "name": "Kasym N.", "short": "Kasym N."}, {"code": "6F-16", "num": 16, "name": "Emma R.", "short": "Emma R."}, {"code": "6F-17", "num": 17, "name": "Safina S.", "short": "Safina S."}, {"code": "6F-18", "num": 18, "name": "Izel S.", "short": "Izel S."}, {"code": "6F-19", "num": 19, "name": "Platon S.", "short": "Platon S."}, {"code": "6F-20", "num": 20, "name": "Karina S.", "short": "Karina S."}, {"code": "6F-21", "num": 21, "name": "Milana T.", "short": "Milana T."}, {"code": "6F-22", "num": 22, "name": "Alisher Z.", "short": "Alisher Z."}]}, {"id": "7F", "label": "7F · Grade 7 Science", "track": "g07", "cards": [{"code": "7F-01", "num": 1, "name": "Milana A.", "short": "Milana A."}, {"code": "7F-02", "num": 2, "name": "Ramaz B.", "short": "Ramaz B."}, {"code": "7F-03", "num": 3, "name": "Artemii B.", "short": "Artemii B."}, {"code": "7F-04", "num": 4, "name": "Pavel D.", "short": "Pavel D."}, {"code": "7F-05", "num": 5, "name": "Denis E.", "short": "Denis E."}, {"code": "7F-06", "num": 6, "name": "Adel G.", "short": "Adel G."}, {"code": "7F-07", "num": 7, "name": "Ariadna G.", "short": "Ariadna G."}, {"code": "7F-08", "num": 8, "name": "Emily K.", "short": "Emily K."}, {"code": "7F-09", "num": 9, "name": "Semen M.", "short": "Semen M."}, {"code": "7F-10", "num": 10, "name": "Aaron N.", "short": "Aaron N."}, {"code": "7F-11", "num": 11, "name": "Miron P.", "short": "Miron P."}, {"code": "7F-12", "num": 12, "name": "Iliya S.", "short": "Iliya S."}, {"code": "7F-13", "num": 13, "name": "Daniela S.", "short": "Daniela S."}, {"code": "7F-14", "num": 14, "name": "Oliviia T.", "short": "Oliviia T."}, {"code": "7F-15", "num": 15, "name": "Ralina V.", "short": "Ralina V."}, {"code": "7F-16", "num": 16, "name": "Arina V.", "short": "Arina V."}, {"code": "7F-17", "num": 17, "name": "Adelina Z.", "short": "Adelina Z."}, {"code": "7F-18", "num": 18, "name": "Ailin Z.", "short": "Ailin Z."}]}, {"id": "8F", "label": "8F · Grade 8 Science", "track": "g08", "cards": [{"code": "8F-01", "num": 1, "name": "Daniel A.", "short": "Daniel A."}, {"code": "8F-02", "num": 2, "name": "Madina F.", "short": "Madina F."}, {"code": "8F-03", "num": 3, "name": "Oliviia Gai.", "short": "Oliviia Gai."}, {"code": "8F-04", "num": 4, "name": "Oliviia Gal.", "short": "Oliviia Gal."}, {"code": "8F-05", "num": 5, "name": "Mariia G.", "short": "Mariia G."}, {"code": "8F-06", "num": 6, "name": "Amir G.", "short": "Amir G."}, {"code": "8F-07", "num": 7, "name": "Iskander G.", "short": "Iskander G."}, {"code": "8F-08", "num": 8, "name": "Maria M.", "short": "Maria M."}, {"code": "8F-10", "num": 10, "name": "Ralina S.", "short": "Ralina S."}, {"code": "8F-11", "num": 11, "name": "Mihail S.", "short": "Mihail S."}, {"code": "8F-12", "num": 12, "name": "Sonya S.", "short": "Sonya S."}, {"code": "8F-13", "num": 13, "name": "Emir S.", "short": "Emir S."}, {"code": "8F-14", "num": 14, "name": "Emiliia S.", "short": "Emiliia S."}, {"code": "8F-15", "num": 15, "name": "Arina S.", "short": "Arina S."}, {"code": "8F-16", "num": 16, "name": "Karim Z.", "short": "Karim Z."}, {"code": "8F-17", "num": 17, "name": "Mark G.", "short": "Mark G."}, {"code": "8F-18", "num": 18, "name": "Rayana M.", "short": "Rayana M."}, {"code": "8F-19", "num": 19, "name": "Mianna I.", "short": "Mianna I."}]}, {"id": "9-0620", "label": "Grade 9 · 0620 Chemistry", "track": "g9-igcse1", "cards": [{"code": "9B-01", "num": 1, "name": "Ibragim B.", "short": "Ibragim B."}, {"code": "9A-04", "num": 4, "name": "Arina E.", "short": "Arina E."}, {"code": "9A-05", "num": 5, "name": "Edze E.", "short": "Edze E."}, {"code": "9A-06", "num": 6, "name": "Erkin E.", "short": "Erkin E."}, {"code": "9A-07", "num": 7, "name": "Daniil F.", "short": "Daniil F."}, {"code": "9B-03", "num": 3, "name": "Laura K.", "short": "Laura K."}, {"code": "9B-04", "num": 4, "name": "Ameliia K.", "short": "Ameliia K."}, {"code": "9A-09", "num": 9, "name": "Irina K.", "short": "Irina K."}, {"code": "9A-10", "num": 10, "name": "Yaroslava K.", "short": "Yaroslava K."}, {"code": "9B-06", "num": 6, "name": "Malika M.", "short": "Malika M."}, {"code": "9B-07", "num": 7, "name": "Marselina M.", "short": "Marselina M."}, {"code": "9B-10", "num": 10, "name": "Azaliya S.", "short": "Azaliya S."}, {"code": "9B-11", "num": 11, "name": "Daniyar V.", "short": "Daniyar V."}]}, {"id": "9-0654", "label": "Grade 9 · 0654 Co-ordinated", "track": "g9-0654", "cards": [{"code": "9A-01", "num": 1, "name": "Marat A.", "short": "Marat A."}, {"code": "9A-02", "num": 2, "name": "Ibragim A.", "short": "Ibragim A."}, {"code": "9A-03", "num": 3, "name": "Ralina B.", "short": "Ralina B."}, {"code": "9A-08", "num": 8, "name": "Eduard G.", "short": "Eduard G."}, {"code": "9B-02", "num": 2, "name": "Sergey K.", "short": "Sergey K."}, {"code": "9B-05", "num": 5, "name": "Yusuf L.", "short": "Yusuf L."}, {"code": "9A-11", "num": 11, "name": "Renata M.", "short": "Renata M."}, {"code": "9A-12", "num": 12, "name": "Karim N.", "short": "Karim N."}, {"code": "9B-08", "num": 8, "name": "Tamerlan S.", "short": "Tamerlan S."}, {"code": "9B-09", "num": 9, "name": "Rasul S.", "short": "Rasul S."}, {"code": "9A-13", "num": 13, "name": "Islam S.", "short": "Islam S."}, {"code": "9A-14", "num": 14, "name": "Anastasia Y.", "short": "Anastasia Y."}]}, {"id": "10A", "label": "10A · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10A-01", "num": 1, "name": "Elizaveta G.", "short": "Elizaveta G."}, {"code": "10A-02", "num": 2, "name": "Mira I.", "short": "Mira I."}, {"code": "10A-03", "num": 3, "name": "Vladislav K.", "short": "Vladislav K."}, {"code": "10A-04", "num": 4, "name": "Evsey K.", "short": "Evsey K."}, {"code": "10A-05", "num": 5, "name": "Amir K.", "short": "Amir K."}, {"code": "10A-06", "num": 6, "name": "Karina K.", "short": "Karina K."}, {"code": "10A-07", "num": 7, "name": "Rayana M.", "short": "Rayana M."}, {"code": "10A-08", "num": 8, "name": "Yasmina S.", "short": "Yasmina S."}, {"code": "10A-09", "num": 9, "name": "Riana S.", "short": "Riana S."}, {"code": "10A-10", "num": 10, "name": "Amiliia S.", "short": "Amiliia S."}, {"code": "10A-11", "num": 11, "name": "Mirra T.", "short": "Mirra T."}, {"code": "10A-12", "num": 12, "name": "Atilla U.", "short": "Atilla U."}, {"code": "10A-13", "num": 13, "name": "Alisha Y.", "short": "Alisha Y."}, {"code": "10A-14", "num": 14, "name": "Karim Z.", "short": "Karim Z."}, {"code": "10A-15", "num": 15, "name": "Diniyar Z.", "short": "Diniyar Z."}]}, {"id": "10B", "label": "10B · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10B-01", "num": 1, "name": "Lina A.", "short": "Lina A."}, {"code": "10B-02", "num": 2, "name": "Arseliia I.", "short": "Arseliia I."}, {"code": "10B-03", "num": 3, "name": "Sabrina K.", "short": "Sabrina K."}, {"code": "10B-04", "num": 4, "name": "Bulat K.", "short": "Bulat K."}, {"code": "10B-05", "num": 5, "name": "Amina K.", "short": "Amina K."}, {"code": "10B-06", "num": 6, "name": "Ignat K.", "short": "Ignat K."}, {"code": "10B-07", "num": 7, "name": "Jivi L.", "short": "Jivi L."}, {"code": "10B-08", "num": 8, "name": "Chingiz M.", "short": "Chingiz M."}, {"code": "10B-09", "num": 9, "name": "Yakup M.", "short": "Yakup M."}, {"code": "10B-10", "num": 10, "name": "Dayana N.", "short": "Dayana N."}, {"code": "10B-11", "num": 11, "name": "Eric N.", "short": "Eric N."}, {"code": "10B-12", "num": 12, "name": "Lev S.", "short": "Lev S."}, {"code": "10B-13", "num": 13, "name": "Darina S.", "short": "Darina S."}, {"code": "10B-14", "num": 14, "name": "Alisa V.", "short": "Alisa V."}, {"code": "10B-15", "num": 15, "name": "Samat Z.", "short": "Samat Z."}, {"code": "10B-16", "num": 16, "name": "Indira U.", "short": "Indira U."}]}, {"id": "6F-R2", "label": "6F · Round 2 (new stops)", "track": "g06r2", "cards": [{"code": "6F-01", "num": 1, "name": "Aleksei A.", "short": "Aleksei A."}, {"code": "6F-02", "num": 2, "name": "Elif A.", "short": "Elif A."}, {"code": "6F-03", "num": 3, "name": "Esma A.", "short": "Esma A."}, {"code": "6F-04", "num": 4, "name": "Aaron B.", "short": "Aaron B."}, {"code": "6F-05", "num": 5, "name": "Dmitriy B.", "short": "Dmitriy B."}, {"code": "6F-06", "num": 6, "name": "Arslan D.", "short": "Arslan D."}, {"code": "6F-07", "num": 7, "name": "Lev G.", "short": "Lev G."}, {"code": "6F-08", "num": 8, "name": "Said K.", "short": "Said K."}, {"code": "6F-09", "num": 9, "name": "Margarita K.", "short": "Margarita K."}, {"code": "6F-10", "num": 10, "name": "Amelia K.", "short": "Amelia K."}, {"code": "6F-11", "num": 11, "name": "Varvara M.", "short": "Varvara M."}, {"code": "6F-12", "num": 12, "name": "Murad M.", "short": "Murad M."}, {"code": "6F-13", "num": 13, "name": "Yasmin M.", "short": "Yasmin M."}, {"code": "6F-14", "num": 14, "name": "Mariia M.", "short": "Mariia M."}, {"code": "6F-15", "num": 15, "name": "Kasym N.", "short": "Kasym N."}, {"code": "6F-16", "num": 16, "name": "Emma R.", "short": "Emma R."}, {"code": "6F-17", "num": 17, "name": "Safina S.", "short": "Safina S."}, {"code": "6F-18", "num": 18, "name": "Izel S.", "short": "Izel S."}, {"code": "6F-19", "num": 19, "name": "Platon S.", "short": "Platon S."}, {"code": "6F-20", "num": 20, "name": "Karina S.", "short": "Karina S."}, {"code": "6F-21", "num": 21, "name": "Milana T.", "short": "Milana T."}, {"code": "6F-22", "num": 22, "name": "Alisher Z.", "short": "Alisher Z."}]}, {"id": "7F-R2", "label": "7F · Round 2 (new stops)", "track": "g07r2", "cards": [{"code": "7F-01", "num": 1, "name": "Milana A.", "short": "Milana A."}, {"code": "7F-02", "num": 2, "name": "Ramaz B.", "short": "Ramaz B."}, {"code": "7F-03", "num": 3, "name": "Artemii B.", "short": "Artemii B."}, {"code": "7F-04", "num": 4, "name": "Pavel D.", "short": "Pavel D."}, {"code": "7F-05", "num": 5, "name": "Denis E.", "short": "Denis E."}, {"code": "7F-06", "num": 6, "name": "Adel G.", "short": "Adel G."}, {"code": "7F-07", "num": 7, "name": "Ariadna G.", "short": "Ariadna G."}, {"code": "7F-08", "num": 8, "name": "Emily K.", "short": "Emily K."}, {"code": "7F-09", "num": 9, "name": "Semen M.", "short": "Semen M."}, {"code": "7F-10", "num": 10, "name": "Aaron N.", "short": "Aaron N."}, {"code": "7F-11", "num": 11, "name": "Miron P.", "short": "Miron P."}, {"code": "7F-12", "num": 12, "name": "Iliya S.", "short": "Iliya S."}, {"code": "7F-13", "num": 13, "name": "Daniela S.", "short": "Daniela S."}, {"code": "7F-14", "num": 14, "name": "Oliviia T.", "short": "Oliviia T."}, {"code": "7F-15", "num": 15, "name": "Ralina V.", "short": "Ralina V."}, {"code": "7F-16", "num": 16, "name": "Arina V.", "short": "Arina V."}, {"code": "7F-17", "num": 17, "name": "Adelina Z.", "short": "Adelina Z."}, {"code": "7F-18", "num": 18, "name": "Ailin Z.", "short": "Ailin Z."}]}, {"id": "8F-R2", "label": "8F · Round 2 (new stops)", "track": "g08r2", "cards": [{"code": "8F-01", "num": 1, "name": "Daniel A.", "short": "Daniel A."}, {"code": "8F-02", "num": 2, "name": "Madina F.", "short": "Madina F."}, {"code": "8F-03", "num": 3, "name": "Oliviia Gai.", "short": "Oliviia Gai."}, {"code": "8F-04", "num": 4, "name": "Oliviia Gal.", "short": "Oliviia Gal."}, {"code": "8F-05", "num": 5, "name": "Mariia G.", "short": "Mariia G."}, {"code": "8F-06", "num": 6, "name": "Amir G.", "short": "Amir G."}, {"code": "8F-07", "num": 7, "name": "Iskander G.", "short": "Iskander G."}, {"code": "8F-08", "num": 8, "name": "Maria M.", "short": "Maria M."}, {"code": "8F-10", "num": 10, "name": "Ralina S.", "short": "Ralina S."}, {"code": "8F-11", "num": 11, "name": "Mihail S.", "short": "Mihail S."}, {"code": "8F-12", "num": 12, "name": "Sonya S.", "short": "Sonya S."}, {"code": "8F-13", "num": 13, "name": "Emir S.", "short": "Emir S."}, {"code": "8F-14", "num": 14, "name": "Emiliia S.", "short": "Emiliia S."}, {"code": "8F-15", "num": 15, "name": "Arina S.", "short": "Arina S."}, {"code": "8F-16", "num": 16, "name": "Karim Z.", "short": "Karim Z."}, {"code": "8F-17", "num": 17, "name": "Mark G.", "short": "Mark G."}, {"code": "8F-18", "num": 18, "name": "Rayana M.", "short": "Rayana M."}, {"code": "8F-19", "num": 19, "name": "Mianna I.", "short": "Mianna I."}]}, {"id": "10A-R2", "label": "10A · Round 2 (new stops)", "track": "g10-igcse2r2", "cards": [{"code": "10A-01", "num": 1, "name": "Elizaveta G.", "short": "Elizaveta G."}, {"code": "10A-02", "num": 2, "name": "Mira I.", "short": "Mira I."}, {"code": "10A-03", "num": 3, "name": "Vladislav K.", "short": "Vladislav K."}, {"code": "10A-04", "num": 4, "name": "Evsey K.", "short": "Evsey K."}, {"code": "10A-05", "num": 5, "name": "Amir K.", "short": "Amir K."}, {"code": "10A-06", "num": 6, "name": "Karina K.", "short": "Karina K."}, {"code": "10A-07", "num": 7, "name": "Rayana M.", "short": "Rayana M."}, {"code": "10A-08", "num": 8, "name": "Yasmina S.", "short": "Yasmina S."}, {"code": "10A-09", "num": 9, "name": "Riana S.", "short": "Riana S."}, {"code": "10A-10", "num": 10, "name": "Amiliia S.", "short": "Amiliia S."}, {"code": "10A-11", "num": 11, "name": "Mirra T.", "short": "Mirra T."}, {"code": "10A-12", "num": 12, "name": "Atilla U.", "short": "Atilla U."}, {"code": "10A-13", "num": 13, "name": "Alisha Y.", "short": "Alisha Y."}, {"code": "10A-14", "num": 14, "name": "Karim Z.", "short": "Karim Z."}, {"code": "10A-15", "num": 15, "name": "Diniyar Z.", "short": "Diniyar Z."}]}, {"id": "10B-R2", "label": "10B · Round 2 (new stops)", "track": "g10-igcse2r2", "cards": [{"code": "10B-01", "num": 1, "name": "Lina A.", "short": "Lina A."}, {"code": "10B-02", "num": 2, "name": "Arseliia I.", "short": "Arseliia I."}, {"code": "10B-03", "num": 3, "name": "Sabrina K.", "short": "Sabrina K."}, {"code": "10B-04", "num": 4, "name": "Bulat K.", "short": "Bulat K."}, {"code": "10B-05", "num": 5, "name": "Amina K.", "short": "Amina K."}, {"code": "10B-06", "num": 6, "name": "Ignat K.", "short": "Ignat K."}, {"code": "10B-07", "num": 7, "name": "Jivi L.", "short": "Jivi L."}, {"code": "10B-08", "num": 8, "name": "Chingiz M.", "short": "Chingiz M."}, {"code": "10B-09", "num": 9, "name": "Yakup M.", "short": "Yakup M."}, {"code": "10B-10", "num": 10, "name": "Dayana N.", "short": "Dayana N."}, {"code": "10B-11", "num": 11, "name": "Eric N.", "short": "Eric N."}, {"code": "10B-12", "num": 12, "name": "Lev S.", "short": "Lev S."}, {"code": "10B-13", "num": 13, "name": "Darina S.", "short": "Darina S."}, {"code": "10B-14", "num": 14, "name": "Alisa V.", "short": "Alisa V."}, {"code": "10B-15", "num": 15, "name": "Samat Z.", "short": "Samat Z."}, {"code": "10B-16", "num": 16, "name": "Indira U.", "short": "Indira U."}]}], "endpoint": "https://script.google.com/macros/s/AKfycbxXh5zGVoe8eDiXgKRuAkYSVv-kVitSEwp2fkkD-pIjyIhj8MlnBMAn_5TtLNlElA5OlA/exec"};
+window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label": "6F · Grade 6 Science", "track": "g06", "cards": [{"code": "6F-01", "num": 1, "name": "Aleksei A.", "short": "Aleksei A."}, {"code": "6F-02", "num": 2, "name": "Elif A.", "short": "Elif A."}, {"code": "6F-03", "num": 3, "name": "Esma A.", "short": "Esma A."}, {"code": "6F-04", "num": 4, "name": "Aaron B.", "short": "Aaron B."}, {"code": "6F-05", "num": 5, "name": "Dmitriy B.", "short": "Dmitriy B."}, {"code": "6F-06", "num": 6, "name": "Arslan D.", "short": "Arslan D."}, {"code": "6F-07", "num": 7, "name": "Lev G.", "short": "Lev G."}, {"code": "6F-08", "num": 8, "name": "Said K.", "short": "Said K."}, {"code": "6F-09", "num": 9, "name": "Margarita K.", "short": "Margarita K."}, {"code": "6F-10", "num": 10, "name": "Amelia K.", "short": "Amelia K."}, {"code": "6F-11", "num": 11, "name": "Varvara M.", "short": "Varvara M."}, {"code": "6F-12", "num": 12, "name": "Murad M.", "short": "Murad M."}, {"code": "6F-13", "num": 13, "name": "Yasmin M.", "short": "Yasmin M."}, {"code": "6F-14", "num": 14, "name": "Mariia M.", "short": "Mariia M."}, {"code": "6F-15", "num": 15, "name": "Kasym N.", "short": "Kasym N."}, {"code": "6F-16", "num": 16, "name": "Emma R.", "short": "Emma R."}, {"code": "6F-17", "num": 17, "name": "Safina S.", "short": "Safina S."}, {"code": "6F-18", "num": 18, "name": "Izel S.", "short": "Izel S."}, {"code": "6F-19", "num": 19, "name": "Platon S.", "short": "Platon S."}, {"code": "6F-20", "num": 20, "name": "Karina S.", "short": "Karina S."}, {"code": "6F-21", "num": 21, "name": "Milana T.", "short": "Milana T."}, {"code": "6F-22", "num": 22, "name": "Alisher Z.", "short": "Alisher Z."}]}, {"id": "7F", "label": "7F · Grade 7 Science", "track": "g07", "cards": [{"code": "7F-01", "num": 1, "name": "Milana A.", "short": "Milana A."}, {"code": "7F-02", "num": 2, "name": "Ramaz B.", "short": "Ramaz B."}, {"code": "7F-03", "num": 3, "name": "Artemii B.", "short": "Artemii B."}, {"code": "7F-04", "num": 4, "name": "Pavel D.", "short": "Pavel D."}, {"code": "7F-05", "num": 5, "name": "Denis E.", "short": "Denis E."}, {"code": "7F-06", "num": 6, "name": "Adel G.", "short": "Adel G."}, {"code": "7F-07", "num": 7, "name": "Ariadna G.", "short": "Ariadna G."}, {"code": "7F-08", "num": 8, "name": "Emily K.", "short": "Emily K."}, {"code": "7F-09", "num": 9, "name": "Semen M.", "short": "Semen M."}, {"code": "7F-10", "num": 10, "name": "Aaron N.", "short": "Aaron N."}, {"code": "7F-11", "num": 11, "name": "Miron P.", "short": "Miron P."}, {"code": "7F-12", "num": 12, "name": "Iliya S.", "short": "Iliya S."}, {"code": "7F-13", "num": 13, "name": "Daniela S.", "short": "Daniela S."}, {"code": "7F-14", "num": 14, "name": "Oliviia T.", "short": "Oliviia T."}, {"code": "7F-15", "num": 15, "name": "Ralina V.", "short": "Ralina V."}, {"code": "7F-16", "num": 16, "name": "Arina V.", "short": "Arina V."}, {"code": "7F-17", "num": 17, "name": "Adelina Z.", "short": "Adelina Z."}, {"code": "7F-18", "num": 18, "name": "Ailin Z.", "short": "Ailin Z."}]}, {"id": "8F", "label": "8F · Grade 8 Science", "track": "g08", "cards": [{"code": "8F-01", "num": 1, "name": "Daniel A.", "short": "Daniel A."}, {"code": "8F-02", "num": 2, "name": "Madina F.", "short": "Madina F."}, {"code": "8F-03", "num": 3, "name": "Oliviia Gai.", "short": "Oliviia Gai."}, {"code": "8F-04", "num": 4, "name": "Oliviia Gal.", "short": "Oliviia Gal."}, {"code": "8F-05", "num": 5, "name": "Mariia G.", "short": "Mariia G."}, {"code": "8F-06", "num": 6, "name": "Amir G.", "short": "Amir G."}, {"code": "8F-07", "num": 7, "name": "Iskander G.", "short": "Iskander G."}, {"code": "8F-08", "num": 8, "name": "Maria M.", "short": "Maria M."}, {"code": "8F-10", "num": 10, "name": "Ralina S.", "short": "Ralina S."}, {"code": "8F-11", "num": 11, "name": "Mihail S.", "short": "Mihail S."}, {"code": "8F-12", "num": 12, "name": "Sonya S.", "short": "Sonya S."}, {"code": "8F-13", "num": 13, "name": "Emir S.", "short": "Emir S."}, {"code": "8F-14", "num": 14, "name": "Emiliia S.", "short": "Emiliia S."}, {"code": "8F-15", "num": 15, "name": "Arina S.", "short": "Arina S."}, {"code": "8F-16", "num": 16, "name": "Karim Z.", "short": "Karim Z."}, {"code": "8F-17", "num": 17, "name": "Mark G.", "short": "Mark G."}, {"code": "8F-18", "num": 18, "name": "Rayana M.", "short": "Rayana M."}, {"code": "8F-19", "num": 19, "name": "Mianna I.", "short": "Mianna I."}]}, {"id": "9-0620", "label": "Grade 9 · 0620 Chemistry", "track": "g9-igcse1", "cards": [{"code": "9B-01", "num": 1, "name": "Ibragim B.", "short": "Ibragim B."}, {"code": "9A-04", "num": 4, "name": "Arina E.", "short": "Arina E."}, {"code": "9A-05", "num": 5, "name": "Edze E.", "short": "Edze E."}, {"code": "9A-06", "num": 6, "name": "Erkin E.", "short": "Erkin E."}, {"code": "9A-07", "num": 7, "name": "Daniil F.", "short": "Daniil F."}, {"code": "9B-03", "num": 3, "name": "Laura K.", "short": "Laura K."}, {"code": "9B-04", "num": 4, "name": "Ameliia K.", "short": "Ameliia K."}, {"code": "9A-09", "num": 9, "name": "Irina K.", "short": "Irina K."}, {"code": "9A-10", "num": 10, "name": "Yaroslava K.", "short": "Yaroslava K."}, {"code": "9B-06", "num": 6, "name": "Malika M.", "short": "Malika M."}, {"code": "9B-07", "num": 7, "name": "Marselina M.", "short": "Marselina M."}, {"code": "9B-10", "num": 10, "name": "Azaliya S.", "short": "Azaliya S."}, {"code": "9B-11", "num": 11, "name": "Daniyar V.", "short": "Daniyar V."}]}, {"id": "9-0654", "label": "Grade 9 · 0654 Co-ordinated", "track": "g9-0654", "cards": [{"code": "9A-01", "num": 1, "name": "Marat A.", "short": "Marat A."}, {"code": "9A-02", "num": 2, "name": "Ibragim A.", "short": "Ibragim A."}, {"code": "9A-03", "num": 3, "name": "Ralina B.", "short": "Ralina B."}, {"code": "9A-08", "num": 8, "name": "Eduard G.", "short": "Eduard G."}, {"code": "9B-02", "num": 2, "name": "Sergey K.", "short": "Sergey K."}, {"code": "9B-05", "num": 5, "name": "Yusuf L.", "short": "Yusuf L."}, {"code": "9A-11", "num": 11, "name": "Renata M.", "short": "Renata M."}, {"code": "9A-12", "num": 12, "name": "Karim N.", "short": "Karim N."}, {"code": "9B-08", "num": 8, "name": "Tamerlan S.", "short": "Tamerlan S."}, {"code": "9B-09", "num": 9, "name": "Rasul S.", "short": "Rasul S."}, {"code": "9A-13", "num": 13, "name": "Islam S.", "short": "Islam S."}, {"code": "9A-14", "num": 14, "name": "Anastasia Y.", "short": "Anastasia Y."}]}, {"id": "10A", "label": "10A · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10A-01", "num": 1, "name": "Elizaveta G.", "short": "Elizaveta G."}, {"code": "10A-02", "num": 2, "name": "Mira I.", "short": "Mira I."}, {"code": "10A-03", "num": 3, "name": "Vladislav K.", "short": "Vladislav K."}, {"code": "10A-04", "num": 4, "name": "Evsey K.", "short": "Evsey K."}, {"code": "10A-05", "num": 5, "name": "Amir K.", "short": "Amir K."}, {"code": "10A-06", "num": 6, "name": "Karina K.", "short": "Karina K."}, {"code": "10A-07", "num": 7, "name": "Rayana M.", "short": "Rayana M."}, {"code": "10A-08", "num": 8, "name": "Yasmina S.", "short": "Yasmina S."}, {"code": "10A-09", "num": 9, "name": "Riana S.", "short": "Riana S."}, {"code": "10A-10", "num": 10, "name": "Amiliia S.", "short": "Amiliia S."}, {"code": "10A-11", "num": 11, "name": "Mirra T.", "short": "Mirra T."}, {"code": "10A-12", "num": 12, "name": "Atilla U.", "short": "Atilla U."}, {"code": "10A-13", "num": 13, "name": "Alisha Y.", "short": "Alisha Y."}, {"code": "10A-14", "num": 14, "name": "Karim Z.", "short": "Karim Z."}, {"code": "10A-15", "num": 15, "name": "Diniyar Z.", "short": "Diniyar Z."}]}, {"id": "10B", "label": "10B · Grade 10 Chemistry", "track": "g10-igcse2", "cards": [{"code": "10B-01", "num": 1, "name": "Lina A.", "short": "Lina A."}, {"code": "10B-02", "num": 2, "name": "Arseliia I.", "short": "Arseliia I."}, {"code": "10B-03", "num": 3, "name": "Sabrina K.", "short": "Sabrina K."}, {"code": "10B-04", "num": 4, "name": "Bulat K.", "short": "Bulat K."}, {"code": "10B-05", "num": 5, "name": "Amina K.", "short": "Amina K."}, {"code": "10B-06", "num": 6, "name": "Ignat K.", "short": "Ignat K."}, {"code": "10B-07", "num": 7, "name": "Jivi L.", "short": "Jivi L."}, {"code": "10B-08", "num": 8, "name": "Chingiz M.", "short": "Chingiz M."}, {"code": "10B-09", "num": 9, "name": "Yakup M.", "short": "Yakup M."}, {"code": "10B-10", "num": 10, "name": "Dayana N.", "short": "Dayana N."}, {"code": "10B-11", "num": 11, "name": "Eric N.", "short": "Eric N."}, {"code": "10B-12", "num": 12, "name": "Lev S.", "short": "Lev S."}, {"code": "10B-13", "num": 13, "name": "Darina S.", "short": "Darina S."}, {"code": "10B-14", "num": 14, "name": "Alisa V.", "short": "Alisa V."}, {"code": "10B-15", "num": 15, "name": "Samat Z.", "short": "Samat Z."}, {"code": "10B-16", "num": 16, "name": "Indira U.", "short": "Indira U."}]}, {"id": "6F-R2", "label": "6F · Round 2 (new stops)", "track": "g06r2", "cards": [{"code": "6F-01", "num": 1, "name": "Aleksei A.", "short": "Aleksei A."}, {"code": "6F-02", "num": 2, "name": "Elif A.", "short": "Elif A."}, {"code": "6F-03", "num": 3, "name": "Esma A.", "short": "Esma A."}, {"code": "6F-04", "num": 4, "name": "Aaron B.", "short": "Aaron B."}, {"code": "6F-05", "num": 5, "name": "Dmitriy B.", "short": "Dmitriy B."}, {"code": "6F-06", "num": 6, "name": "Arslan D.", "short": "Arslan D."}, {"code": "6F-07", "num": 7, "name": "Lev G.", "short": "Lev G."}, {"code": "6F-08", "num": 8, "name": "Said K.", "short": "Said K."}, {"code": "6F-09", "num": 9, "name": "Margarita K.", "short": "Margarita K."}, {"code": "6F-10", "num": 10, "name": "Amelia K.", "short": "Amelia K."}, {"code": "6F-11", "num": 11, "name": "Varvara M.", "short": "Varvara M."}, {"code": "6F-12", "num": 12, "name": "Murad M.", "short": "Murad M."}, {"code": "6F-13", "num": 13, "name": "Yasmin M.", "short": "Yasmin M."}, {"code": "6F-14", "num": 14, "name": "Mariia M.", "short": "Mariia M."}, {"code": "6F-15", "num": 15, "name": "Kasym N.", "short": "Kasym N."}, {"code": "6F-16", "num": 16, "name": "Emma R.", "short": "Emma R."}, {"code": "6F-17", "num": 17, "name": "Safina S.", "short": "Safina S."}, {"code": "6F-18", "num": 18, "name": "Izel S.", "short": "Izel S."}, {"code": "6F-19", "num": 19, "name": "Platon S.", "short": "Platon S."}, {"code": "6F-20", "num": 20, "name": "Karina S.", "short": "Karina S."}, {"code": "6F-21", "num": 21, "name": "Milana T.", "short": "Milana T."}, {"code": "6F-22", "num": 22, "name": "Alisher Z.", "short": "Alisher Z."}]}, {"id": "7F-R2", "label": "7F · Round 2 (new stops)", "track": "g07r2", "cards": [{"code": "7F-01", "num": 1, "name": "Milana A.", "short": "Milana A."}, {"code": "7F-02", "num": 2, "name": "Ramaz B.", "short": "Ramaz B."}, {"code": "7F-03", "num": 3, "name": "Artemii B.", "short": "Artemii B."}, {"code": "7F-04", "num": 4, "name": "Pavel D.", "short": "Pavel D."}, {"code": "7F-05", "num": 5, "name": "Denis E.", "short": "Denis E."}, {"code": "7F-06", "num": 6, "name": "Adel G.", "short": "Adel G."}, {"code": "7F-07", "num": 7, "name": "Ariadna G.", "short": "Ariadna G."}, {"code": "7F-08", "num": 8, "name": "Emily K.", "short": "Emily K."}, {"code": "7F-09", "num": 9, "name": "Semen M.", "short": "Semen M."}, {"code": "7F-10", "num": 10, "name": "Aaron N.", "short": "Aaron N."}, {"code": "7F-11", "num": 11, "name": "Miron P.", "short": "Miron P."}, {"code": "7F-12", "num": 12, "name": "Iliya S.", "short": "Iliya S."}, {"code": "7F-13", "num": 13, "name": "Daniela S.", "short": "Daniela S."}, {"code": "7F-14", "num": 14, "name": "Oliviia T.", "short": "Oliviia T."}, {"code": "7F-15", "num": 15, "name": "Ralina V.", "short": "Ralina V."}, {"code": "7F-16", "num": 16, "name": "Arina V.", "short": "Arina V."}, {"code": "7F-17", "num": 17, "name": "Adelina Z.", "short": "Adelina Z."}, {"code": "7F-18", "num": 18, "name": "Ailin Z.", "short": "Ailin Z."}]}, {"id": "8F-R2", "label": "8F · Round 2 (new stops)", "track": "g08r2", "cards": [{"code": "8F-01", "num": 1, "name": "Daniel A.", "short": "Daniel A."}, {"code": "8F-02", "num": 2, "name": "Madina F.", "short": "Madina F."}, {"code": "8F-03", "num": 3, "name": "Oliviia Gai.", "short": "Oliviia Gai."}, {"code": "8F-04", "num": 4, "name": "Oliviia Gal.", "short": "Oliviia Gal."}, {"code": "8F-05", "num": 5, "name": "Mariia G.", "short": "Mariia G."}, {"code": "8F-06", "num": 6, "name": "Amir G.", "short": "Amir G."}, {"code": "8F-07", "num": 7, "name": "Iskander G.", "short": "Iskander G."}, {"code": "8F-08", "num": 8, "name": "Maria M.", "short": "Maria M."}, {"code": "8F-10", "num": 10, "name": "Ralina S.", "short": "Ralina S."}, {"code": "8F-11", "num": 11, "name": "Mihail S.", "short": "Mihail S."}, {"code": "8F-12", "num": 12, "name": "Sonya S.", "short": "Sonya S."}, {"code": "8F-13", "num": 13, "name": "Emir S.", "short": "Emir S."}, {"code": "8F-14", "num": 14, "name": "Emiliia S.", "short": "Emiliia S."}, {"code": "8F-15", "num": 15, "name": "Arina S.", "short": "Arina S."}, {"code": "8F-16", "num": 16, "name": "Karim Z.", "short": "Karim Z."}, {"code": "8F-17", "num": 17, "name": "Mark G.", "short": "Mark G."}, {"code": "8F-18", "num": 18, "name": "Rayana M.", "short": "Rayana M."}, {"code": "8F-19", "num": 19, "name": "Mianna I.", "short": "Mianna I."}]}, {"id": "10A-R2", "label": "10A · Round 2 (new stops)", "track": "g10-igcse2r2", "cards": [{"code": "10A-01", "num": 1, "name": "Elizaveta G.", "short": "Elizaveta G."}, {"code": "10A-02", "num": 2, "name": "Mira I.", "short": "Mira I."}, {"code": "10A-03", "num": 3, "name": "Vladislav K.", "short": "Vladislav K."}, {"code": "10A-04", "num": 4, "name": "Evsey K.", "short": "Evsey K."}, {"code": "10A-05", "num": 5, "name": "Amir K.", "short": "Amir K."}, {"code": "10A-06", "num": 6, "name": "Karina K.", "short": "Karina K."}, {"code": "10A-07", "num": 7, "name": "Rayana M.", "short": "Rayana M."}, {"code": "10A-08", "num": 8, "name": "Yasmina S.", "short": "Yasmina S."}, {"code": "10A-09", "num": 9, "name": "Riana S.", "short": "Riana S."}, {"code": "10A-10", "num": 10, "name": "Amiliia S.", "short": "Amiliia S."}, {"code": "10A-11", "num": 11, "name": "Mirra T.", "short": "Mirra T."}, {"code": "10A-12", "num": 12, "name": "Atilla U.", "short": "Atilla U."}, {"code": "10A-13", "num": 13, "name": "Alisha Y.", "short": "Alisha Y."}, {"code": "10A-14", "num": 14, "name": "Karim Z.", "short": "Karim Z."}, {"code": "10A-15", "num": 15, "name": "Diniyar Z.", "short": "Diniyar Z."}]}, {"id": "10B-R2", "label": "10B · Round 2 (new stops)", "track": "g10-igcse2r2", "cards": [{"code": "10B-01", "num": 1, "name": "Lina A.", "short": "Lina A."}, {"code": "10B-02", "num": 2, "name": "Arseliia I.", "short": "Arseliia I."}, {"code": "10B-03", "num": 3, "name": "Sabrina K.", "short": "Sabrina K."}, {"code": "10B-04", "num": 4, "name": "Bulat K.", "short": "Bulat K."}, {"code": "10B-05", "num": 5, "name": "Amina K.", "short": "Amina K."}, {"code": "10B-06", "num": 6, "name": "Ignat K.", "short": "Ignat K."}, {"code": "10B-07", "num": 7, "name": "Jivi L.", "short": "Jivi L."}, {"code": "10B-08", "num": 8, "name": "Chingiz M.", "short": "Chingiz M."}, {"code": "10B-09", "num": 9, "name": "Yakup M.", "short": "Yakup M."}, {"code": "10B-10", "num": 10, "name": "Dayana N.", "short": "Dayana N."}, {"code": "10B-11", "num": 11, "name": "Eric N.", "short": "Eric N."}, {"code": "10B-12", "num": 12, "name": "Lev S.", "short": "Lev S."}, {"code": "10B-13", "num": 13, "name": "Darina S.", "short": "Darina S."}, {"code": "10B-14", "num": 14, "name": "Alisa V.", "short": "Alisa V."}, {"code": "10B-15", "num": 15, "name": "Samat Z.", "short": "Samat Z."}, {"code": "10B-16", "num": 16, "name": "Indira U.", "short": "Indira U."}]}, {"id": "10A-R3", "label": "10A · Round 3 (ten stops, harder)", "track": "g10-igcse2r3", "cards": [{"code": "10A-01", "num": 1, "name": "Elizaveta G.", "short": "Elizaveta G."}, {"code": "10A-02", "num": 2, "name": "Mira I.", "short": "Mira I."}, {"code": "10A-03", "num": 3, "name": "Vladislav K.", "short": "Vladislav K."}, {"code": "10A-04", "num": 4, "name": "Evsey K.", "short": "Evsey K."}, {"code": "10A-05", "num": 5, "name": "Amir K.", "short": "Amir K."}, {"code": "10A-06", "num": 6, "name": "Karina K.", "short": "Karina K."}, {"code": "10A-07", "num": 7, "name": "Rayana M.", "short": "Rayana M."}, {"code": "10A-08", "num": 8, "name": "Yasmina S.", "short": "Yasmina S."}, {"code": "10A-09", "num": 9, "name": "Riana S.", "short": "Riana S."}, {"code": "10A-10", "num": 10, "name": "Amiliia S.", "short": "Amiliia S."}, {"code": "10A-11", "num": 11, "name": "Mirra T.", "short": "Mirra T."}, {"code": "10A-12", "num": 12, "name": "Atilla U.", "short": "Atilla U."}, {"code": "10A-13", "num": 13, "name": "Alisha Y.", "short": "Alisha Y."}, {"code": "10A-14", "num": 14, "name": "Karim Z.", "short": "Karim Z."}, {"code": "10A-15", "num": 15, "name": "Diniyar Z.", "short": "Diniyar Z."}]}, {"id": "10B-R3", "label": "10B · Round 3 (ten stops, harder)", "track": "g10-igcse2r3", "cards": [{"code": "10B-01", "num": 1, "name": "Lina A.", "short": "Lina A."}, {"code": "10B-02", "num": 2, "name": "Arseliia I.", "short": "Arseliia I."}, {"code": "10B-03", "num": 3, "name": "Sabrina K.", "short": "Sabrina K."}, {"code": "10B-04", "num": 4, "name": "Bulat K.", "short": "Bulat K."}, {"code": "10B-05", "num": 5, "name": "Amina K.", "short": "Amina K."}, {"code": "10B-06", "num": 6, "name": "Ignat K.", "short": "Ignat K."}, {"code": "10B-07", "num": 7, "name": "Jivi L.", "short": "Jivi L."}, {"code": "10B-08", "num": 8, "name": "Chingiz M.", "short": "Chingiz M."}, {"code": "10B-09", "num": 9, "name": "Yakup M.", "short": "Yakup M."}, {"code": "10B-10", "num": 10, "name": "Dayana N.", "short": "Dayana N."}, {"code": "10B-11", "num": 11, "name": "Eric N.", "short": "Eric N."}, {"code": "10B-12", "num": 12, "name": "Lev S.", "short": "Lev S."}, {"code": "10B-13", "num": 13, "name": "Darina S.", "short": "Darina S."}, {"code": "10B-14", "num": 14, "name": "Alisa V.", "short": "Alisa V."}, {"code": "10B-15", "num": 15, "name": "Samat Z.", "short": "Samat Z."}, {"code": "10B-16", "num": 16, "name": "Indira U.", "short": "Indira U."}]}], "endpoint": "https://script.google.com/macros/s/AKfycbxXh5zGVoe8eDiXgKRuAkYSVv-kVitSEwp2fkkD-pIjyIhj8MlnBMAn_5TtLNlElA5OlA/exec"};
 </script>
 <script>/* Santa Professor Wolf companion + festive sound effects for Operation: Save Santa Wolf's Sleigh! */
 (function () {
@@ -5201,6 +5201,315 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     ]
   };
 
+  // Grade 10 Round 3 (18 Dec 2026, Wolf: "add a game to grade 10 and make it 10 stops with challenging
+  // questions"). Ten stops (Lesson 1 = 1–5, Lesson 2 = 6–10), multi-step, two thirds typed numbers that
+  // need two elves' cards together. Science only from the G9 U06 and G10 U07 Core Notes.
+  const rd = (title, buttons, max) => ({ kind: "readout", title, buttons, max });
+  const btn = (label, lines, bar) => (bar ? { label, lines, bar } : { label, lines });
+  window.CHRISTMAS_TRACKS["g10-igcse2r3"] = {
+    id: "g10-igcse2r3",
+    label: "Grade 10 (10A & 10B) · Round 3 — The Long Night",
+    strap: "Round 3 · Ten stops · Rates · Catalysts · Redox · Equilibrium · Hydrates · Indicators · Titration · Salts · Strong & weak acids",
+    classes: ["10A-R3", "10B-R3"],
+    units: ["U06 Chemical reactions", "U07 Acids, bases & salts"],
+    wrongWaitS: 20,
+    stops: [
+      {
+        id: 1, lesson: 1, title: "The Marble Chip Balance", unitTag: "U06 Measuring rate",
+        story: "The Long Night begins! Frostbite is stealing the sleigh's carbon dioxide fizz. Track the reaction on the balance and predict the rerun.",
+        instrument: rd("⚖️ Balance: flask + acid + marble chips", [
+          btn("0 s", ["Balance at 0 s: {{m0}} g"]), btn("30 s", ["Balance at 30 s: {{m30}} g"]), btn("60 s", ["Balance at 60 s: {{m60}} g"]),
+          btn("90 s", ["Balance at 90 s: {{m90}} g"]), btn("120 s", ["Balance at 120 s: {{m120}} g"]), btn("180 s", ["Balance at 180 s: {{m180}} g"])
+        ]),
+        variants: [
+          { m0: "150.00", m30: "149.40", m60: "148.95", m90: "148.65", m120: "148.50", m180: "148.50", lostAns: 1.5, winTxt: "60 s", rateAns: 1.05, halfAns: 0.75 },
+          { m0: "120.00", m30: "119.20", m60: "118.60", m90: "118.20", m120: "118.00", m180: "118.00", lostAns: 2.0, winTxt: "30 s", rateAns: 1.6, halfAns: 1.0 },
+          { m0: "98.00", m30: "97.50", m60: "97.10", m90: "96.85", m120: "96.80", m180: "96.80", lostAns: 1.2, winTxt: "60 s", rateAns: 0.9, halfAns: 0.6 }
+        ],
+        roles: {
+          navigator: "Read the balance at each time and call the readings out to the crew.",
+          engineer: "Rate Rule: rate = change in mass ÷ time. The mass falls because carbon dioxide escapes through the cotton wool. When the mass stops falling, a reactant is used up.",
+          quartermaster: "Lab Order: marble chips in EXCESS, so the acid is the limiting reactant. Work out the mean rate over the first {{winTxt}}, in g per MINUTE.",
+          comms: "Rerun Order: same marble chips in excess, same VOLUME of acid, but the acid is HALF as concentrated."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer"], prompt: "What total mass of carbon dioxide escaped from the flask?", unit: "g", ansKey: "lostAns", tol: 0.02,
+            hint: "First reading − the reading once the balance stops changing.", explain: "The mass lost is the mass of gas given off. It stops falling when the limiting reactant is used up." },
+          { type: "number", needs: ["navigator", "quartermaster"], prompt: "What is the mean rate over the Quartermaster Elf's time window, in g per minute?", unit: "g/min", ansKey: "rateAns", tol: 0.02,
+            hint: "Find the mass lost in the first {{winTxt}}, then scale it to one minute (30 s is half a minute).", explain: "Mean rate = change in mass ÷ time. The units follow what you measured: grams per minute." },
+          { type: "number", needs: ["engineer", "comms"], prompt: "What total mass of carbon dioxide would the Comms Officer Elf's rerun give off?", unit: "g", ansKey: "halfAns", tol: 0.02,
+            hint: "The acid is limiting. Half the concentration in the same volume is half as much acid.", explain: "The total product is set by the limiting reactant: half as much acid gives half as much carbon dioxide, on a less steep curve." }
+        ]
+      },
+      {
+        id: 2, lesson: 1, title: "The Catalyst Line-up", unitTag: "U06 Catalysts",
+        story: "Frostbite swapped the catalyst jars! Four powders were tested on hydrogen peroxide. Only a true catalyst passes BOTH tests.",
+        instrument: rd("🧪 Powder Trials on Hydrogen Peroxide", [
+          btn("Control", ["No powder", "Oxygen in the first minute: {{cO}} cm³"]),
+          btn("Powder W", ["Powder W", "Mass before: {{wB}} g · after: {{wA}} g", "Oxygen in the first minute: {{wO}} cm³"]),
+          btn("Powder X", ["Powder X", "Mass before: {{xB}} g · after: {{xA}} g", "Oxygen in the first minute: {{xO}} cm³"]),
+          btn("Powder Y", ["Powder Y", "Mass before: {{yB}} g · after: {{yA}} g", "Oxygen in the first minute: {{yO}} cm³"]),
+          btn("Powder Z", ["Powder Z", "Mass before: {{zB}} g · after: {{zA}} g", "Oxygen in the first minute: {{zO}} cm³"])
+        ]),
+        variants: [
+          { cO: 12, wB: "1.0", wA: "1.0", wO: 46, xB: "1.0", xA: "0.6", xO: 40, yB: "1.0", yA: "1.0", yO: 12, zB: "0.5", zA: "0.5", zO: 30, catAns: 2, gainAns: 34 },
+          { cO: 12, wB: "1.0", wA: "0.7", wO: 38, xB: "0.8", xA: "0.8", xO: 44, yB: "1.0", yA: "1.0", yO: 12, zB: "1.2", zA: "1.2", zO: 12, catAns: 1, gainAns: 32 },
+          { cO: 12, wB: "0.5", wA: "0.5", wO: 50, xB: "1.0", xA: "1.0", xO: 35, yB: "2.0", yA: "2.0", yO: 41, zB: "1.0", zA: "0.4", zO: 58, catAns: 3, gainAns: 38 }
+        ],
+        roles: {
+          navigator: "Tap each trial and read out the masses and the oxygen collected.",
+          engineer: "Catalyst Test: a catalyst makes the reaction FASTER and is UNCHANGED in mass at the end. Both must be true.",
+          quartermaster: "Shortlist Order: count every powder that passes the Catalyst Test.",
+          comms: "Speed Report: take the TRUE catalyst that gave the most oxygen in the first minute and compare it with the control."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer"], prompt: "How many of the four powders are catalysts?", unit: "powders", ansKey: "catAns", tol: 0.1,
+            hint: "Check each powder twice: faster than the control? Same mass after?", explain: "A catalyst speeds a reaction up and is unchanged in mass and chemical composition at the end. A powder that loses mass has reacted." },
+          { type: "number", needs: ["navigator", "comms"], prompt: "How many more cm³ of oxygen did the fastest TRUE catalyst give than the control, in the first minute?", unit: "cm³", ansKey: "gainAns", tol: 0.5,
+            hint: "Ignore any powder that lost mass, even if it was fast.", explain: "A powder that is used up is a reactant, not a catalyst, however fast it makes the reaction go." },
+          { type: "choice", needs: ["engineer"], prompt: "Why does a catalyst not change the total volume of oxygen collected?",
+            opts: ["The catalyst is used up halfway, so it cannot add any more oxygen", "The catalyst slows down the second half of the reaction to balance it", "It only speeds it up; the hydrogen peroxide sets the total oxygen", "The oxygen made on the catalyst surface is absorbed back into the powder"],
+            ans: 2, hint: "What decides how much product there can be?", explain: "A catalyst changes the time taken, never the amount of product. The amount of hydrogen peroxide sets the total oxygen." }
+        ]
+      },
+      {
+        id: 3, lesson: 1, title: "The Electron Ledger", unitTag: "U06 Redox",
+        story: "Frostbite cooked the books in the electron bank! Balance every electron that changed hands.",
+        instrument: rd("📒 Electron Ledger", [
+          btn("Row 1", ["Row 1", "Mg → Mg²⁺"]), btn("Row 2", ["Row 2", "Fe → Fe³⁺"]), btn("Row 3", ["Row 3", "Zn → Zn²⁺"]), btn("Row 4", ["Row 4", "Al → Al³⁺"])
+        ]),
+        variants: [
+          { row: 2, eAns: 3, change: "MnO₄⁻ → Mn²⁺", el: "Mn", fallAns: 5 },
+          { row: 1, eAns: 2, change: "Cr₂O₇²⁻ → Cr³⁺", el: "Cr", fallAns: 3 },
+          { row: 4, eAns: 3, change: "Fe³⁺ → Fe²⁺", el: "Fe", fallAns: 1 }
+        ],
+        roles: {
+          navigator: "Tap each row of the ledger and read the change out to the crew.",
+          engineer: "OIL RIG: oxidation is LOSS of electrons (oxidation number goes up); reduction is GAIN (it goes down). Oxygen is −2; the numbers in an ion add up to its charge. A reducing agent is itself oxidised.",
+          quartermaster: "Audit Order: check Row {{row}} of the ledger.",
+          comms: "Reduction Log: {{change}}."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "quartermaster"], prompt: "How many electrons does ONE atom lose in the Quartermaster Elf's row?", unit: "electrons", ansKey: "eAns", tol: 0.1,
+            hint: "The charge on the ion tells you how many electrons each atom lost.", explain: "A metal atom loses electrons to become a positive ion: that is oxidation." },
+          { type: "number", needs: ["engineer", "comms"], prompt: "By how much does the oxidation number of the element in the Comms Officer Elf's Reduction Log FALL?", unit: "", ansKey: "fallAns", tol: 0.1,
+            hint: "Work out the oxidation number of {{el}} before (oxygens −2, total = the ion's charge) and after (= the ion's charge).", explain: "A fall in oxidation number is reduction. Each fall of 1 is one electron gained per atom." },
+          { type: "choice", needs: ["engineer"], prompt: "In CuO + H₂ → Cu + H₂O, which substance is the reducing agent?",
+            opts: ["Hydrogen, because it takes the oxygen and is itself oxidised", "Copper(II) oxide, because it loses its oxygen and is reduced", "Copper, because its oxidation number goes from +2 down to 0", "Water, because it is the product that contains the oxygen"],
+            ans: 0, hint: "The reducing agent reduces something else and is itself oxidised.", explain: "Hydrogen takes the oxygen from copper(II) oxide and is oxidised, so H₂ is the reducing agent; CuO is the oxidising agent." }
+        ]
+      },
+      {
+        id: 4, lesson: 1, title: "The Yield Control Room", unitTag: "U06 Equilibrium",
+        story: "Frostbite scribbled changes all over the plant's change log. Find out which ones really raise the yield.",
+        instrument: rd("📋 Change Log — {{proc}} process", [
+          btn("Change 1", ["Change 1", "{{c1}}"]), btn("Change 2", ["Change 2", "{{c2}}"]), btn("Change 3", ["Change 3", "{{c3}}"]),
+          btn("Change 4", ["Change 4", "{{c4}}"]), btn("Change 5", ["Change 5", "{{c5}}"]), btn("Change 6", ["Change 6", "{{c6}}"])
+        ]),
+        variants: [
+          { proc: "Contact", c1: "Raise the pressure", c2: "Raise the temperature", c3: "Add a catalyst", c4: "Remove SO₃ as it forms", c5: "Add more oxygen", c6: "Lower the pressure", upAns: 3, dropAns: 1 },
+          { proc: "Haber", c1: "Lower the temperature", c2: "Add the iron catalyst", c3: "Lower the pressure", c4: "Add more nitrogen", c5: "Raise the pressure", c6: "Remove ammonia by liquefying it", upAns: 4, dropAns: 2 },
+          { proc: "Contact", c1: "Add a catalyst", c2: "Raise the temperature", c3: "Lower the pressure", c4: "Add more sulfur dioxide", c5: "Lower the temperature", c6: "Use twice as much catalyst", upAns: 2, dropAns: 1 }
+        ],
+        roles: {
+          navigator: "Tap each change in the log and read it out.",
+          engineer: "Shift Rules: higher temperature → endothermic direction · higher pressure → side with FEWER moles of gas · add a reactant or remove a product → right · catalyst → no shift.",
+          quartermaster: "Plant: the {{proc}} process. Count the changes that raise the equilibrium yield.",
+          comms: "Equation Sheet — Haber: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Contact: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g). Both forward reactions are exothermic."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer"], prompt: "How many of the six changes in the log increase the equilibrium yield?", unit: "changes", ansKey: "upAns", tol: 0.1,
+            hint: "Test each change against the Shift Rules, using the {{proc}} equation.", explain: "Lower temperature (exothermic forward), higher pressure (fewer gas moles on the right), more reactant and removing product all shift right. A catalyst never moves equilibrium." },
+          { type: "number", needs: ["quartermaster", "comms"], prompt: "How many fewer moles of gas are on the right of the Quartermaster Elf's process equation than on the left?", unit: "moles", ansKey: "dropAns", tol: 0.1,
+            hint: "Add the numbers in front of the gases on each side, then subtract.", explain: "Haber goes from 4 moles of gas to 2; Contact from 3 to 2." },
+          { type: "choice", needs: ["comms"], prompt: "Pressure would raise the Contact process yield, yet it runs at only 200 kPa. Why?",
+            opts: ["Higher pressure would push the equilibrium back towards the left", "The catalyst only works at low pressure, so it must stay at 200 kPa", "Sulfur trioxide turns to a liquid at high pressure and blocks the pipes", "The yield is already about 96%, so the cost and hazard are not worth it"],
+            ans: 3, hint: "How much yield is left to gain at 200 kPa?", explain: "At 200 kPa the yield is already about 96%, so the expense and danger of high pressure cannot be justified." }
+        ]
+      },
+      {
+        id: 5, lesson: 1, title: "The Hydrate Furnace", unitTag: "U06/U07 Hydrated salts",
+        story: "Last stop of Lesson 1! Frostbite says the crystals are fake. Heat them and prove how much water was locked inside.",
+        instrument: rd("⚖️ Crucible Balance", [
+          btn("Empty", ["Empty crucible: {{e}} g"]), btn("With crystals", ["Crucible + {{salt}}: {{h}} g"]), btn("After heating", ["After heating to constant mass: {{a}} g"])
+        ]),
+        variants: [
+          { salt: "hydrated copper(II) sulfate", e: "20.00", h: "22.50", a: "21.60", waterAns: 0.9, pctAns: 36 },
+          { salt: "hydrated copper(II) sulfate", e: "18.40", h: "23.40", a: "21.60", waterAns: 1.8, pctAns: 36 },
+          { salt: "hydrated cobalt(II) chloride", e: "25.00", h: "29.76", a: "27.60", waterAns: 2.16, pctAns: 45.4 }
+        ],
+        roles: {
+          navigator: "Read the crucible balance at all three stages.",
+          engineer: "Heating Rule: heat, cool, weigh, and repeat until the mass stops changing; then all the water of crystallisation has gone. Water lost = mass before heating − mass after heating.",
+          quartermaster: "Report Order: give the water as a PERCENTAGE of the hydrated crystals' mass (crystals = crucible with crystals − empty crucible).",
+          comms: "Colour Card: copper(II) sulfate is blue hydrated, white anhydrous · cobalt(II) chloride is pink hydrated, blue anhydrous. Removing the water is endothermic."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer"], prompt: "What mass of water was driven off?", unit: "g", ansKey: "waterAns", tol: 0.02,
+            hint: "Before heating − after heating.", explain: "Heating drives off the water of crystallisation and leaves the anhydrous salt." },
+          { type: "number", needs: ["navigator", "quartermaster"], prompt: "What percentage of the hydrated crystals' mass was water?", unit: "%", ansKey: "pctAns", tol: 0.3,
+            hint: "Water ÷ mass of crystals × 100. The crystals' mass leaves out the crucible.", explain: "Percentage = part ÷ whole × 100, where the whole is the hydrated crystals only." },
+          { type: "choice", needs: ["comms"], prompt: "A few drops of water are added to the cooled anhydrous solid. What is seen?",
+            opts: ["Nothing, because water of crystallisation cannot return once lost", "The original colour returns and the mixture warms up", "The solid turns white and the test tube becomes very cold", "The solid melts into a liquid because the water dissolves it"],
+            ans: 1, hint: "The reaction is reversible. Removing the water took energy in.", explain: "Adding water back re-forms the hydrated salt: the colour returns and the change is exothermic." }
+        ]
+      },
+      {
+        id: 6, lesson: 2, title: "The Indicator Gauntlet", unitTag: "U07 Indicators & pH",
+        story: "Lesson 2! Frostbite shuffled the flasks in the pH vault. Read every indicator and sort acid from alkali.",
+        instrument: rd("🧪 Four Unlabelled Flasks", [
+          btn("Flask A", ["Flask A", "{{fa}}"]), btn("Flask B", ["Flask B", "{{fb}}"]), btn("Flask C", ["Flask C", "{{fc}}"]), btn("Flask D", ["Flask D", "{{fd}}"])
+        ]),
+        variants: [
+          { fa: "Universal indicator: purple", fb: "Universal indicator: orange", fc: "Thymolphthalein: blue", fd: "Methyl orange: red", alkAns: 2, acidAns: 2 },
+          { fa: "Universal indicator: green", fb: "Litmus: red", fc: "Universal indicator: red", fd: "Thymolphthalein: blue", alkAns: 1, acidAns: 2 },
+          { fa: "Universal indicator: blue", fb: "Thymolphthalein: blue", fc: "Litmus: blue", fd: "Methyl orange: red", alkAns: 3, acidAns: 1 }
+        ],
+        roles: {
+          navigator: "Tap each flask and read out the indicator and its colour.",
+          engineer: "Indicator Card: litmus red in acid, purple neutral, blue in alkali · thymolphthalein colourless in acid and neutral, blue in alkali · methyl orange red in acid, yellow in neutral and alkali.",
+          quartermaster: "Universal Indicator Chart: red pH 0–3 · orange or yellow 4–6 · green 7 · blue 8–10 · purple 11–14.",
+          comms: "Ion Note: acidic = more H⁺ than OH⁻ · neutral = equal · alkaline = more OH⁻ than H⁺."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer", "quartermaster"], prompt: "How many of the four flasks are alkaline?", unit: "flasks", ansKey: "alkAns", tol: 0.1,
+            hint: "Universal indicator needs the Quartermaster Elf's chart; the other indicators need the Engineer's card.", explain: "Blue or purple universal indicator, blue litmus and blue thymolphthalein all mean alkaline." },
+          { type: "number", needs: ["navigator", "comms"], prompt: "How many of the four flasks contain more H⁺ ions than OH⁻ ions?", unit: "flasks", ansKey: "acidAns", tol: 0.1,
+            hint: "More H⁺ than OH⁻ means acidic. Green universal indicator is neither.", explain: "Acidic solutions have more hydrogen ions than hydroxide ions; a neutral one has equal numbers." },
+          { type: "choice", needs: ["engineer"], prompt: "Which indicator cannot tell a neutral solution from an alkaline one?",
+            opts: ["Litmus", "Universal indicator", "Methyl orange", "Thymolphthalein"],
+            ans: 2, hint: "Find the indicator that shows the same colour at pH 7 and in alkali.", explain: "Methyl orange is yellow in both neutral and alkaline solutions." }
+        ]
+      },
+      {
+        id: 7, lesson: 2, title: "The Titration Showdown", unitTag: "U07 Titration",
+        story: "Two acid tanks, one alkali. Frostbite swears his acid is stronger stuff. Titrate both and find the more concentrated one.",
+        instrument: rd("🧪 Burette Readings (same alkali)", [
+          btn("A · Run 1", ["Acid A · Run 1", "Start: {{a1s}} cm³", "End: {{a1e}} cm³"]), btn("A · Run 2", ["Acid A · Run 2", "Start: {{a2s}} cm³", "End: {{a2e}} cm³"]), btn("A · Run 3", ["Acid A · Run 3", "Start: {{a3s}} cm³", "End: {{a3e}} cm³"]),
+          btn("B · Run 1", ["Acid B · Run 1", "Start: {{b1s}} cm³", "End: {{b1e}} cm³"]), btn("B · Run 2", ["Acid B · Run 2", "Start: {{b2s}} cm³", "End: {{b2e}} cm³"]), btn("B · Run 3", ["Acid B · Run 3", "Start: {{b3s}} cm³", "End: {{b3e}} cm³"])
+        ]),
+        variants: [
+          { a1s: "0.00", a1e: "22.40", a2s: "0.50", a2e: "22.85", a3s: "1.00", a3e: "24.10", b1s: "0.00", b1e: "18.20", b2s: "0.30", b2e: "18.55", b3s: "0.00", b3e: "18.75", moreAns: 22.38, lessAns: 18.23 },
+          { a1s: "0.00", a1e: "15.60", a2s: "0.20", a2e: "15.85", a3s: "0.10", a3e: "16.40", b1s: "0.20", b1e: "20.00", b2s: "0.00", b2e: "19.75", b3s: "0.40", b3e: "20.80", moreAns: 19.78, lessAns: 15.63 },
+          { a1s: "1.20", a1e: "25.30", a2s: "0.00", a2e: "24.15", a3s: "0.10", a3e: "25.00", b1s: "0.00", b1e: "21.00", b2s: "0.50", b2e: "22.20", b3s: "0.65", b3e: "21.70", moreAns: 24.13, lessAns: 21.03 }
+        ],
+        roles: {
+          navigator: "Tap each run for both acids and read out the start and end readings.",
+          engineer: "Titre Rule: titre = end reading − start reading. Average only the runs that agree within 0.10 cm³.",
+          quartermaster: "Lab Order: 25.0 cm³ of each acid in the flask, the SAME alkali in the burette. The acid that needs MORE alkali is the more concentrated one.",
+          comms: "Fair Test Card: same alkali, same volume of acid, same indicator. Only the acid changes."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer", "quartermaster"], prompt: "What is the mean titre of the MORE concentrated acid?", unit: "cm³", ansKey: "moreAns", tol: 0.05,
+            hint: "Work out all six titres. For each acid, average the two that agree. The larger mean belongs to the more concentrated acid.", explain: "Same volume of acid and the same alkali: the acid that needs more alkali to neutralise it is more concentrated." },
+          { type: "number", needs: ["navigator", "engineer"], prompt: "What is the mean titre of the LESS concentrated acid?", unit: "cm³", ansKey: "lessAns", tol: 0.05,
+            hint: "Leave out the run that does not agree with the other two.", explain: "Only results that agree closely are averaged; an outlier is left out." },
+          { type: "choice", needs: ["comms"], prompt: "Why are both acids titrated against the SAME alkali with the SAME volume of acid?",
+            opts: ["So that the volume of alkali is the only thing that changes", "So that the indicator changes colour at exactly pH 7 each time", "Because a different alkali would make the acids become weaker", "Because the burette can only measure one solution in a whole day"],
+            ans: 0, hint: "What makes a comparison fair?", explain: "Keeping everything else the same means the volume of alkali needed compares the acids' concentrations directly." }
+        ]
+      },
+      {
+        id: 8, lesson: 2, title: "The Salt Factory Planner", unitTag: "U07 Making salts",
+        story: "Five salt orders before dawn! Send each one to the right production line or the factory grinds to a halt.",
+        instrument: rd("📦 Salt Order Board", [
+          btn("Order 1", ["Order 1", "{{o1}}"]), btn("Order 2", ["Order 2", "{{o2}}"]), btn("Order 3", ["Order 3", "{{o3}}"]), btn("Order 4", ["Order 4", "{{o4}}"]), btn("Order 5", ["Order 5", "{{o5}}"])
+        ]),
+        variants: [
+          { o1: "barium sulfate", o2: "potassium nitrate", o3: "copper(II) sulfate", o4: "silver chloride", o5: "ammonium chloride", precAns: 2, titrAns: 2 },
+          { o1: "lead(II) sulfate", o2: "sodium sulfate", o3: "zinc chloride", o4: "magnesium nitrate", o5: "calcium carbonate", precAns: 2, titrAns: 1 },
+          { o1: "sodium chloride", o2: "potassium sulfate", o3: "lead(II) chloride", o4: "copper(II) nitrate", o5: "ammonium nitrate", precAns: 1, titrAns: 3 }
+        ],
+        roles: {
+          navigator: "Tap each order and read out the salt.",
+          engineer: "Solubility Card: ALL sodium, potassium and ammonium salts and ALL nitrates dissolve · chlorides dissolve EXCEPT silver and lead(II) · sulfates dissolve EXCEPT barium, calcium and lead(II) · carbonates: only sodium, potassium and ammonium dissolve.",
+          quartermaster: "Method Card: insoluble salt → precipitation · sodium, potassium or ammonium salt → titration · any other soluble salt → excess insoluble solid + acid, filter, crystallise.",
+          comms: "Factory Note: count how many orders go to each production line."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer", "quartermaster"], prompt: "How many of the five orders must be made by precipitation?", unit: "orders", ansKey: "precAns", tol: 0.1,
+            hint: "Precipitation is for INSOLUBLE salts. Check each one on the Solubility Card.", explain: "An insoluble salt is made by mixing two solutions and filtering off the precipitate." },
+          { type: "number", needs: ["navigator", "quartermaster"], prompt: "How many of the five orders are made by titration?", unit: "orders", ansKey: "titrAns", tol: 0.1,
+            hint: "Titration is for sodium, potassium and ammonium salts.", explain: "Both reactants dissolve, so an excess could not be filtered out: exact volumes are measured by titration instead." },
+          { type: "choice", needs: ["quartermaster"], prompt: "In the excess-solid method, how can you tell that all the acid has been used up?",
+            opts: ["The solution turns colourless and the beaker feels cold to touch", "The pH of the mixture rises to 14 as soon as the solid is added", "The crystals start to form on the bottom of the beaker straight away", "Fizzing stops and some unreacted solid stays at the bottom"],
+            ans: 3, hint: "What is left over when the acid has run out?", explain: "Leftover solid at the bottom is the evidence that no acid remains; it is then filtered off." }
+        ]
+      },
+      {
+        id: 9, lesson: 2, title: "The Neutralisation Counter", unitTag: "U07 Neutralisation",
+        story: "The alkali tank is overflowing! Count exactly how much acid it takes to neutralise it, not one molecule more.",
+        instrument: rd("🔢 Ion Counter", [
+          btn("Alkali tank", ["Alkali tank", "Hydroxide ions: {{oh}}"]), btn("Acid tank", ["Acid tank", "Acid: {{acid}}"])
+        ]),
+        variants: [
+          { oh: 60, acid: "sulfuric acid", molAns: 30, waterAns: 60 },
+          { oh: 45, acid: "nitric acid", molAns: 45, waterAns: 45 },
+          { oh: 84, acid: "sulfuric acid", molAns: 42, waterAns: 84 }
+        ],
+        roles: {
+          navigator: "Read both tanks on the Ion Counter.",
+          engineer: "Neutralisation: H⁺(aq) + OH⁻(aq) → H₂O(l). One hydrogen ion uses up one hydroxide ion and makes one water molecule.",
+          quartermaster: "Mixing Order: add just enough acid molecules to neutralise the alkali tank exactly.",
+          comms: "Splitting Log: H₂SO₄ → 2H⁺ + SO₄²⁻ · HNO₃ → H⁺ + NO₃⁻ · HCl → H⁺ + Cl⁻. Gas Note: HCl(g) + NH₃(g) → NH₄Cl(s) happens with no water at all."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer", "comms"], prompt: "How many acid molecules are needed to neutralise the alkali tank exactly?", unit: "molecules", ansKey: "molAns", tol: 0.1,
+            hint: "How many H⁺ does ONE molecule of {{acid}} release? You need one H⁺ for every OH⁻.", explain: "Sulfuric acid releases two hydrogen ions per molecule, so it needs half as many molecules as a one-H⁺ acid." },
+          { type: "number", needs: ["navigator", "engineer"], prompt: "How many water molecules does the neutralisation make?", unit: "molecules", ansKey: "waterAns", tol: 0.1,
+            hint: "One water molecule for every H⁺ + OH⁻ pair.", explain: "H⁺ + OH⁻ → H₂O: each hydroxide ion used makes one water molecule." },
+          { type: "choice", needs: ["comms"], prompt: "Hydrogen chloride gas meets ammonia gas with no water present and forms NH₄Cl. What is true?",
+            opts: ["No acid–base reaction happened, because there was no water present", "HCl donated a proton and NH₃ accepted it, so ammonia acted as a base", "Ammonia donated a proton to HCl, so ammonia acted as the acid here", "Chlorine was oxidised and nitrogen was reduced in a redox reaction"],
+            ans: 1, hint: "An acid is a proton donor; a base is a proton acceptor.", explain: "The proton-donor definition needs no water: HCl gives H⁺ to NH₃, which accepts it and becomes NH₄⁺." }
+        ]
+      },
+      {
+        id: 10, lesson: 2, title: "The Kazan Acid Vault", unitTag: "U07 Strong & weak acids",
+        story: "The final vault! Frostbite labelled the acid bottles to trick you. Sort strong from concentrated and the sleigh lands in Kazan.",
+        instrument: rd("🧴 Acid Vault Shelf", [
+          btn("Bottle 1", ["Bottle 1", "{{b1}}"]), btn("Bottle 2", ["Bottle 2", "{{b2}}"]), btn("Bottle 3", ["Bottle 3", "{{b3}}"]), btn("Bottle 4", ["Bottle 4", "{{b4}}"])
+        ]),
+        variants: [
+          { b1: "hydrochloric acid · 0.1 mol/dm³", b2: "ethanoic acid · 2.0 mol/dm³", b3: "nitric acid · 0.01 mol/dm³", b4: "carbonic acid · 0.03 mol/dm³", strongAns: 2 },
+          { b1: "sulfuric acid · 0.5 mol/dm³", b2: "ethanoic acid · 5.0 mol/dm³", b3: "carbonic acid · 0.03 mol/dm³", b4: "ethanoic acid · 0.05 mol/dm³", strongAns: 1 },
+          { b1: "hydrochloric acid · 1.0 mol/dm³", b2: "nitric acid · 0.1 mol/dm³", b3: "sulfuric acid · 0.05 mol/dm³", b4: "ethanoic acid · 0.1 mol/dm³", strongAns: 3 }
+        ],
+        roles: {
+          navigator: "Tap each bottle and read out the acid and its concentration.",
+          engineer: "Strength Card: strong acids split COMPLETELY into ions: hydrochloric, nitric, sulfuric. Weak acids split only PARTLY: ethanoic, carbonic.",
+          quartermaster: "Vault Rule: strength = how fully the acid splits into ions · concentration = how much acid is dissolved in each dm³.",
+          comms: "Fizz Note: at the SAME concentration, a strong acid has more H⁺ ions, so it has a lower pH, reacts faster and conducts better."
+        },
+        locks: [
+          { type: "number", needs: ["navigator", "engineer"], prompt: "How many of the four bottles hold a STRONG acid?", unit: "bottles", ansKey: "strongAns", tol: 0.1,
+            hint: "Ignore the concentrations. Strength depends only on which acid it is.", explain: "Strength is fixed for a given acid; a big concentration does not make a weak acid strong." },
+          { type: "choice", needs: ["comms"], prompt: "Hydrochloric acid and ethanoic acid of the SAME concentration each get an equal piece of magnesium. What is seen?",
+            opts: ["Both fizz equally, because the concentrations are exactly the same", "Ethanoic acid fizzes faster, because it has more molecules in it", "Hydrochloric acid fizzes faster, because it has more H⁺ ions", "Neither fizzes, because magnesium is below hydrogen in reactivity"],
+            ans: 2, hint: "Same concentration, different strength. Which has more hydrogen ions?", explain: "The strong acid is fully split into ions, so it has more H⁺ and reacts faster." },
+          { type: "choice", needs: ["quartermaster"], prompt: "Which statement shows that strength and concentration are different things?",
+            opts: ["A concentrated weak acid and a dilute strong acid can both exist", "A strong acid is always concentrated and a weak acid is always dilute", "Diluting a strong acid with water turns it into a weak acid instead", "Adding more weak acid to the water eventually makes it a strong acid"],
+            ans: 0, hint: "Read the Vault Rule: one word is about the acid, the other about how much.", explain: "Strength is how completely the acid splits up; concentration is how much was dissolved. Any mix of the two is possible." }
+        ]
+      }
+    ],
+    blizzards: [
+      { id: 1, title: "Blizzard Alert #1 — Where Did the Mass Go?", prompt: "A flask of marble chips and acid loses mass on the balance. Why?",
+        opts: ["The marble chips dissolve, and dissolved things weigh nothing", "The acid evaporates because the reaction makes it boil away", "Mass is destroyed when the atoms rearrange during the reaction", "Carbon dioxide gas is made and escapes from the open flask"],
+        ans: 3, takeaway: "The mass lost is the carbon dioxide escaping. Atoms are never destroyed; they leave as gas." },
+      { id: 2, title: "Blizzard Alert #2 — Which Way Does It Shift?", prompt: "In the Haber process, more nitrogen is pumped into the reactor. What happens?",
+        opts: ["The equilibrium moves left, to use up some of the ammonia", "The equilibrium moves right, using some of the added nitrogen", "Nothing changes, because only temperature can move equilibrium", "The iron catalyst absorbs the extra nitrogen until it is full"],
+        ans: 1, takeaway: "Adding a reactant shifts the equilibrium to the right: the system uses up what was added and makes more ammonia." }
+    ],
+    bonuses: [
+      { id: 1, lesson: 1, title: "Reindeer Bonus Crate #1", prompt: "What does a catalyst lower?", opts: ["The activation energy", "The yield of product", "The temperature", "The mass of reactant"], ans: 0,
+        explain: "A catalyst gives a route with a lower activation energy, so more collisions succeed." },
+      { id: 2, lesson: 2, title: "Reindeer Bonus Crate #2", prompt: "Which salt is insoluble in water?", opts: ["Sodium chloride", "Copper(II) nitrate", "Silver chloride", "Potassium sulfate"], ans: 2,
+        explain: "Silver chloride and lead(II) chloride are the insoluble chlorides." },
+      { id: 3, lesson: 2, title: "Reindeer Bonus Crate #3", prompt: "Which oxide is amphoteric?", opts: ["Copper(II) oxide", "Sulfur dioxide", "Calcium oxide", "Zinc oxide"], ans: 3,
+        explain: "Zinc oxide and aluminium oxide react with both acids and bases." }
+    ]
+  };
+
 })();
 </script>
 <script>/* Operation: Save Santa Wolf's Sleigh! — Dual-Mode App (Teacher Projector + Student Elf Console) */
@@ -5244,11 +5553,12 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     return out;
   }
 
+  const MAX_STOPS = 10; // Grade 10 Round 3 has ten stops (18 Dec 2026); the others have six.
   function matchStamp(seed, code) {
     const cleanCode = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (cleanCode.length !== 4) return null;
     for (let c = 1; c <= 5; c++) {
-      for (let s = 1; s <= 6; s++) {
+      for (let s = 1; s <= MAX_STOPS; s++) {
         for (const clean of [1, 0]) {
           if (makeStamp(seed, c, "S", s, clean) === cleanCode) {
             return { crewNum: c, kind: "S", itemNum: s, clean: !!clean };
@@ -5267,7 +5577,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   function hasCollisions(seed) {
     const seen = new Set();
     for (let c = 1; c <= 5; c++) {
-      for (let s = 1; s <= 6; s++) {
+      for (let s = 1; s <= MAX_STOPS; s++) {
         for (const cl of [1, 0]) {
           const st = makeStamp(seed, c, "S", s, cl);
           if (seen.has(st)) return true;
@@ -5286,17 +5596,22 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   // A Round 2 code starts "R2", so the code itself says which round it opens (7F/8F, 17 Dec 2026:
   // consoles remembered the Round 1 class and a new code put students back into Round 1).
   // A Round 1 code never starts "R2".
+  // Round 3 (Grade 10, 18 Dec 2026) works the same way: its codes start "R3".
   const ROUND2_PREFIX = "R2";
-  function isRound2Seed(seed) { return String(seed || "").toUpperCase().startsWith(ROUND2_PREFIX); }
-  function isRound2Class(cid) { return /-R2$/.test(String(cid || "")); }
-  function makeSeed(round2) {
-    for (let tries = 0; tries < 200; tries++) {
-      let s = round2 ? ROUND2_PREFIX : "";
+  function seedRound(seed) { const u = String(seed || "").toUpperCase(); return u.startsWith("R3") ? 3 : u.startsWith("R2") ? 2 : 1; }
+  function classRound(cid) { const m = /-R([23])$/.exec(String(cid || "")); return m ? Number(m[1]) : 1; }
+  function isRound2Seed(seed) { return seedRound(seed) > 1; }
+  function isRound2Class(cid) { return classRound(cid) > 1; }
+  function makeSeed(round) {
+    round = round === true ? 2 : (Number(round) || 1);
+    const prefix = round > 1 ? `R${round}` : "";
+    for (let tries = 0; tries < 400; tries++) {
+      let s = prefix;
       while (s.length < 4) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-      if (!round2 && isRound2Seed(s)) continue;
+      if (seedRound(s) !== round) continue;
       if (!hasCollisions(s)) return s;
     }
-    return round2 ? "R2XM" : "X7M4";
+    return round > 1 ? `${prefix}XM` : "X7M4";
   }
 
   function lesson2Word(seed) {
@@ -5328,7 +5643,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   }
 
   window.CHRISTMAS_ENGINE = {
-    makeStamp, matchStamp, makeSeed, isRound2Seed, isRound2Class, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
+    makeStamp, matchStamp, makeSeed, isRound2Seed, isRound2Class, seedRound, classRound, hasCollisions, lesson2Word, visibleRoles, variantFor, CREW_META, ROLE_META
   };
 
   // A track with wrongWaitS freezes a lock after a wrong answer, so guessing through the options is
@@ -5691,7 +6006,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const v = seenView(net.seen, net.seenNow)[code];
     if (!ENDPOINT) return "";
     if (!v) return `<span class="muted" title="Has not opened the game with this code yet">⚪ not joined</span>`;
-    const bits = [`on Stop ${v.stop}`, `${v.stops}/6 stops done`, `${v.locks} locks`];
+    const bits = [`on Stop ${v.stop}`, `${v.stops}/${stopsOf(state.teacher.classId)} stops done`, `${v.locks} locks`];
     if (v.wrong) bits.push(`${v.wrong} wrong`);
     if (v.away) bits.push("<strong>left the game tab</strong>");
     else if (v.frozen) bits.push("frozen");
@@ -5764,6 +6079,9 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   function classInfo(cid) {
     return CFG.classes.find(c => c.id === cid) || CFG.classes[0] || { id: "6F", label: "6F", track: "g06", cards: [] };
   }
+  // How many stops a class's track has, and the last stop of Lesson 1 (where the Ice Gate sits).
+  function stopsOf(cid) { const tr = TRACKS[classInfo(cid).track]; return tr ? tr.stops.length : 6; }
+  function lesson1Last(cid) { const tr = TRACKS[classInfo(cid).track]; return tr ? Math.max(...tr.stops.filter(x => x.lesson === 1).map(x => x.id)) : 3; }
   function rosterFor(cid) {
     const c = classInfo(cid);
     const localMap = getLocalRosterMap();
@@ -5799,7 +6117,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const hadScores = Object.values(t.progress).some(p => p && (p.bells || p.stop));
     if (hadScores && !confirm(`Start ${classInfo(cid).label}? This clears ${classInfo(t.classId).label}'s crews and scores. Use 💾 Save / Load first if you want to keep them.`)) return false;
     Object.assign(t, {
-      classId: cid, seed: makeSeed(isRound2Class(cid)), phase: "setup", absent: {}, crews: [], swapPick: null,
+      classId: cid, seed: makeSeed(classRound(cid)), phase: "setup", absent: {}, crews: [], swapPick: null,
       l2Open: false, autoSeen: {}, progress: {}, stopWinners: {}, lastLog: "",
       blizzardTimer: 90, blizzardRunning: false, blizzardRevealed: false, activeBlizzardId: 1
     });
@@ -6248,13 +6566,13 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       return `
         <div class="instrument-box">
           <div class="row" style="justify-content:space-between;margin-bottom:8px">
-            <strong>${esc(inst.title)}</strong>
+            <strong>${esc(interpolate(inst.title, variant))}</strong>
             <span class="chip ice">${esc(cur.label)}</span>
           </div>
           <div class="row" style="margin-bottom:8px">
             ${inst.buttons.map((bt, i) => `<button type="button" data-inst-set="${sid}:rIdx:${i}" class="${i === idx ? "btn-primary" : ""}">${esc(bt.label)}</button>`).join("")}
           </div>
-          <svg viewBox="0 0 460 ${60 + lines.length * 28 + (barW || cur.bar ? 30 : 0)}" aria-label="${esc(inst.title)}">
+          <svg viewBox="0 0 460 ${60 + lines.length * 28 + (barW || cur.bar ? 30 : 0)}" aria-label="${esc(interpolate(inst.title, variant))}">
             <rect x="8" y="8" width="444" height="${44 + lines.length * 28 + (barW || cur.bar ? 30 : 0)}" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
             ${lines.map((l, i) => `<text x="30" y="${44 + i * 28}" fill="${i === 0 ? "#fbbf24" : "#f8fafc"}" font-size="${i === 0 ? 17 : 15}" font-weight="800">${esc(l)}</text>`).join("")}
             ${cur.bar ? `<rect x="30" y="${34 + lines.length * 28}" width="400" height="18" rx="9" fill="#1e293b" stroke="#64748b"/><rect x="32" y="${36 + lines.length * 28}" width="${barW}" height="14" rx="7" fill="#4ade80"/>` : ""}
@@ -6384,7 +6702,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   // TEACHER ARCTIC MAP SVG
   // =========================================================================
   function renderArcticMapSVG() {
-    const coords = [
+    const nStops = stopsOf(state.teacher.classId), gateAfter = lesson1Last(state.teacher.classId);
+    const coords = nStops === 6 ? [
       [56, 162],   // Start: North Pole
       [148, 118],  // Stop 1
       [252, 160],  // Stop 2
@@ -6392,11 +6711,12 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       [482, 140],  // Stop 4
       [592, 84],   // Stop 5
       [708, 128]   // Stop 6: Kazan!
-    ];
+    ] : Array.from({ length: nStops + 1 }, (_, i) => [Math.round(56 + i * (652 / nStops)), i === 0 ? 162 : i === nStops ? 128 : (i % 2 ? 100 : 156)]);
+    const gateX = Math.round((coords[gateAfter][0] + coords[Math.min(nStops, gateAfter + 1)][0]) / 2);
     const pathD = `M ${coords.map(c => c.join(",")).join(" L ")}`;
     const sleighMarkers = CREW_META.map((cm, idx) => {
       const pr = state.teacher.progress[cm.num] || { stop: 0 };
-      const st = Math.min(6, Math.max(0, pr.stop || 0));
+      const st = Math.min(nStops, Math.max(0, pr.stop || 0));
       const [bx, by] = coords[st];
       const ox = (idx - 2) * 11;
       const oy = (idx % 2 === 0 ? -16 : 16);
@@ -6423,14 +6743,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           <!-- Snowy ground -->
           <path d="M0 198 Q180 172 380 195 T760 185 L760 230 L0 230 Z" fill="#e2e8f0" opacity="0.22"/>
           <!-- Lesson 2 Ice Gate divider -->
-          <line x1="418" y1="22" x2="418" y2="212" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
-          <text x="418" y="216" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="800">ICE GATE (LESSON 2)</text>
+          <line x1="${gateX}" y1="22" x2="${gateX}" y2="212" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+          <text x="${gateX}" y="216" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="800">ICE GATE (LESSON 2)</text>
           <!-- Flight Path -->
           <path d="${pathD}" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="9 6" opacity="0.85"/>
           <!-- Stop Nodes -->
           ${coords.map(([x, y], i) => `
-            <circle cx="${x}" cy="${y}" r="${i === 0 || i === 6 ? 15 : 12}" fill="${i === 6 ? "#dc2626" : "#1e293b"}" stroke="#fbbf24" stroke-width="2.5"/>
-            <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">${i === 0 ? "NP" : i === 6 ? "KZ" : i}</text>
+            <circle cx="${x}" cy="${y}" r="${i === 0 || i === nStops ? 15 : 12}" fill="${i === nStops ? "#dc2626" : "#1e293b"}" stroke="#fbbf24" stroke-width="2.5"/>
+            <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">${i === 0 ? "NP" : i === nStops ? "KZ" : i}</text>
           `).join("")}
           <text x="56" y="118" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">North Pole</text>
           <text x="708" y="168" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">Kazan! 🎄</text>
@@ -6656,7 +6976,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             ${t.l2Open
               ? `<span class="chip pine" style="font-size:1.05em">🔓 Lesson 2 Word: <strong>${esc(l2Word)}</strong></span>`
               : `<button type="button" class="btn-pine" data-action="unlock-l2">🔓 Unlock Lesson 2 for everyone</button>`}
-            ${ENDPOINT ? `<button type="button" data-action="toggle-l2auto" title="Crews that finish Stops 1–3 carry on into Lesson 2 by themselves">${t.l2Auto !== false ? "⏩ Lesson 2 opens after Stop 3: ON" : "⏸ Lesson 2 opens after Stop 3: OFF"}</button>` : ""}
+            ${ENDPOINT ? `<button type="button" data-action="toggle-l2auto" title="Crews that finish Lesson 1's stops carry on into Lesson 2 by themselves">${t.l2Auto !== false ? `⏩ Lesson 2 opens after Stop ${lesson1Last(t.classId)}: ON` : `⏸ Lesson 2 opens after Stop ${lesson1Last(t.classId)}: OFF`}</button>` : ""}
           </div>
           <div class="row">
             <button type="button" data-action="open-blizzard:1">❄️ Blizzard #1</button>
@@ -6677,7 +6997,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
               <label for="stamp-in"><strong>🎅 Enter Crew Stamp:</strong></label>
               <input id="stamp-in" class="stamp-input" type="text" maxlength="4" placeholder="A7K9" autocomplete="off">
               <button type="submit" class="btn-primary">Verify Stamp!</button>
-              ${t.lastLog ? `<span class="chip pine">${esc(t.lastLog)}</span>` : `<span class="muted">Accepts Stop 1–6 &amp; Bonus Crate stamps</span>`}
+              ${t.lastLog ? `<span class="chip pine">${esc(t.lastLog)}</span>` : `<span class="muted">Accepts Stop 1–${stopsOf(t.classId)} &amp; Bonus Crate stamps</span>`}
             </form>
 
             ${t.crews.length ? `
@@ -6705,7 +7025,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
               <div class="row" style="justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)">
                 <span><strong style="color:${cm.color}">${cm.icon} Crew ${cm.num} · ${cm.name}</strong></span>
                 <span class="row">
-                  <span class="chip">Stop ${pr.stop}/6</span>
+                  <span class="chip">Stop ${pr.stop}/${stopsOf(state.teacher.classId)}</span>
                   <span class="chip gold">🔔 ${pr.bells}</span>
                 </span>
               </div>
@@ -6771,7 +7091,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           const pr = t.progress[cm.num] || { stop: 0, bells: 0 };
           return `
             <div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)">
-              <strong>${cm.icon} Crew ${cm.num} (Stop ${pr.stop}/6 · 🔔 ${pr.bells})</strong>
+              <strong>${cm.icon} Crew ${cm.num} (Stop ${pr.stop}/${stopsOf(state.teacher.classId)} · 🔔 ${pr.bells})</strong>
               <div class="row">
                 <button type="button" data-ovr="${cm.num}:stop:+1">+1 Stop</button>
                 <button type="button" data-ovr="${cm.num}:bells:+50">+50 🔔</button>
@@ -6805,7 +7125,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
               <h3>🔬 Sharpest Scientists (Clean Solves): ${sharp.names}${sharp.best > 0 ? ` (${sharp.best} clean locks)` : ""}</h3>
             </div>
             <div class="card" style="background:var(--ice-bg);border-color:var(--ice)">
-              <h3>⚡ Fastest Sleigh to Kazan: ${fast.names}${fast.best > 0 ? ` (Stop ${fast.best}/6)` : ""}</h3>
+              <h3>⚡ Fastest Sleigh to Kazan: ${fast.names}${fast.best > 0 ? ` (Stop ${fast.best}/${stopsOf(state.teacher.classId)})` : ""}</h3>
             </div>`;
         })()}
       </dialog>`;
@@ -6833,8 +7153,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const anyWrong = stop.locks.some((_, idx) => (s.wrongTries[`${stop.id}:${idx}`] || 0) > 0);
     const stamp = all3Solved ? makeStamp(s.seed, s.crewNum, "S", stop.id, !anyWrong) : "";
 
-    const stop3Done = [0, 1, 2].every(i => !!s.solved[`3:${i}`]?.ok);
-    const stop6Done = [0, 1, 2].every(i => !!s.solved[`6:${i}`]?.ok);
+    const stop3Done = lesson1Done;  // Lesson 1 finished (Stops 1–3, or 1–5 in a ten-stop round)
+    const stop6Done = track.stops.filter(st => st.lesson === 2).every(st => st.locks.every((_, i) => !!s.solved[`${st.id}:${i}`]?.ok));
 
     return `
       ${renderTopbar(`${cInfo.label} · ${isPreview ? "Teacher preview" : (rosterFor(s.classId).find(x => x.code === s.code)?.short || `Card ${s.card}`)} · Crew ${s.crewNum}`)}
@@ -6863,13 +7183,13 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       ${stopOrderLocked ? `
         <div class="card" style="text-align:center;padding:28px">
           <h2>🔒 Stop ${stop.id} is still locked</h2>
-          <p>Finish <strong>Stop ${stop.id - 1}</strong> first — the sleigh flies the stops in order, 1 to 6.</p>
+          <p>Finish <strong>Stop ${stop.id - 1}</strong> first — the sleigh flies the stops in order, 1 to ${track.stops.length}.</p>
           <button type="button" class="btn-primary" data-go-stop="${stop.id - 1}">Go to Stop ${stop.id - 1}</button>
         </div>
       ` : stopLocked ? `
         <div class="card" style="text-align:center;padding:28px">
-          <h2>❄️ Ice Gate Ahead — Lesson 2 (Stops 4–6)</h2>
-          ${autoL2 ? `<p>Finish <strong>Stops 1, 2 and 3</strong> and the Ice Gate opens by itself. Or enter the Lesson 2 word if Professor Wolf gives it to you.</p>` : `<p>Enter the <strong>Lesson 2 Unlock Word</strong> from Professor Wolf's board when Lesson 2 begins!</p>`}
+          <h2>❄️ Ice Gate Ahead — Lesson 2 (Stops ${lesson1Last(s.classId) + 1}–${track.stops.length})</h2>
+          ${autoL2 ? `<p>Finish <strong>Stops 1–${lesson1Last(s.classId)}</strong> and the Ice Gate opens by itself. Or enter the Lesson 2 word if Professor Wolf gives it to you.</p>` : `<p>Enter the <strong>Lesson 2 Unlock Word</strong> from Professor Wolf's board when Lesson 2 begins!</p>`}
           <div class="row" style="justify-content:center;margin-top:12px">
             <input id="l2-word-in" type="text" placeholder="UNLOCK WORD" value="${esc(s.l2Input)}" style="padding:10px 14px;border-radius:12px;border:2px solid var(--ice);text-transform:uppercase;font-weight:800;text-align:center">
             <button type="button" class="btn-primary" data-action="unlock-l2-student">Unlock Lesson 2!</button>
@@ -7001,7 +7321,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         else if (act === "toggle-mute") { window.SANTA_WOLF.audio.setMuted(!window.SANTA_WOLF.audio.isMuted()); render(); }
         else if (act === "go-landing") { state.view = "landing"; render(); }
         else if (act === "enter-teacher") { state.view = "teacher"; saveTeacher(); render(); }
-        else if (act === "new-seed") { state.teacher.seed = makeSeed(isRound2Class(state.teacher.classId)); saveTeacher(); render(); }
+        else if (act === "new-seed") { state.teacher.seed = makeSeed(classRound(state.teacher.classId)); saveTeacher(); render(); }
         else if (act === "go-live-map") { state.teacher.phase = "live"; saveTeacher(); render(); }
         else if (act === "change-class") { state.teacher.phase = "setup"; saveTeacher(); render(); document.getElementById("tch-class")?.focus(); }
         else if (act === "edit-attendance") { state.teacher.phase = "setup"; saveTeacher(); render(); }
@@ -7193,7 +7513,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       const [cn, field, delta] = b.dataset.ovr.split(":");
       ensureTeacherProgress();
       const pr = state.teacher.progress[Number(cn)];
-      if (field === "stop") pr.stop = Math.min(6, Math.max(0, pr.stop + Number(delta)));
+      if (field === "stop") pr.stop = Math.min(stopsOf(state.teacher.classId), Math.max(0, pr.stop + Number(delta)));
       else pr.bells = Math.max(0, pr.bells + Number(delta));
       saveTeacher();
       render();
@@ -7350,10 +7670,11 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     // The code decides the round: a Round 2 code moves a console still on the Round 1 class
     // to that class's Round 2 (a fresh game, so its Round 1 ticks are cleared).
     let moved = "";
-    if (isRound2Seed(seed) && !isRound2Class(s.classId)) {
-      const r2 = CFG.classes.find(c => c.id === `${s.classId}-R2`);
+    const wantRound = seedRound(seed);
+    if (wantRound > 1 && classRound(s.classId) !== wantRound) {
+      const r2 = CFG.classes.find(c => c.id === `${s.classId.replace(/-R[23]$/, "")}-R${wantRound}`);
       if (!r2) {
-        if (errEl) errEl.innerHTML = `<div class="feedback-msg try">That is a Round 2 code. Pick your class's "Round 2" in the Class menu.</div>`;
+        if (errEl) errEl.innerHTML = `<div class="feedback-msg try">That is a Round ${wantRound} code. Pick your class's "Round ${wantRound}" in the Class menu.</div>`;
         return;
       }
       Object.assign(s, { classId: r2.id, solved: {}, wrongTries: {}, bonusSolved: {}, waitUntil: {}, inst: {}, l2Input: "", l2Unlocked: false, stopId: 1 });
@@ -7362,7 +7683,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     s.card = String(cNum);
     s.seed = seed;
     state.view = "student";
-    if (moved) pendingWolfMsg = `That is a Round 2 code, so I moved you to ${moved}. Fresh start!`;
+    if (moved) pendingWolfMsg = `That is a Round ${wantRound} code, so I moved you to ${moved}. Fresh start!`;
     saveStudent();
     render();
     startCrewPolling();
