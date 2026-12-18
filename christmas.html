@@ -2931,6 +2931,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   // =========================================================================
   window.CHRISTMAS_TRACKS["g10-igcse2"] = {
     id: "g10-igcse2",
+    wrongWaitS: 20, // 18 Dec 2026: freeze after a wrong answer, as 6F–8F (Grade 10 plays today)
     label: "Grade 10 (10A & 10B)",
     strap: "IGCSE 0620 · U06 Chemical Reactions · U07 Acids, Bases & Salts",
     classes: ["10A", "10B"],
@@ -5038,6 +5039,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       crews: [],       // [{ num, members: [{ code, num, name, role }] }]
       swapPick: null,  // { crewIdx, memberIdx }
       l2Open: false,
+      l2Auto: true,    // Lesson 2 opens by itself for a crew that has finished Stops 1–3
+      autoSeen: {},    // stamps already collected from the consoles
       progress: {},    // crewNum -> { stop: 0..6, bells: 0, cleanCount: 0, claimed: { "S1": true, ... }, blizzard: { "B1": true } }
       stopWinners: {}, // stopId -> count of finishers
       lastLog: "",
@@ -5075,7 +5078,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
   function crewPayload() {
     const t = state.teacher;
     return {
-      seed: t.seed, classId: t.classId, l2Open: !!t.l2Open,
+      seed: t.seed, classId: t.classId, l2Open: !!t.l2Open, l2Auto: t.l2Auto !== false,
       crews: (t.crews || []).map(cr => ({ num: cr.num, members: cr.members.map(m => ({ code: m.code, name: m.short || m.name, role: m.role })) }))
     };
   }
@@ -5128,12 +5131,97 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         s.crewNum = cr.num; s.role = m.role;
         s.crewSize = Math.max(2, Math.min(4, cr.members.length));
         s.crewMates = cr.members.filter(x => x.code !== s.code).map(x => x.name);
+        s.l2Auto = rec.l2Auto !== false;
         if (rec.l2Open && !s.l2Unlocked) { s.l2Unlocked = true; s.l2Input = lesson2Word(s.seed); }
         return changed ? "moved" : "ok";
       }
     }
     return "absent";
   }
+  // Finished stops and bonus crates go to the board by themselves (18 Dec 2026: "so I don't have to
+  // keep putting the codes in"). Each console posts its stamps; the board collects them every few
+  // seconds and scores them exactly as if they had been typed. Typing a stamp still works.
+  function doneStamps() {
+    const s = state.student, track = TRACKS[classInfo(s.classId).track];
+    if (!track || String(s.card) === "0" || !s.seed) return [];
+    const out = [];
+    track.stops.forEach(st => {
+      if (st.locks.every((_, i) => !!s.solved[`${st.id}:${i}`]?.ok)) {
+        const clean = !st.locks.some((_, i) => (s.wrongTries[`${st.id}:${i}`] || 0) > 0);
+        out.push(makeStamp(s.seed, s.crewNum, "S", st.id, clean));
+      }
+    });
+    (track.bonuses || []).forEach(b => { if (s.bonusSolved[b.id]) out.push(makeStamp(s.seed, s.crewNum, "B", b.id, 1)); });
+    return out;
+  }
+  let sendingDone = false;
+  async function sendDone() {
+    const s = state.student;
+    if (!ENDPOINT || sendingDone) return;
+    s.reported = s.reported || {};
+    const todo = doneStamps().filter(st => !s.reported[`${s.seed}:${st}`]);
+    if (!todo.length) return;
+    sendingDone = true;
+    try {
+      for (const st of todo) {
+        await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ xmasDone: { seed: s.seed, stamp: st } }), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+        s.reported[`${s.seed}:${st}`] = true;
+      }
+      saveStudent();
+    } catch (e) { /* tried again on the next check */ } finally { sendingDone = false; }
+  }
+
+  // Board side. Returns a log line; `auto` = collected from a console rather than typed.
+  function claimStamp(code, auto) {
+    const t = state.teacher;
+    const hit = matchStamp(t.seed, code);
+    if (!hit) return { ok: false, log: `❌ "${String(code).toUpperCase()}" does not match Seed ${t.seed}` };
+    ensureTeacherProgress();
+    const pr = t.progress[hit.crewNum];
+    const key = `${hit.kind}${hit.itemNum}`;
+    if (pr.claimed[key]) return { ok: false, dup: true, log: `Crew ${hit.crewNum} already claimed ${hit.kind === "S" ? "Stop" : "Bonus"} ${hit.itemNum}!` };
+    pr.claimed[key] = true;
+    let pts = 0, log;
+    if (hit.kind === "S") {
+      pts = 100 + (hit.clean ? 25 : 0);
+      const nth = (t.stopWinners[hit.itemNum] || 0) + 1;
+      t.stopWinners[hit.itemNum] = nth;
+      if (nth === 1) pts += 20;
+      else if (nth === 2) pts += 10;
+      if (hit.clean) pr.cleanCount++;
+      if (hit.itemNum > pr.stop) pr.stop = hit.itemNum;
+      log = `🛷 Crew ${hit.crewNum} cleared Stop ${hit.itemNum}! +${pts} Bells${auto ? " (sent by the crew)" : ""}`;
+    } else {
+      pts = 40;
+      log = `🎁 Crew ${hit.crewNum} opened Bonus Crate ${hit.itemNum}! +40 Bells${auto ? " (sent by the crew)" : ""}`;
+    }
+    pr.bells += pts;
+    return { ok: true, log };
+  }
+  function startBoardPolling() {
+    clearInterval(net.boardPoll);
+    if (!ENDPOINT) return;
+    net.boardPoll = setInterval(async () => {
+      const t = state.teacher;
+      if (state.view !== "teacher" || t.phase !== "live") return;
+      try {
+        const r = await (await fetch(`${ENDPOINT}?xmasDone=${encodeURIComponent(t.seed)}&t=${Date.now()}`)).json();
+        t.autoSeen = t.autoSeen || {};
+        let got = null;
+        for (const st of (r.stamps || [])) {
+          const k = `${t.seed}:${st}`;
+          if (t.autoSeen[k]) continue;
+          t.autoSeen[k] = true;
+          const res = claimStamp(st, true);
+          if (res.ok) got = res.log;
+        }
+        if (got) t.lastLog = got;
+        saveTeacher();
+        if (got) { launchConfetti(); wolfCtrl.react("celebrate"); render(); }
+      } catch (e) {}
+    }, 8000);
+  }
+
   function startCrewPolling() {
     clearInterval(net.poll);
     if (!ENDPOINT) return;
@@ -5141,9 +5229,10 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       const s = state.student;
       if (state.view !== "student" || s.manualCrew || String(s.card) === "0" || !s.seed) return;
       try {
-        const before = JSON.stringify([s.crewNum, s.role, s.crewSize, s.l2Unlocked, s.classId, s.crewMates]);
+        sendDone();
+        const before = JSON.stringify([s.crewNum, s.role, s.crewSize, s.l2Unlocked, s.classId, s.crewMates, s.l2Auto]);
         const res = applyCrewRecord(await fetchCrews(s.seed));
-        if (JSON.stringify([s.crewNum, s.role, s.crewSize, s.l2Unlocked, s.classId, s.crewMates]) !== before) {
+        if (JSON.stringify([s.crewNum, s.role, s.crewSize, s.l2Unlocked, s.classId, s.crewMates, s.l2Auto]) !== before) {
           if (res === "moved") pendingWolfMsg = `Professor Wolf moved you: you are now in Crew ${s.crewNum} as ${ROLE_META[s.role]?.title || s.role}.`;
           saveStudent(); render();
         }
@@ -5194,7 +5283,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     if (hadScores && !confirm(`Start ${classInfo(cid).label}? This clears ${classInfo(t.classId).label}'s crews and scores. Use 💾 Save / Load first if you want to keep them.`)) return false;
     Object.assign(t, {
       classId: cid, seed: makeSeed(isRound2Class(cid)), phase: "setup", absent: {}, crews: [], swapPick: null,
-      l2Open: false, progress: {}, stopWinners: {}, lastLog: "",
+      l2Open: false, autoSeen: {}, progress: {}, stopWinners: {}, lastLog: "",
       blizzardTimer: 90, blizzardRunning: false, blizzardRevealed: false, activeBlizzardId: 1
     });
     clearInterval(blizzardInterval);
@@ -6023,7 +6112,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
             ${isRound2Class(t.classId) ? `<span class="chip cranberry" style="font-size:1.05em">Students pick: <strong>${esc(cInfo.label)}</strong></span>` : ""}
             ${t.l2Open
               ? `<span class="chip pine" style="font-size:1.05em">🔓 Lesson 2 Word: <strong>${esc(l2Word)}</strong></span>`
-              : `<button type="button" class="btn-pine" data-action="unlock-l2">🔓 Unlock Lesson 2 (Stops 4–6)</button>`}
+              : `<button type="button" class="btn-pine" data-action="unlock-l2">🔓 Unlock Lesson 2 for everyone</button>`}
+            ${ENDPOINT ? `<button type="button" data-action="toggle-l2auto" title="Crews that finish Stops 1–3 carry on into Lesson 2 by themselves">${t.l2Auto !== false ? "⏩ Lesson 2 opens after Stop 3: ON" : "⏸ Lesson 2 opens after Stop 3: OFF"}</button>` : ""}
           </div>
           <div class="row">
             <button type="button" data-action="open-blizzard:1">❄️ Blizzard #1</button>
@@ -6187,8 +6277,14 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     const crewMeta = CREW_META[Number(s.crewNum) - 1] || CREW_META[0];
     const stop = track.stops.find(x => x.id === s.stopId) || track.stops[0];
     const variant = variantFor(stop, s.seed, s.crewNum);
-    const l2GateOpen = isPreview || s.l2Unlocked;
+    const lesson1Done = track.stops.filter(st => st.lesson === 1).every(st => st.locks.every((_, i) => !!s.solved[`${st.id}:${i}`]?.ok));
+    const autoL2 = !!ENDPOINT && !s.manualCrew && s.l2Auto !== false;
+    const l2GateOpen = isPreview || s.l2Unlocked || (autoL2 && lesson1Done);
+    // Stops go in order, 1 to 6 (Wolf, 18 Dec 2026): a stop opens only when the one before it is done.
+    const stopDone = id => { const st = track.stops.find(x => x.id === id); return !st || st.locks.every((_, i) => !!s.solved[`${id}:${i}`]?.ok); };
+    const orderLocked = id => !isPreview && id > 1 && !stopDone(id - 1);
     const stopLocked = stop.lesson === 2 && !l2GateOpen;
+    const stopOrderLocked = !stopLocked && orderLocked(stop.id);
 
     const all3Solved = stop.locks.every((_, idx) => !!s.solved[`${stop.id}:${idx}`]?.ok);
     const anyWrong = stop.locks.some((_, idx) => (s.wrongTries[`${stop.id}:${idx}`] || 0) > 0);
@@ -6213,7 +6309,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
           ${track.stops.map(st => {
             const done = st.locks.every((_, i) => !!s.solved[`${st.id}:${i}`]?.ok);
             const isAct = st.id === stop.id;
-            const lck = st.lesson === 2 && !l2GateOpen;
+            const lck = (st.lesson === 2 && !l2GateOpen) || orderLocked(st.id);
             return `<button type="button" class="stop-tab ${isAct ? "active" : done ? "done" : ""}" data-go-stop="${st.id}">
               ${lck ? "🔒" : done ? "✅" : "🛷"} Stop ${st.id}
             </button>`;
@@ -6221,10 +6317,16 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         </div>
       </div>
 
-      ${stopLocked ? `
+      ${stopOrderLocked ? `
+        <div class="card" style="text-align:center;padding:28px">
+          <h2>🔒 Stop ${stop.id} is still locked</h2>
+          <p>Finish <strong>Stop ${stop.id - 1}</strong> first — the sleigh flies the stops in order, 1 to 6.</p>
+          <button type="button" class="btn-primary" data-go-stop="${stop.id - 1}">Go to Stop ${stop.id - 1}</button>
+        </div>
+      ` : stopLocked ? `
         <div class="card" style="text-align:center;padding:28px">
           <h2>❄️ Ice Gate Ahead — Lesson 2 (Stops 4–6)</h2>
-          <p>Enter the <strong>Lesson 2 Unlock Word</strong> from Professor Wolf's board when Lesson 2 begins!</p>
+          ${autoL2 ? `<p>Finish <strong>Stops 1, 2 and 3</strong> and the Ice Gate opens by itself. Or enter the Lesson 2 word if Professor Wolf gives it to you.</p>` : `<p>Enter the <strong>Lesson 2 Unlock Word</strong> from Professor Wolf's board when Lesson 2 begins!</p>`}
           <div class="row" style="justify-content:center;margin-top:12px">
             <input id="l2-word-in" type="text" placeholder="UNLOCK WORD" value="${esc(s.l2Input)}" style="padding:10px 14px;border-radius:12px;border:2px solid var(--ice);text-transform:uppercase;font-weight:800;text-align:center">
             <button type="button" class="btn-primary" data-action="unlock-l2-student">Unlock Lesson 2!</button>
@@ -6365,6 +6467,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         else if (act === "enter-student") launchStudentConsole(false);
         else if (act === "enter-student-manual") launchStudentConsole(true);
         else if (act === "republish") { net.lastSent = ""; publishCrews(); }
+        else if (act === "toggle-l2auto") { state.teacher.l2Auto = state.teacher.l2Auto === false; saveTeacher(); render(); }
         else if (act.startsWith("open-blizzard:")) {
           state.teacher.activeBlizzardId = Number(act.split(":")[1]);
           state.teacher.blizzardTimer = 90;
@@ -6517,35 +6620,12 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     if (stampForm) stampForm.addEventListener("submit", e => {
       e.preventDefault();
       const code = document.getElementById("stamp-in")?.value || "";
-      const hit = matchStamp(state.teacher.seed, code);
-      if (!hit) {
-        state.teacher.lastLog = `❌ "${code.toUpperCase()}" does not match Seed ${state.teacher.seed}`;
-        wolfCtrl.react("wrong");
+      const res = claimStamp(code, false);
+      state.teacher.lastLog = res.log;
+      if (!res.ok) {
+        if (!res.dup) wolfCtrl.react("wrong");
         saveTeacher(); render(); return;
       }
-      ensureTeacherProgress();
-      const pr = state.teacher.progress[hit.crewNum];
-      const key = `${hit.kind}${hit.itemNum}`;
-      if (pr.claimed[key]) {
-        state.teacher.lastLog = `Crew ${hit.crewNum} already claimed ${hit.kind === "S" ? "Stop" : "Bonus"} ${hit.itemNum}!`;
-        saveTeacher(); render(); return;
-      }
-      pr.claimed[key] = true;
-      let pts = 0;
-      if (hit.kind === "S") {
-        pts = 100 + (hit.clean ? 25 : 0);
-        const nth = (state.teacher.stopWinners[hit.itemNum] || 0) + 1;
-        state.teacher.stopWinners[hit.itemNum] = nth;
-        if (nth === 1) pts += 20;
-        else if (nth === 2) pts += 10;
-        if (hit.clean) pr.cleanCount++;
-        if (hit.itemNum > pr.stop) pr.stop = hit.itemNum;
-        state.teacher.lastLog = `🛷 Crew ${hit.crewNum} cleared Stop ${hit.itemNum}! +${pts} Bells`;
-      } else {
-        pts = 40;
-        state.teacher.lastLog = `🎁 Crew ${hit.crewNum} opened Bonus Crate ${hit.itemNum}! +40 Bells`;
-      }
-      pr.bells += pts;
       saveTeacher();
       launchConfetti();
       wolfCtrl.react("celebrate");
@@ -6605,7 +6685,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         state.student.solved[key] = { ok: true, tries: (state.student.wrongTries[key] || 0) + 1 };
         saveStudent();
         wolfCtrl.react("chime");
-        if (stop.locks.every((_, idx) => !!state.student.solved[`${sid}:${idx}`]?.ok)) launchConfetti();
+        if (stop.locks.every((_, idx) => !!state.student.solved[`${sid}:${idx}`]?.ok)) { launchConfetti(); sendDone(); }
         render();
       } else {
         state.student.wrongTries[key] = (state.student.wrongTries[key] || 0) + 1;
@@ -6631,7 +6711,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
         state.student.solved[key] = { ok: true, tries: (state.student.wrongTries[key] || 0) + 1 };
         saveStudent();
         wolfCtrl.react("chime");
-        if (stop.locks.every((_, idx) => !!state.student.solved[`${sid}:${idx}`]?.ok)) launchConfetti();
+        if (stop.locks.every((_, idx) => !!state.student.solved[`${sid}:${idx}`]?.ok)) { launchConfetti(); sendDone(); }
         render();
       } else {
         state.student.wrongTries[key] = (state.student.wrongTries[key] || 0) + 1;
@@ -6649,6 +6729,7 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
       if (bonus && oi === bonus.ans) {
         state.student.bonusSolved[bid] = true;
         saveStudent();
+        sendDone();
         wolfCtrl.react("celebrate");
         launchConfetti();
         render();
@@ -6748,6 +6829,8 @@ window.CHRISTMAS_CONFIG = {"publicMode": true, "classes": [{"id": "6F", "label":
     initSnow();
     tickFreeze();
     render();
+    startBoardPolling();  // both loops check which screen is showing before they do anything
+    startCrewPolling();
   });
 })();
 </script>
