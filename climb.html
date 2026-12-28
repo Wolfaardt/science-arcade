@@ -47,6 +47,7 @@ table.data{border-collapse:collapse;width:100%;font-size:16px;font-variant-numer
 .herorow{display:grid;grid-template-columns:1fr 170px;gap:26px;align-items:end}.herorow img{width:170px}
 .ends{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 6px}.ends div{background:rgba(255,255,255,.06);border-radius:15px;padding:13px;color:var(--soft);font-size:15.5px}.ends b{display:block;color:var(--gold);font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}
 .warn{color:var(--bad)!important;font-weight:700}.ok{color:var(--good)!important;font-weight:700}.dim{color:#8794cf}
+#warn{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:26px;background:rgba(8,5,20,.86)}#warn .card{border:3px solid var(--bad);background:#2a1230}#warn h1{font-size:44px;line-height:1.08;font-weight:900;letter-spacing:-1px}#warn p{margin-top:14px;font-size:20px}#warn p b{color:var(--gold)}.gauge{height:16px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:18px}.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--bad))}
 .units{display:grid;gap:12px;margin-top:20px}.unit{border:1px solid var(--line);border-radius:18px;padding:14px 18px;opacity:.62}.unit.on{opacity:1;border-color:var(--gold)}.unit p{margin-top:2px;font-size:16px}.unit .topics{margin-top:12px}
 .topics .opt .lit{color:var(--gold);font-weight:700}.topics .opt:disabled{opacity:.45;cursor:default}
 .lab.icon{background:none;padding:0;line-height:1}.lab.inbox{background:none;font-size:16px;text-align:center;padding:0}
@@ -103193,6 +103194,62 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgX
   }
 
 
+  /* ── staying on the page (D-TP-197) ──
+     While the lesson is open, seconds on another tab or behind another window add up; at LIMIT the game locks for the
+     lesson and the script writes the note. The clock is a worker: a hidden page's own timers slow to one a minute. A gap in
+     the clock is a Mac asleep or a shut lid, and is never counted. */
+  const LIMIT = 60, w = { on: false, off: false, ms: 0, outs: 0, p: 0, locks: 0, at: 0, blur: 0, t: Date.now() };
+  const today = () => Math.floor((now() + 3 * 3600000) / 86400000), secs = () => Math.floor(w.ms / 1000), title = t => { document.title = t || K.name; };
+  const watching = () => w.on && me && w.until > now();
+  /** What the script knows goes over what this Mac knows once Wolf has let the student back in; else the larger count holds. */
+  function heed(x) { if (!x) return; if (x.p !== w.p || w.day !== today()) { Object.assign(w, { ms: x.out * 1000, outs: x.outs, p: x.p, day: today() }); } else { w.ms = Math.max(w.ms, x.out * 1000); w.outs = Math.max(w.outs, x.outs); } w.locks = x.locks; }
+  const word = more => Object.assign({ do: "watch", code: me.code, token: me.token, out: secs(), outs: w.outs, p: w.p, i: Date.now(), away: w.off ? 1 : 0 }, more);
+  async function tell() {
+    w.dirty = true; if (w.busy || !me) return; w.busy = true; const who = me;
+    while (w.dirty && me === who) {
+      w.dirty = false; const j = await api(word(), 2); if (me !== who) break;
+      if (j.ok) { w.until = j.until; heed(j.watch); if (j.watch.lock) { w.on = false; locked(j.watch.lock); } }
+      else if (j.error === "offline") { w.dirty = true; w.again = Date.now() + 8000; if (secs() >= LIMIT) locked("lesson"); break; }
+      else { w.on = false; warn(); title(); }
+    }
+    w.busy = false;
+  }
+  function tick() {
+    const t = Date.now(), gap = t - w.t, fast = (window.CLIMB_TEST && CLIMB_TEST.speed) || 1; w.t = t; if (!watching()) { w.off = false; return; }
+    w.blur = document.hidden || document.hasFocus() ? 0 : w.blur || t;   // five seconds' grace for a click outside the page
+    const off = document.hidden || (w.blur > 0 && t - w.blur > 5000 / fast);
+    if (w.off && gap < 5000 && !w.shut) { w.ms += gap * fast; if (secs() >= LIMIT) { w.shut = true; w.ms = Math.max(w.ms, LIMIT * 1000); tell(); } }
+    if (off && !w.off) { w.off = true; w.outs++; w.from = w.ms; tell(); } else if (!off && w.off) { w.off = false; title(); tell(); if (!w.shut) warn("back"); }
+    if (w.off && !w.shut) { title(`⚠ Come back: ${LIMIT - secs()} s`); if (!document.hidden) warn("front"); }
+    if (w.dirty && !w.busy && t > (w.again || 0)) tell(); const e = $("#awaytime"); if (e) e.textContent = secs();
+  }
+  try { const k = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),500)"], { type: "text/javascript" }))); k.onmessage = tick; } catch { setInterval(tick, 500); }
+  ["focus", "blur", "pageshow"].forEach(e => addEventListener(e, tick)); document.addEventListener("visibilitychange", () => { tick(); if (!document.hidden) awake(); });
+  addEventListener("pagehide", () => { if (watching()) navigator.sendBeacon(CFG.endpoint, JSON.stringify({ climb: word({ left: 1, away: 1 }) })); });
+  /** The screen stays on during the lesson, so a Mac that dims by itself is not taken for a student who left. */
+  const awake = () => { if (watching() && navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => { }); };
+  const RULE = () => `At <b>${LIMIT} seconds</b> away, all added up, the game locks for the lesson. You then do the worksheet, and a note is written for Mojo, where your parents can read it.${w.locks ? ` You have been locked out ${w.locks === 1 ? "once" : "twice"} in this unit. After the third time there are no games until the next unit.` : ""}`;
+  function warn(kind) {
+    let e = $("#warn"); if (!kind) { if (e) e.remove(); return; } if (e && e.dataset.k === kind && kind === "front") { e.querySelector("b").textContent = `${LIMIT - secs()} s`; return; }
+    if (!e) { e = document.createElement("div"); e.id = "warn"; e.setAttribute("role", "alertdialog"); document.body.append(e); } e.dataset.k = kind; const gone = Math.max(1, Math.round((w.ms - w.from) / 1000));
+    e.innerHTML = kind === "front" ? `<div class="card"><h1>Click here to go on</h1><p>Another window is in front of the game. It locks in <b>${LIMIT - secs()} s</b>.</p></div>`
+      : `<div class="card"><h1>You left the game</h1><div class="gauge"><i style="width:${Math.min(100, 100 * secs() / LIMIT)}%"></i></div><p>You were away for <b>${gone} s</b>. That makes <b>${secs()} of ${LIMIT} seconds</b> today.</p><p>${RULE()}</p><div class="row"><button class="big" id="back">I will stay on this page</button></div></div>`;
+    const b = $("#back"); if (b) { b.onclick = () => warn(); b.focus(); }
+  }
+  /** The rule comes first; nothing is counted until the student has seen it. */
+  function rules(o, j) {
+    const q = sheet(hero("Stay on this page", `The lesson is open, ${dot(me.name)} From now on your teacher sees when you go to another tab or window.`) + `<p>${RULE()}</p><div class="row"><button class="big" id="agree">I understand. Start</button></div>`);
+    q.querySelector("#agree").onclick = () => { store.set("told:" + me.code, today()); lobby(j); };
+  }
+  async function locked(kind) {
+    if (w.shown === kind) return; w.shown = kind; w.on = false; warn(); title(); const who = me, r = run; let kept = true;
+    if (r && !r.over) { r.over = true; clearInterval(r.beat); keep(); while (r.sending) await wait(200); if (r.mode === "class" && (r.dirty || !r.sent)) kept = (await send(true)).ok; } run = null; if (me !== who) return;
+    sheet(hero(kind === "unit" ? "No games until the next unit" : "Locked for this lesson", kind === "unit" ? `You have been locked out in three lessons, ${dot(me.name)} The games open again for you when your class starts the next unit.` : `You were away from the game for ${LIMIT} seconds, ${dot(me.name)}`)
+      + `<p><b>Ask your teacher for the worksheet and do it now.</b> ${kind === "unit" ? "Your marks for this unit now come from the worksheets." : "The floors you lit are safe."}</p><p>A note is written for Mojo.${kind === "unit" ? "" : ` This is lock-out ${Math.max(1, w.locks)} of 3 in this unit.`}</p>${kept ? "" : `<p class="warn">Your last answers are not saved. Keep this page open and show your teacher.</p>`}`);
+    const look = async () => { if (me !== who || w.shown !== kind) return; if (w.dirty) await tell(); const k = await api({ do: "status", cls: me.cls, code: me.code, token: me.token, all: 1 }, 0); if (me !== who || w.shown !== kind) return;
+      const x = k.watch && k.watch.lock; if (k.ok && !w.dirty && k.watch && x !== kind) { w.shown = ""; w.shut = false; return x ? locked(x) : lobby(k); } setTimeout(look, wait4()); }; setTimeout(look, wait4());
+  }
+
   /* ── graphics start once, from the copy of three.js inside this page ── */
   function graphics() {
     return ready = ready || (async () => {
@@ -103228,7 +103285,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgX
   function carryOn(s, bank, force) { if (bank > s.bank || (force && bank)) { s.bank = bank; s.level = Math.min(9, bank + 1); s.fast = false; s.recent = []; } }
   function top() {
     const t = U.topics.find(t => t.id === run.topic);
-    $("#top").innerHTML = `<b>${esc(K.name)}</b><span class="dim">${esc(t.name)}${run.mode === "home" ? " · home practice" : run.mode === "trial" ? " · trial" : ""}</span><span class="grow"></span><span class="stat" id="streak"></span><span class="stat">Score <b id="score">0</b></span><span class="stat" id="time"></span><button class="ghost" id="snd"></button>${run.mode === "class" && run.solo ? "" : `<button class="ghost" id="quit">${run.mode === "class" ? "Change topic" : "Leave"}</button>`}`;
+    $("#top").innerHTML = `<b>${esc(K.name)}</b><span class="dim">${esc(t.name)}${run.mode === "home" ? " · home practice" : run.mode === "trial" ? " · trial" : ""}</span><span class="grow"></span><span class="stat" id="streak"></span><span class="stat">Score <b id="score">0</b></span>${run.mode === "class" ? `<span class="stat">Away <b><span id="awaytime">${secs()}</span></b> of ${LIMIT} s</span>` : ""}<span class="stat" id="time"></span><button class="ghost" id="snd"></button>${run.mode === "class" && run.solo ? "" : `<button class="ghost" id="quit">${run.mode === "class" ? "Change topic" : "Leave"}</button>`}`;
     const s = () => { $("#snd").textContent = sound ? "Sound on" : "Sound off"; }; s(); $("#snd").onclick = () => { sound = !sound; store.set("sound", sound); s(); }; if ($("#quit")) $("#quit").onclick = finish; stats();
   }
   function stats() { $("#score").textContent = run.s.score.toLocaleString("en").replace(/,/g, " "); const k = run.s.streak; $("#streak").className = "stat" + (k >= 3 ? " hot" : ""); $("#streak").innerHTML = k >= 2 ? `<b>${k}</b> in a row` : ""; lights(); }
@@ -103292,8 +103349,8 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgX
   // Saves at most once every 8-12 s, spread out, so a whole class never lands on the script at once.
   async function send(final) {
     const r = run; r.sending = true; r.dirty = false; r.nextSend = Date.now() + ((r.mode === "home" ? 30000 : 8000) + Math.random() * 4000) * PACE;
-    const j = await api({ do: "save", code: r.code, token: r.token, game: UID, topic: r.topic, state: pack(r.s), home: r.mode === "home" ? 1 : 0, away: document.hidden ? 1 : 0 }, final ? 4 : 0); r.sending = false;
-    if (j.ok) { r.sent = Date.now(); if (j.until) r.until = j.until; } else if (j.error === "closed" && r.mode === "home") finish("Your teacher closed this topic."); else if (j.error === "closed") { if (r.until > now()) r.until = now(); } else if (j.error === "token") { finish("Someone else signed in with your name. Sign in again."); } else r.dirty = true; return j;
+    const j = await api({ do: "save", code: r.code, token: r.token, game: UID, topic: r.topic, state: pack(r.s), home: r.mode === "home" ? 1 : 0 }, final ? 4 : 0); r.sending = false;
+    if (j.ok) { r.sent = Date.now(); if (j.until) r.until = w.until = j.until; if (j.lesson && r.mode === "home" && !r.over) finish("Your lesson has started. Go back to the start to join it."); } else if (j.error === "locked") { if (!r.over) { r.dirty = false; w.locks = Math.max(1, w.locks); locked(j.lock || "lesson"); } } else if (j.error === "closed" && r.mode === "home") finish("Your teacher closed this topic."); else if (j.error === "closed") { if (r.until > now()) r.until = now(); } else if (j.error === "token") { finish("Someone else signed in with your name. Sign in again."); } else r.dirty = true; return j;
   }
   async function finish(note) {
     const r = run; if (r.over) return; r.over = true; clearInterval(r.beat); keep(); let saved = ""; const s = r.s;
@@ -103326,13 +103383,14 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgX
     const l = []; const q = sheet(`<h2>Hello, ${esc(st.name)}</h2><p>${msg ? `<span class="warn">${esc(msg)}</span>` : "Tap your <b>three secret pictures</b>, in order. First time? Choose three and remember them."}</p><div class="pics">${PICS.map((p, k) => `<button class="opt" data-k="${k}" aria-label="picture ${k + 1}">${p}</button>`).join("")}</div><div class="row"><span id="got" style="font-size:32px;min-height:46px"></span><span style="flex:1"></span><button class="ghost" id="no">Not me</button><button class="ghost" id="clr">Clear</button><button class="big" id="ok" disabled>Go in</button></div>`);
     const d = () => { q.querySelector("#got").textContent = l.map(k => PICS[k]).join(" "); q.querySelector("#ok").disabled = l.length !== 3; }; q.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { if (l.length < 3) l.push(+b.dataset.k); d(); });
     q.querySelector("#clr").onclick = () => { l.length = 0; d(); }; q.querySelector("#no").onclick = () => names(cls);
-    q.querySelector("#ok").onclick = async e => { e.target.disabled = true; e.target.textContent = "Checking…"; const j = await api({ do: "join", code: st.code, pics: l }, 3); if (j.ok && j.token) { me = { cls, code: st.code, name: st.name, token: j.token, first: j.first, mine: j.mine || {}, since: Date.now() }; return lobby(j); } pics(cls, st, j.error === "pictures" ? "Those are not your pictures. Try again, or ask your teacher to reset them." : j.error === "wait" ? "Too many tries. Wait two minutes." : "No connection to the class. Check the internet and try again."); };
+    q.querySelector("#ok").onclick = async e => { e.target.disabled = true; e.target.textContent = "Checking…"; const j = await api({ do: "join", code: st.code, pics: l }, 3); if (j.ok && j.token) { me = { cls, code: st.code, name: st.name, token: j.token, first: j.first, mine: j.mine || {}, since: Date.now() }; Object.assign(w, { on: false, off: false, shut: false, shown: "", dirty: false, ms: 0, outs: 0, p: 0, locks: 0, day: today() }); return lobby(j); } pics(cls, st, j.error === "pictures" ? "Those are not your pictures. Try again, or ask your teacher to reset them." : j.error === "wait" ? "Too many tries. Wait two minutes." : "No connection to the class. Check the internet and try again."); };
   }
   async function lobby(j) {
-    const mine = me, ask = all => api({ do: "status", cls: me.cls, code: me.code, token: me.token, all }, all ? 2 : 0); if (!j) { sheet("<h2>One moment…</h2>"); j = await ask(1); } if (me !== mine || run) return; if (j.mine) me.mine = j.mine;
+    const mine = me, ask = all => api({ do: "status", cls: me.cls, code: me.code, token: me.token, all }, all ? 2 : 0); if (!j) { sheet("<h2>One moment…</h2>"); j = await ask(1); } if (me !== mine || run) return; if (j.mine) me.mine = j.mine; heed(j.watch); if (j.watch && j.watch.lock) return locked(j.watch.lock);
     const games = gamesOf(me.cls), seen = g => C.units[g].topics.filter(t => ((j.seen || {})[g] || []).includes(t.id)), done = g => (j.home || []).includes(g), o = j.open && games.includes(j.open.game) && j.open.until > now() ? j.open : null;
     const at = (g, t) => (me.mine[g] || {})[t] || {}, lit = (g, t) => at(g, t).bank || 0, high = (g, t) => { const l = store.get(`run:${me.code}:${g}:${t}:home`, null); return Math.max((at(g, t).home || {}).bank || 0, (l && l.s && l.s.bank) || 0); };
     const go = (g, t, mode) => { use(g); const s = at(g, t); play({ code: me.code, token: me.token, topic: t, mode, until: mode === "class" ? o.until : 0, server: mode === "class" ? s : s.home && { bank: s.home.bank, n: s.home.n }, from: mode === "class" ? high(g, t) : Math.max(lit(g, t), high(g, t)), counts: lit(g, t), done: done(g), solo: seen(g).length < 2 }); };
+    w.on = false; if (o) { use(o.game); if (store.get("told:" + me.code, 0) !== today()) return rules(o, j); if (w.day !== today()) Object.assign(w, { ms: 0, outs: 0, day: today() }); Object.assign(w, { on: true, until: o.until, shut: false, off: false, t: Date.now() }); awake(); tell(); }
     if (o && seen(o.game).length < 2) return go(o.game, o.topic, "class");
     const button = (g, x, mode) => { const ok = done(g) || seen(g).includes(x), b = lit(g, x.id), h = high(g, x.id), today = o && o.topic === x.id;
       const say = !ok ? "Locked until you learn it in class" : h > b && !done(g) ? `${b ? `Floor ${b} counts. ` : ""}Home: floor ${h}. ${mode === "class" ? "Pass it now and it counts" : "Pass it again in class"}` : b ? `Floor ${b} lit` : "No floor lit yet";
@@ -103346,14 +103404,13 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgX
     }
     q.querySelectorAll("[data-t]").forEach(b => b.onclick = () => go(b.dataset.g, b.dataset.t, o ? "class" : "home"));
     // looks for the lesson often in the first quarter of an hour, then slowly: a page left open must not use up the script's day
-    const key4 = k => JSON.stringify([k.ok, k.open, k.home, k.seen]), poll = () => { clearTimeout(lobby.t); lobby.t = setTimeout(async () => { if (me !== mine || run) return; const k = await ask(0); if (me === mine && !run) key4(k) === key4(j) && !(o && o.until <= now()) ? poll() : lobby(k); }, wait4()); }; poll();
+    const key4 = k => JSON.stringify([k.ok, k.open, k.home, k.seen, k.watch && k.watch.lock]), poll = () => { clearTimeout(lobby.t); lobby.t = setTimeout(async () => { if (me !== mine || run) return; const k = await ask(0); if (me === mine && !run) key4(k) === key4(j) && !(o && o.until <= now()) ? poll() : lobby(k); }, wait4()); }; poll();
   }
   const wait4 = () => (Date.now() - me.since < 15 * 60000 ? 9000 : 30000) * PACE + Math.random() * 5000 * PACE;
 
-  addEventListener("keydown", e => { if (e.key === "Enter" && run && !run.over && !["n", "fire"].includes(document.activeElement.id) && !$("#fire").disabled) { e.preventDefault(); $("#fire").click(); } });
-  document.addEventListener("visibilitychange", () => { if (run && run.mode === "class" && !run.over) run.dirty = true; });
+  addEventListener("keydown", e => { if (e.key === "Enter" && run && !run.over && !$("#warn") && !["n", "fire"].includes(document.activeElement.id) && !$("#fire").disabled) { e.preventDefault(); $("#fire").click(); } });
   addEventListener("beforeunload", e => { if (run && run.mode === "class" && run.dirty && !run.over) e.preventDefault(); });
-  if (window.CLIMB_TEST) Object.assign(window.CLIMB_TEST, { play, start, next }); start();
+  if (window.CLIMB_TEST) Object.assign(window.CLIMB_TEST, { watch: w, play, start, next }); start();
 })();
 </script>
 </body></html>
